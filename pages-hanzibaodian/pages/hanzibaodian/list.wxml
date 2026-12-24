@@ -23,9 +23,7 @@
     </scroll-view>
     <view class="bd-grid kaiti">
         <navigator hover-class="bd-card-press" hover-stay-time="120" url="/pages-hanzibaodian/pages/hanzibaodian/article?word_id={{item.word_id}}" wx:for="{{fontList}}" wx:key="word_id" class="bd-card">
-            <text class="bd-char">
-                {{item.name}}
-            </text>
+            <text class="bd-char">{{item.name}}</text>
         </navigator>
     </view>
 </view>

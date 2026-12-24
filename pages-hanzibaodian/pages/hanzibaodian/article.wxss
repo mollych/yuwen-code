@@ -1409,6 +1409,20 @@ page {
     white-space: nowrap;
 }
 
+/* 以文字盒子几何中心对齐田字格/四线三格中心，避免行盒基线与字体度量导致的垂直偏移 */
+.hzbdArticle .art-word-pinyin text,
+.hzbdArticle .art-word-character text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    line-height: 1;
+    white-space: nowrap;
+    text-align: center;
+    z-index: 1;
+}
+
 @media (min-width:600px) {
     .hzbdArticle .art-word-cell {
         width: auto;

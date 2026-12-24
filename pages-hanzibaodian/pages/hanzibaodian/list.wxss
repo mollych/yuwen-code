@@ -802,6 +802,7 @@ page {
     -webkit-justify-content: center;
     justify-content: center;
     margin: 0 10rpx 20rpx;
+    position: relative;
     transition: box-shadow .12s ease,-webkit-transform .12s ease;
     transition: transform .12s ease,box-shadow .12s ease;
     transition: transform .12s ease,box-shadow .12s ease,-webkit-transform .12s ease;
@@ -816,13 +817,16 @@ page {
 }
 
 .bd-char {
-    align-items: center;
     color: #5a3009;
-    display: flex;
     font-size: 78rpx;
-    justify-content: center;
-    line-height: 1.25;
-    width: 100%;
+    left: 50%;
+    line-height: 1;
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
 }
 
 @media (min-width:600px) {

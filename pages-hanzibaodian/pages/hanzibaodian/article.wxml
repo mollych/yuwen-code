@@ -2,8 +2,7 @@
     <view class="art-hero">
         <view class="art-pinyin-wrap">
             <image src="../../images/xiangao.png" class="xiangao"/>
-            <text class="pinyin pinyinfont">
-                {{selectFontInfo.pinyin}}
+            <text class="pinyin pinyinfont">{{selectFontInfo.pinyin}}
             </text>
         </view>
         <view class="art-char-box kaiti">
@@ -80,16 +79,8 @@
             <view bindtap="playWord" hover-class="art-word-pressed" data-index="{{index}}" wx:for="{{wordGrids}}" wx:key="key" class="art-word">
                 <view class="art-word-cells">
                     <view wx:for="{{item.cells}}" wx:for-item="item3" wx:for-index="index3" wx:key="key" class="art-word-cell">
-                        <view class="art-word-pinyin pinyinfont">
-                            <text>
-                                {{item3.pinyin}}
-                            </text>
-                        </view>
-                        <view class="art-word-character kaiti">
-                            <text>
-                                {{item3.character}}
-                            </text>
-                        </view>
+                        <view class="art-word-pinyin pinyinfont"><text>{{item3.pinyin}}</text></view>
+                        <view class="art-word-character kaiti"><text>{{item3.character}}</text></view>
                     </view>
                 </view>
             </view>
