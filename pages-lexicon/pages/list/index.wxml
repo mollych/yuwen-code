@@ -11,8 +11,7 @@
                     </button>
                 </block>
                 <block wx:else="">
-                    <text class="eyebrow">
-                        📖 词语小课堂
+                    <text class="eyebrow">📖 词语小课堂
                     </text>
                 </block>
             </block>
