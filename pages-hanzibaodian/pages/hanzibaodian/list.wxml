@@ -1,0 +1,31 @@
+<view class="page hzbdList">
+    <view class="bd-hero">
+        <view class="bd-hero-row">
+            <text class="bd-emoji">
+                📖
+            </text>
+            <view class="bd-hero-text">
+                <view class="bd-title">
+                    汉字宝典
+                </view>
+                <view class="bd-sub">
+                    点开汉字 · 听读音 · 看演变
+                </view>
+            </view>
+        </view>
+    </view>
+    <scroll-view scroll-x="true" enhanced="true" show-scrollbar="false" class="bd-range">
+        <view class="bd-range-inner">
+            <view bindtap="leftMenuClick" data-index="{{index + 1}}" wx:for="{{unit}}" class="bd-chip {{page==index+1 ? 'on' : ''}}">
+                {{item}}
+            </view>
+        </view>
+    </scroll-view>
+    <view class="bd-grid kaiti">
+        <navigator hover-class="bd-card-press" hover-stay-time="120" url="/pages-hanzibaodian/pages/hanzibaodian/article?word_id={{item.word_id}}" wx:for="{{fontList}}" wx:key="word_id" class="bd-card">
+            <text class="bd-char">
+                {{item.name}}
+            </text>
+        </navigator>
+    </view>
+</view>

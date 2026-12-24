@@ -1,0 +1,70 @@
+<view class="result-page">
+    <view class="header">
+        <image src="/images/header.png" class="header-bg"/>
+    </view>
+    <view class="result-container">
+        <view class="result-card">
+            <view class="result-title">
+                🎉 练习成绩
+            </view>
+            <view class="result-details">
+                <view class="result-item">
+                    <text class="label">
+                        练习类型
+                    </text>
+                    <text class="value">
+                        {{resultData.practiceTitle}}
+                    </text>
+                </view>
+                <view class="result-item">
+                    <text class="label">
+                        总题数
+                    </text>
+                    <text class="value">
+                        {{resultData.totalCount}}题
+                    </text>
+                </view>
+                <view class="result-item">
+                    <text class="label">
+                        正确数
+                    </text>
+                    <text class="value correct">
+                        {{resultData.correctCount}}题
+                    </text>
+                </view>
+                <view class="result-item">
+                    <text class="label">
+                        正确率
+                    </text>
+                    <text class="value {{resultData.correctRate>=80 ? 'excellent' : resultData.correctRate>=60 ? 'good' : 'normal'}}">
+                        {{resultData.correctRate}}%
+                    </text>
+                </view>
+                <view class="result-item">
+                    <text class="label">
+                        完成时间
+                    </text>
+                    <text class="value">
+                        {{resultData.completedTime}}
+                    </text>
+                </view>
+            </view>
+            <view class="achievement">
+                <view class="achievement-icon">
+                    💪
+                </view>
+                <view class="achievement-text">
+                    加油练习！
+                </view>
+            </view>
+            <view class="action-buttons">
+                <button bindtap="startNewPractice" class="action-btn primary">
+                    开始新练习
+                </button>
+                <button open-type="share" class="action-btn secondary">
+                    分享给朋友
+                </button>
+            </view>
+        </view>
+    </view>
+</view>

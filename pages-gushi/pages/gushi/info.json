@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText": "古诗赏析",
+    "navigationBarBackgroundColor": "#FFF7E6",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": false,
+    "usingComponents": {}
+}

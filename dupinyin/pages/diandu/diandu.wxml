@@ -1,0 +1,28 @@
+<view class="catalog">
+    <view class="catalog__header">
+        <view class="catalog__title">
+            课本点读
+        </view>
+        <view class="catalog__subtitle">
+            选择课文页面，点击图片进入点读
+        </view>
+    </view>
+    <view class="catalog__list">
+        <view bindtap="redirectToPage" hover-class="lesson--hover" hover-stay-time="100" role="button" aria-label="{{item.title}}，{{item.label}}，进入点读" data-index="{{index}}" wx:for="{{dataList}}" wx:key="pageUrl" class="lesson">
+            <view class="lesson__cover">
+                <image mode="aspectFit" src="{{item.cover}}" lazy-load="true" class="lesson__img"/>
+            </view>
+            <view class="lesson__info">
+                <view class="lesson__title">
+                    {{item.title}}
+                </view>
+                <view class="lesson__label">
+                    {{item.label}}
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="catalog__footer">
+        共 {{dataList.length}} 个点读页面
+    </view>
+</view>

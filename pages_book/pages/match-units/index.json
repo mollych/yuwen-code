@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText": "选择单元",
+    "navigationBarBackgroundColor": "#FFF7E6",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": true,
+    "usingComponents": {}
+}

@@ -1,0 +1,104 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-deco deco-1">
+            ⭐
+        </view>
+        <view class="hero-deco deco-2">
+            ☁️
+        </view>
+        <view class="hero-deco deco-3">
+            🎈
+        </view>
+        <view class="hero-info">
+            <view class="hero-title">
+                声母表
+            </view>
+            <view class="hero-sub">
+                读得又轻又短 · 跟我一起读
+            </view>
+            <view class="hero-badge">
+                共 23 个
+            </view>
+        </view>
+        <view class="hero-mascot">
+            🦊
+        </view>
+    </view>
+    <view class="control-bar">
+        <view class="control-item">
+            <view class="control-icon">
+                🎧
+            </view>
+            <view class="control-label">
+                自动播放
+            </view>
+            <switch checked="{{autoPlay}}" bindchange="toggleAutoPlay" color="#ff7043" class="control-switch"></switch>
+        </view>
+        <view class="control-divider"></view>
+        <view bindtap="switchPlayMode" hover-class="chip-hover" class="control-item mode-chip">
+            <view class="control-icon">
+                🔁
+            </view>
+            <view class="control-label">
+                范围
+            </view>
+            <view class="mode-pill">
+                整张表
+            </view>
+        </view>
+        <view class="control-divider"></view>
+        <view bindtap="showRepeatSelector" hover-class="chip-hover" class="control-item repeat-chip">
+            <view class="control-icon">
+                🔢
+            </view>
+            <view class="control-label">
+                每个遍数
+            </view>
+            <view class="mode-pill">
+                {{maxRepeats}}遍 ▾
+            </view>
+        </view>
+    </view>
+    <view bindtap="hideRepeatSelector" class="repeat-picker-mask {{showRepeatPicker ? 'show' : ''}}">
+        <view catchtap="noop" class="repeat-picker">
+            <view class="repeat-picker-header">
+                <view class="repeat-picker-title">
+                    🔂 每个读几遍？
+                </view>
+                <view bindtap="hideRepeatSelector" class="repeat-picker-close">
+                    ×
+                </view>
+            </view>
+            <view class="repeat-options">
+                <view bindtap="selectRepeatCount" data-count="{{item}}" wx:for="{{repeatOptions}}" class="repeat-option {{item===maxRepeats ? 'active' : ''}}">
+                    {{item}}遍
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="word-list">
+        <view style="animation-delay:{{index * 35}}ms" wx:for="{{yunmuList}}" wx:key="index" class="word-item">
+            <view class="word c{{index%6}} {{playing===item.word ? 'playing' : ''}}">
+                <view bindtap="mp3play" hover-class="word-hover" data-idx="{{index}}" data-mp3="{{item.mp3}}" data-word="{{item.word}}" class="zi {{item.word.length>3 ? 'zi-xs' : item.word.length>2 ? 'zi-sm' : ''}}">
+                    {{item.word}}
+                </view>
+                <view bindtap="jiexi" hover-class="jiexi-hover" data-idx="{{index}}" data-mp3="{{item.mp3}}" data-word="{{item.word}}" class="jiexi">
+                    解析
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="practice-share-container">
+        <button bindtap="startPractice" class="practice-button">
+            🎯 随堂练习
+        </button>
+        <button open-type="share" class="share-button">
+            <text class="share-icon">
+                💌
+            </text>
+            <text class="share-label">
+                邀请好友一起学
+            </text>
+        </button>
+    </view>
+</view>

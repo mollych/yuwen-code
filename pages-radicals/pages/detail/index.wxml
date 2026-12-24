@@ -1,0 +1,138 @@
+<view class="rad-page learn-page">
+    <block wx:if="{{loading}}">
+        <view class="white-card state">
+            正在打开学习卡…
+        </view>
+    </block>
+    <block wx:elif="{{error}}">
+        <view class="white-card state">
+            <view>
+                {{error}}
+            </view>
+            <button bindtap="load" class="primary small">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:elif="{{unit}}">
+        <view class="white-card detail-hero">
+            <view class="row spread">
+                <text class="chip">
+                    {{unit.unit_id}} · 认识一个部件
+                </text>
+                <text class="tiny">
+                    已学习
+                </text>
+            </view>
+            <view class="target-glyph">
+                {{unit.target_glyph}}
+            </view>
+            <view class="target-pinyin">
+                {{unit.teaching_name_pinyin}}
+            </view>
+            <view class="target-name">
+                {{unit.teaching_name}}
+            </view>
+        </view>
+        <view class="white-card">
+            <view class="section-title">
+                看一看，它藏在哪里？
+            </view>
+            <view class="muted">
+                点击例字，听一听它的读音
+            </view>
+            <view class="example-tabs">
+                <view bindtap="selectExample" data-index="{{index}}" wx:for="{{unit.examples}}" wx:key="example_id" class="example-tab {{selected===index ? 'active' : ''}}">
+                    <view class="tiny">
+                        {{item.character_pinyin}}
+                    </view>
+                    <view class="char">
+                        {{item.hanzi}}
+                    </view>
+                    <view class="tiny">
+                        {{item.word}}
+                    </view>
+                </view>
+            </view>
+            <block wx:if="{{audioError}}">
+                <view class="error-text">
+                    {{audioError}}
+                </view>
+            </block>
+            <view class="example-info">
+                <view bindtap="playExampleWord" aria-label="播放{{example.word}}读音" class="word-reading">
+                    <view class="word-characters">
+                        <view wx:for="{{example.wordCharacters}}" wx:key="index" class="word-character">
+                            <view class="word-pinyin">
+                                {{item.pinyin}}
+                            </view>
+                            <view class="example-word">
+                                {{item.char}}
+                            </view>
+                        </view>
+                    </view>
+                    <view class="word-speaker">
+                        🔊
+                    </view>
+                </view>
+                <block wx:if="{{example.wordReading.notes.length}}">
+                    <view class="note">
+                        <view>
+                            词中读音：{{example.wordReading.spokenText}}
+                        </view>
+                        <view wx:for="{{example.wordReading.notes}}">
+                            {{item}}
+                        </view>
+                    </view>
+                </block>
+                <view class="copy">
+                    在“{{example.hanzi}}”的
+                    <text class="strong">
+                        {{example.position}}
+                    </text>
+                    找“{{example.target_glyph}}”
+                </view>
+                <block wx:if="{{example.raw_payload.occurrence_positions.length>1}}">
+                    <view class="tiny">
+                        它还出现在：{{example.positions}}
+                    </view>
+                </block>
+            </view>
+            <block wx:if="{{example&&example.codepoint&&example.hanzi}}">
+                <radical-writer codepoint="{{example.codepoint}}" character="{{example.hanzi}}" eligible="{{example.eligible}}" target-glyph="{{example.target_glyph}}"></radical-writer>
+            </block>
+            <view class="row spread">
+                <text class="copy">
+                    规范笔画：{{example.standard_stroke_count}} 笔
+                </text>
+                <text class="copy">
+                    检字部首：{{example.lookup_radical}}
+                </text>
+            </view>
+            <block wx:if="{{unit.confusion_note}}">
+                <view class="note">
+                    {{unit.confusion_note}}
+                </view>
+            </block>
+        </view>
+        <block wx:if="{{storageWarning}}">
+            <view class="error-text">
+                {{storageWarning}}
+            </view>
+        </block>
+        <view class="two-buttons">
+            <button disabled="{{saved}}" bindtap="markLearned" class="secondary">
+                今日已学过
+            </button>
+            <button bindtap="practice" class="primary">
+                练一练 →
+            </button>
+        </view>
+        <view class="footer-note">
+            第0、1、3、7、14、30天可以回来看看。
+            <view>
+                每次只提醒一个要点，不要求一次全会写。
+            </view>
+        </view>
+    </block>
+</view>

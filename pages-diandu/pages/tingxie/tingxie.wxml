@@ -1,0 +1,50 @@
+<scroll-view style="height:100vh;" scrollY="true">
+    <view class="header">
+        <image src="/images/header.png" class="header-bg"/>
+    </view>
+    <view class="list">
+        <view class="area1">
+            <view style="width:100%;padding-left:30rpx;padding-top:20rpx;" class="q-tip">
+                点击你听到的拼音字母
+            </view>
+            <view class="q-title">
+                第{{l}}1题
+            </view>
+            <view class="audio-question">
+                <view bindtap="rehear" class="play-button">
+                    <view class="play-icon-triangle"></view>
+                    <text class="play-text">
+                        点击播放
+                    </text>
+                </view>
+            </view>
+            <view class="font-content">
+                <view bindtap="sel" hover-class="hover" data-sel="{{sel1}}" class="item-font">
+                    <view class="font">
+                        {{sel1}}
+                    </view>
+                </view>
+                <view bindtap="sel" hover-class="hover" data-sel="{{sel2}}" class="item-font">
+                    <view class="font">
+                        {{sel2}}
+                    </view>
+                </view>
+                <view bindtap="sel" hover-class="hover" data-sel="{{sel3}}" class="item-font">
+                    <view class="font">
+                        {{sel3}}
+                    </view>
+                </view>
+                <view bindtap="sel" hover-class="hover" data-sel="{{sel4}}" class="item-font">
+                    <view class="font">
+                        {{sel4}}
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="share">
+        <button open-type="share" class="share-btn">
+            邀请好友一起学
+        </button>
+    </view>
+</scroll-view>

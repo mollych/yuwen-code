@@ -1,0 +1,9 @@
+{
+    "navigationBarTitleText": "成语填空",
+    "navigationBarBackgroundColor": "#ddd0b8",
+    "navigationBarTextStyle": "black",
+    "disableScroll": true,
+    "disableSwipeBack": true,
+    "navigationStyle": "custom",
+    "usingComponents": {}
+}

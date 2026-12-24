@@ -1,0 +1,4 @@
+<view style="width:{{width}}px;height:{{height}}px;" class="container">
+    <canvas style="width:{{width}}px;height:{{height}}px;" canvasId="writer-canvas" type="2d" id="writer-canvas" class="writer-canvas"/>
+    <view catchtouchcancel="_touchEnd" catchtouchend="_touchEnd" catchtouchmove="_touchMove" catchtouchstart="_touchStart" class="blocker"></view>
+</view>

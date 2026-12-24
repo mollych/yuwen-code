@@ -1,0 +1,8 @@
+{
+    "navigationBarTitleText": "写一写",
+    "component": true,
+    "navigationBarTextStyle": "black",
+    "usingComponents": {
+        "hanzi-writer-view": "../../../miniprogram_npm/hanzi-writer-miniprogram/hanzi-writer-view"
+    }
+}

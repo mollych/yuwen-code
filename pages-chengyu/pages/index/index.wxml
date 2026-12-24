@@ -1,0 +1,230 @@
+<view style="{{sceneUnitStyle}}" class="index-page">
+    <image src="{{background}}" mode="aspectFill" class="page-bg"/>
+    <view style="{{energyBarStyle}}" bindtap="openEnergyPopup" class="energy-pill">
+        <image src="{{assetBase}}/component/navBar/home-Icon-lives@2x.png" class="energy-icon"/>
+        <view class="energy-text">
+            体力 {{energyValue}}/{{energyTotal}}
+        </view>
+        <view class="energy-plus">
+            +
+        </view>
+    </view>
+    <view style="{{energyRecoverStyle}}" class="energy-recover-tip">
+        {{energyRecoverText}}
+    </view>
+    <view style="{{sceneStyle}}" class="page-container">
+        <image style="{{houseStyle}}" src="{{houseImage}}" mode="aspectFit" bindtap="openFigurePopup" data-type="2" class="home-image"/>
+        <view style="{{mountContainerStyle}}" bindtap="openFigurePopup" data-type="3" class="mount-container">
+            <image style="{{mountBodyStyle}}" src="{{mountBodyImage}}" mode="aspectFit" bindload="onMountImageLoad" class="mount-body {{carLevel>0 ? 'upgraded' : 'locked'}}"/>
+            <image style="{{mountTailStyle}}" src="{{mountTailImage}}" mode="aspectFit" class="mount-tail"/>
+        </view>
+        <view bindtap="openFigurePopup" data-type="1" class="role-container">
+            <image src="{{roleHeadImage}}" mode="aspectFit" class="role-head"/>
+            <image src="{{roleBodyImage}}" mode="aspectFit" class="role-body"/>
+            <view class="role-name-tag">
+                {{roleName}}
+            </view>
+        </view>
+        <view class="side-container">
+            <view class="side-bar left-side">
+                <button bindtap="openEnergyPopup" class="icon-button">
+                    <view class="icon-bg energy-icon-bg">
+                        <image src="{{assetBase}}/index/home-default-yq.png" mode="aspectFit" class="icon-bg-image"/>
+                        <image src="{{assetBase}}/index/home-default-yq-bz@2x.png" mode="aspectFit" class="icon-badge"/>
+                        <image src="{{assetBase}}/index/home-default-yq-jh@2x.png" mode="aspectFit" class="icon-plus"/>
+                    </view>
+                </button>
+                <button bindtap="openRankPopup" class="icon-button">
+                    <image src="{{assetBase}}/index/home-default-phb@2x.png" mode="aspectFit" class="icon-bg"/>
+                </button>
+            </view>
+            <view class="side-bar right-side">
+                <button bindtap="toggleSettingPage" class="icon-button">
+                    <image src="{{assetBase}}/index/home-default-Sy.png" mode="aspectFit" class="icon-bg"/>
+                </button>
+            </view>
+        </view>
+        <view class="bottom-container">
+            <view bindtap="levelUp" data-type="{{upgradeButtonType}}" class="level-up-container move">
+                <image src="{{upgradeButtonImage}}" mode="aspectFit" class="level-up-btn"/>
+            </view>
+            <button bindtap="startGame" class="start-button">
+                <image src="{{assetBase}}/index/home-default-ks2@2x.png" mode="aspectFit" class="start-button-bg"/>
+            </button>
+        </view>
+    </view>
+    <view bindtap="closeFigurePopup" class="figure-popup-mask">
+        <view catchtap="noop" class="figure-popup-card">
+            <image src="{{listTitleImage}}" mode="widthFix" class="figure-popup-title"/>
+            <image src="{{popupCloseImage}}" mode="aspectFit" bindtap="closeFigurePopup" class="figure-popup-close"/>
+            <scroll-view scroll-y="true" scroll-into-view="{{scrollId}}" class="figure-popup-scroll">
+                <view id="{{item.id}}" wx:for="{{list}}" wx:key="id" class="figure-popup-item">
+                    <image src="{{item.background}}" mode="scaleToFill" class="figure-popup-item-bg"/>
+                    <view class="figure-popup-item-content {{item.status}}">
+                        <view class="figure-popup-item-name">
+                            {{item.name}}
+                        </view>
+                        <view style="opacity:1;" class="figure-popup-item-level">
+                            完成第{{item.level}}关
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+    <view catchtap="closeUpgradeReward" class="upgrade-reward-mask">
+        <image src="{{upgradeRewardTitleImage}}" mode="aspectFit" class="upgrade-reward-title"/>
+        <view catchtap="noop" class="upgrade-reward-content">
+            <image src="{{upgradeRewardBgImage}}" mode="aspectFit" class="upgrade-reward-bg"/>
+            <view class="upgrade-reward-icon mount-box">
+                <image src="{{upgradeRewardMountImage}}" mode="aspectFit" bindload="onRewardMountImageLoad" class="upgrade-reward-mount"/>
+                <image style="{{upgradeRewardTailStyle}}" src="{{upgradeRewardTailImage}}" mode="aspectFit" class="upgrade-reward-tail"/>
+            </view>
+        </view>
+        <view bindtap="closeUpgradeReward" class="upgrade-reward-confirm">
+            <image src="{{assetBase}}/index/icon-jsgz-hd@2x.png" mode="aspectFit"/>
+        </view>
+    </view>
+    <view bindtap="closeEnergyPopup" class="home-modal-mask">
+        <view catchtap="noop" class="energy-popup-card">
+            <view class="popup-title">
+                <image src="{{modalTitleBgImage}}" mode="aspectFit" class="popup-title-bg"/>
+                <image src="{{energyPopupTitleImage}}" mode="aspectFit" class="popup-title-text energy"/>
+            </view>
+            <image src="{{modalCloseImage}}" mode="aspectFit" bindtap="closeEnergyPopup" class="home-modal-close close-btn-energy"/>
+            <view class="section-list">
+                <view wx:for="{{energyTaskList}}" wx:key="id" class="energy-task-item">
+                    <image src="{{assetBase}}/index/mflnl-dk@2x.png" mode="aspectFit" class="section-bg-img"/>
+                    <image src="{{item.imageUrl}}" mode="aspectFit" class="section-icon"/>
+                    <view class="section-center">
+                        <view class="center-title">
+                            {{item.title}}
+                        </view>
+                        <view class="center-energy">
+                            <image src="{{assetBase}}/common/icon-ax.png" mode="aspectFit"/>
+                            <view>
+                                x{{item.energyValue}}
+                            </view>
+                        </view>
+                    </view>
+                    <view bindtap="claimEnergy" data-task-type="{{item.id}}" class="section-btn">
+                        <image src="{{item.buttonImg}}" mode="aspectFit" class="btn-img"/>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view bindtap="closeRankPopup" class="home-modal-mask">
+        <view catchtap="noop" class="rank-popup-card">
+            <image src="{{modalCloseImage}}" mode="aspectFit" bindtap="closeRankPopup" class="home-modal-close"/>
+            <view class="rank-tab-row">
+                <view bindtap="switchRankTab" data-tab="world" class="rank-tab-image-box {{activeRankTab==='world' ? 'active' : ''}}">
+                    <image src="{{assetBase}}/rank/icon-gzphb-qw@2x.png" mode="aspectFit" class="rank-tab-image"/>
+                </view>
+                <view bindtap="switchRankTab" data-tab="daily" class="rank-tab-image-box {{activeRankTab==='daily' ? 'active' : ''}}">
+                    <image src="{{assetBase}}/rank/wz-mr@2x.png" mode="aspectFit" class="rank-tab-image"/>
+                </view>
+            </view>
+            <scroll-view scroll-y="true" class="rank-list-scroll">
+                <view wx:for="{{rankList}}" wx:key="rank" class="rank-item">
+                    <image src="{{rankItemBackgroundImage}}" mode="scaleToFill" class="rank-item-bg"/>
+                    <view class="rank-item-inner">
+                        <view class="rank-item-left">
+                            <view class="rank-badge">
+                                <text>
+                                    {{item.rank}}
+                                </text>
+                            </view>
+                            <image src="{{item.avatarUrl}}" mode="aspectFill" class="rank-avatar"/>
+                            <view class="rank-nickname">
+                                {{item.nickname}}
+                            </view>
+                        </view>
+                        <view class="rank-pass-level">
+                            第{{item.passLevel}}关
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="rank-self-item">
+                <image src="{{rankSelfBackgroundImage}}" mode="scaleToFill" class="rank-item-bg self"/>
+                <view class="rank-item-inner self">
+                    <view class="rank-item-left">
+                        <view class="rank-badge self">
+                            <text>
+                                {{selfRank.rank}}
+                            </text>
+                        </view>
+                        <image src="{{selfRank.avatarUrl}}" mode="aspectFill" class="rank-avatar"/>
+                        <view class="rank-nickname">
+                            {{selfRank.nickname}}
+                        </view>
+                    </view>
+                    <view class="rank-pass-level">
+                        未闯关
+                    </view>
+                </view>
+            </view>
+            <view class="rank-button-row"></view>
+        </view>
+    </view>
+    <view bindtap="toggleSettingPage" class="setting-mask"></view>
+    <view catchtap="noop" class="setting-panel">
+        <button open-type="feedback" class="setting-item setting-item-btn">
+            <image src="{{assetBase}}/index/iocn-gnfk@2x.png" mode="aspectFit" class="setting-item-icon"/>
+            <view class="setting-item-text">
+                功能反馈
+            </view>
+        </button>
+        <view bindtap="toggleWordBook" class="setting-item">
+            <image src="{{assetBase}}/index/iocn-scb.png" mode="aspectFit" class="setting-item-icon"/>
+            <view class="setting-item-text">
+                生词本
+            </view>
+        </view>
+        <view bindtap="showFeatureToast" data-title="更多游戏" class="setting-item">
+            <image src="{{assetBase}}/index/iocn-gdyx.png" mode="aspectFit" class="setting-item-icon"/>
+            <view class="setting-item-text">
+                更多游戏
+            </view>
+        </view>
+        <view bindtap="toggleSoundSwitch" class="setting-item">
+            <image src="{{assetBase}}/index/iocn-sy.png" mode="aspectFit" class="setting-item-icon"/>
+            <view class="setting-item-text">
+                关闭声音
+            </view>
+        </view>
+        <view class="setting-meta">
+            <view class="setting-meta-id">
+                用户ID:{{playerShowId}}
+            </view>
+            <view class="setting-meta-version">
+                v{{appVersion}}
+            </view>
+        </view>
+    </view>
+    <view bindtap="toggleWordBook" class="home-modal-mask word-book-mask">
+        <view catchtap="noop" class="word-book-card">
+            <view class="popup-title">
+                <image src="{{modalTitleBgImage}}" mode="aspectFit" class="popup-title-bg"/>
+                <image src="{{wordBookTitleImage}}" mode="aspectFit" class="popup-title-text word-book"/>
+            </view>
+            <image src="{{modalCloseImage}}" mode="aspectFit" bindtap="toggleWordBook" class="home-modal-close"/>
+            <view class="word-book-count">
+                {{wordBookCount}}/{{wordBookMax}}
+            </view>
+            <scroll-view scroll-y="true" class="word-book-list">
+                <view wx:for="{{wordBookList}}" wx:key="title" class="word-book-group">
+                    <view class="word-book-group-title">
+                        {{item.title}}
+                    </view>
+                    <view class="word-book-group-grid">
+                        <view wx:for="{{item.wordList}}" wx:for-item="item3" wx:for-index="index3" wx:key="questionId" class="word-book-entry">
+                            {{item3.word}}
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+</view>

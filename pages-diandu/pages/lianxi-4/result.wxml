@@ -1,0 +1,76 @@
+<scroll-view scrollY="true" class="page">
+    <view class="hero">
+        <view class="hero-deco deco-1">
+            🎉
+        </view>
+        <view class="hero-deco deco-2">
+            ⭐
+        </view>
+        <view class="hero-title">
+            练习成绩单
+        </view>
+        <view class="hero-sub">
+            {{resultData.practiceTitle}}
+        </view>
+    </view>
+    <view class="result-container">
+        <view class="result-card">
+            <view class="badge">
+                <view class="badge-icon">
+                    💪
+                </view>
+                <view class="badge-text">
+                    加油练习！
+                </view>
+            </view>
+            <view class="score-ring {{resultData.correctRate>=80 ? 'excellent' : resultData.correctRate>=60 ? 'good' : 'normal'}}">
+                <view class="score-num">
+                    {{resultData.correctRate}}
+                    <text class="score-unit">
+                        %
+                    </text>
+                </view>
+                <view class="score-label">
+                    正确率
+                </view>
+            </view>
+            <view class="result-info">
+                <view class="result-stat">
+                    <view class="stat-num">
+                        {{resultData.totalCount}}
+                    </view>
+                    <view class="stat-label">
+                        总题数
+                    </view>
+                </view>
+                <view class="result-stat">
+                    <view class="stat-num correct">
+                        {{resultData.correctCount}}
+                    </view>
+                    <view class="stat-label">
+                        答对
+                    </view>
+                </view>
+                <view class="result-stat">
+                    <view class="stat-num wrong">
+                        {{resultData.totalCount-resultData.correctCount}}
+                    </view>
+                    <view class="stat-label">
+                        答错
+                    </view>
+                </view>
+            </view>
+            <view class="complete-time">
+                完成时间：{{resultData.completedTime}}
+            </view>
+            <view class="action-buttons">
+                <button bindtap="startNewPractice" class="action-btn primary">
+                    开始新练习
+                </button>
+                <button open-type="share" class="action-btn secondary">
+                    分享给朋友
+                </button>
+            </view>
+        </view>
+    </view>
+</scroll-view>

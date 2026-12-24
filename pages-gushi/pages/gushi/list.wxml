@@ -1,0 +1,38 @@
+<view class="bg-deco"></view>
+<scroll-view scroll-y="true" class="page-scroll">
+    <view class="hero">
+        <view class="hero-badge">
+            📜 {{gradeLabel}}
+        </view>
+        <view class="hero-title">
+            选一首诗
+        </view>
+        <view class="hero-sub">
+            共 {{poemList.length}} 首古诗 · 点开听朗读看解析
+        </view>
+    </view>
+    <view class="poem-grid">
+        <view style="animation-delay:{{index * 42}}ms" hover-class="card-press" hover-stay-time="120" bindtap="toPoem" data-id="{{item.id}}" wx:for="{{poemList}}" wx:key="id" class="poem-card">
+            <view class="poem-top">
+                <view class="poem-chip">
+                    {{item.num}}
+                </view>
+            </view>
+            <view class="poem-title">
+                {{item.title}}
+            </view>
+            <view class="poem-author">
+                {{item.author}}
+            </view>
+        </view>
+    </view>
+    <view class="share">
+        <button open-type="share" class="share-btn">
+            <text class="share-ico">
+                💛
+            </text>
+            邀请好友一起学
+        </button>
+    </view>
+    <view class="bottom-space"></view>
+</scroll-view>

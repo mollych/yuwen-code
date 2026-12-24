@@ -1,0 +1,77 @@
+<scroll-view scrollY="true" class="page">
+    <view class="hero">
+        <view class="hero-deco deco-1">
+            ✨
+        </view>
+        <view class="hero-deco deco-2">
+            🎈
+        </view>
+        <view class="hero-title">
+            {{practiceTitle}}
+        </view>
+        <view class="hero-sub">
+            听一听，选一选，答对啦！
+        </view>
+    </view>
+    <view class="result-modal {{showResultModal ? 'show' : ''}}">
+        <view class="result-modal-content">
+            <view class="result-crown">
+                🏆
+            </view>
+            <view class="result-title">
+                好友的练习成绩
+            </view>
+            <view class="score-ring {{practiceResult.correctRate>=80 ? 'excellent' : practiceResult.correctRate>=60 ? 'good' : 'normal'}}">
+                <view class="score-num">
+                    {{practiceResult.correctRate}}
+                    <text class="score-unit">
+                        %
+                    </text>
+                </view>
+                <view class="score-label">
+                    正确率
+                </view>
+            </view>
+            <view class="result-info">
+                <view class="result-stat">
+                    <view class="stat-num">
+                        {{practiceResult.totalCount}}
+                    </view>
+                    <view class="stat-label">
+                        总题数
+                    </view>
+                </view>
+                <view class="result-stat">
+                    <view class="stat-num correct">
+                        {{practiceResult.correctCount}}
+                    </view>
+                    <view class="stat-label">
+                        答对
+                    </view>
+                </view>
+                <view class="result-stat">
+                    <view class="stat-num">
+                        {{practiceResult.totalCount-practiceResult.correctCount}}
+                    </view>
+                    <view class="stat-label">
+                        答错
+                    </view>
+                </view>
+            </view>
+            <view class="result-praise">
+                别灰心，再练一次会更好！
+            </view>
+            <view class="result-buttons">
+                <button bindtap="continuePractice" class="result-btn continue-btn">
+                    我也来练习
+                </button>
+                <button open-type="share" class="result-btn share-btn">
+                    分享成绩
+                </button>
+            </view>
+            <view bindtap="closeResultModal" class="result-close">
+                ×
+            </view>
+        </view>
+    </view>
+</scroll-view>

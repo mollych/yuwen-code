@@ -1,0 +1,30 @@
+<view style="height:{{heightTop}}44px" class="topNav">
+    <view style="padding-top:{{heightTop}}px" class="topNavinfo flex-row">
+        <image bindtap="topButton" src="../../images/left-arrow.png" data-topindex="1" class="backBtnIcon flex-grow-0"/>
+        <image bindtap="topButton" src="../../images/top-home.png" data-topindex="2" class="backBtnIcon flex-grow-0"/>
+    </view>
+</view>
+<view class="page BgEf">
+    <view style="top:{{heightTop}}44px" class="GlobalTopTab flex">
+        <view bindtap="tabButton" data-index="0" class="TabButton {{tabindex==0 ? 'curr' : ''}}">
+            答题本
+        </view>
+        <view bindtap="toFalseList" data-index="1" class="TabButton {{tabindex==1 ? 'curr' : ''}}">
+            错题本
+        </view>
+        <view bindtap="ResetCache" data-cache="{{shiziUnit}}" class="TabButton">
+            重新练习
+        </view>
+    </view>
+    <view style="padding-top:{{heightTop}}74px" class="hr50"></view>
+    <view class="flex-col">
+        <view class="flex-grow-1"></view>
+        <view class="lex-grow-0">
+            <image style="width:100%" mode="aspectFit" src="https://resource-cdn.tuxiaobei.com/pinyin_mina/images/nofont.png" class="f"/>
+            <navigator openType="redirect" url="/pages-hanzibaodian/pages/pinyin2hanzi/pinyinUnit" class="GoHome">
+                立即练习
+            </navigator>
+        </view>
+        <view class="flex-grow-1"></view>
+    </view>
+</view>

@@ -1,0 +1,10 @@
+{
+    "navigationBarTitleText": "课本点读",
+    "navigationBarBackgroundColor": "#FFF7E6",
+    "navigationBarTextStyle": "black",
+    "disableScroll": true,
+    "pageOrientation": "auto",
+    "backgroundColor": "#F1F8D8",
+    "backgroundTextStyle": "dark",
+    "usingComponents": {}
+}

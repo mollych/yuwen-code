@@ -1,0 +1,280 @@
+<view class="lexicon-page">
+    <view class="lexicon-shell">
+        <view class="page-heading detail-heading">
+            <text class="eyebrow">
+                📖 {{entry.topicHeading}}
+            </text>
+            <text class="page-subtitle">
+                读懂一个词，发现一份新知识
+            </text>
+        </view>
+        <block wx:if="{{loading}}">
+            <view class="panel state-panel">
+                <view class="state-symbol">
+                    …
+                </view>
+                <text class="state-title">
+                    正在打开词语卡片
+                </text>
+                <text class="state-description">
+                    一起看看它的意思吧
+                </text>
+            </view>
+        </block>
+        <block wx:elif="{{error}}">
+            <view class="panel state-panel">
+                <view class="state-symbol">
+                    !
+                </view>
+                <text class="state-title">
+                    这次没能加载成功
+                </text>
+                <text class="state-description">
+                    {{error}}
+                </text>
+                <button bindtap="retry" loading="{{loading}}" disabled="{{loading}}" hover-class="button-hover" class="button button-secondary state-action {{loading ? 'button-disabled' : ''}}">
+                    再试一次
+                </button>
+            </view>
+        </block>
+        <block wx:elif="{{entry}}">
+            <view class="panel word-panel">
+                <view class="pronunciation-grid">
+                    <button catchtap="readCharacter" hover-class="character-cell-hover" aria-label="朗读{{item.char}}，{{item.pinyin}}" data-index="{{item.index}}" wx:for="{{entry.readingUnits}}" wx:key="key" class="character-cell {{activeReadingIndex=== -2||activeReadingIndex===item.index ? 'character-cell-active' : ''}}">
+                        <view class="pinyin-box">
+                            <view class="pinyin-rule pinyin-rule-1"></view>
+                            <view class="pinyin-rule pinyin-rule-2"></view>
+                            <view class="pinyin-rule pinyin-rule-3"></view>
+                            <view class="pinyin-rule pinyin-rule-4"></view>
+                            <block wx:if="{{activeReadingIndex===item.index&&activePinyin}}">
+                                <text class="cell-pinyin">
+                                    <text>
+                                        {{activePinyin.before}}
+                                    </text>
+                                    <text class="pinyin-letter-active">
+                                        {{activePinyin.current}}
+                                    </text>
+                                    <text>
+                                        {{activePinyin.after}}
+                                    </text>
+                                </text>
+                            </block>
+                            <block wx:else="">
+                                <text class="cell-pinyin">
+                                    {{item.pinyin}}
+                                </text>
+                            </block>
+                        </view>
+                        <view class="hanzi-box">
+                            <view class="hanzi-rule-horizontal"></view>
+                            <view class="hanzi-rule-vertical"></view>
+                            <text class="cell-char">
+                                {{item.char}}
+                            </text>
+                        </view>
+                    </button>
+                </view>
+                <block wx:if="{{!entry.readingAligned&&entry.pinyin}}">
+                    <text class="reading-fallback">
+                        {{entry.pinyin}}
+                    </text>
+                </block>
+                <block wx:if="{{entry.form_pattern||entry.grade_label}}">
+                    <view class="tag-row word-tags">
+                        <text class="tag tag-warm">
+                            {{entry.grade_label}}
+                        </text>
+                        <text class="tag tag-warm">
+                            {{entry.form_pattern}}
+                        </text>
+                    </view>
+                </block>
+                <text class="character-tap-hint">
+                    点击字格，听这个字在词中的读音
+                </text>
+                <button bindtap="toggleSpelling" hover-class="character-cell-hover" disabled="false" aria-label="拼读整个词语" class="pronunciation-control">
+                    <text class="pronunciation-icon">
+                        ▶
+                    </text>
+                    <text>
+                        拼读一遍
+                    </text>
+                </button>
+                <button bindtap="togglePronunciation" hover-class="character-cell-hover" aria-label="朗读整个{{entry.word}}" class="pronunciation-control">
+                    <text class="pronunciation-icon">
+                        🔊
+                    </text>
+                    <text>
+                        朗读整个词语
+                    </text>
+                </button>
+            </view>
+            <block wx:if="{{audioError}}">
+                <text class="pronunciation-error">
+                    {{audioError}}
+                </text>
+            </block>
+            <block wx:if="{{entry.readingNotes.length}}">
+                <view class="panel content-section note-section">
+                    <view class="content-heading">
+                        <text class="section-title">
+                            读音提醒
+                        </text>
+                    </view>
+                    <text class="content-text">
+                        连读：{{entry.spokenPinyin}}
+                    </text>
+                    <view wx:for="{{entry.readingNotes}}" class="note-item">
+                        <text class="content-text">
+                            {{item}}
+                        </text>
+                    </view>
+                    <text class="content-text">
+                        字格保留词条标注，拼音拆分按标注拼读，整词朗读按词中读音。
+                    </text>
+                </view>
+            </block>
+            <block wx:if="{{entry.definition&&entry.showOriginalDefinition}}">
+                <view class="panel content-section definition-section">
+                    <view class="content-heading">
+                        <text class="section-number">
+                            01
+                        </text>
+                        <text class="section-title">
+                            它是什么意思
+                        </text>
+                    </view>
+                    <text user-select="true" class="content-text">
+                        {{entry.definition}}
+                    </text>
+                </view>
+            </block>
+            <block wx:if="{{entry.learning_senses.length}}">
+                <view class="panel content-section">
+                    <view class="content-heading">
+                        <view class="heading-dot"></view>
+                        <text class="section-title">
+                            词义与用法
+                        </text>
+                    </view>
+                    <view wx:for="{{entry.learning_senses}}" wx:key="id" class="note-item">
+                        <text class="item-title">
+                            {{item.pinyin}} · {{item.pos}}
+                        </text>
+                        <text user-select="true" class="content-text">
+                            {{item.definition}}
+                        </text>
+                        <block wx:if="{{item.usage_note}}">
+                            <text class="content-text">
+                                {{item.usage_note}}
+                            </text>
+                        </block>
+                        <block wx:if="{{item.collocations.length}}">
+                            <view class="tag-row">
+                                <text wx:for="{{item.collocations}}" wx:for-item="item3" wx:for-index="index3" class="tag tag-warm">
+                                    {{item3}}
+                                </text>
+                            </view>
+                        </block>
+                        <view wx:for="{{item.examples}}" wx:for-item="item3" wx:for-index="index3" class="example-row">
+                            <text class="example-index">
+                                例
+                            </text>
+                            <text class="content-text example-text">
+                                {{item3}}
+                            </text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:if="{{entry.examples.length}}">
+                <view class="panel content-section">
+                    <view class="content-heading">
+                        <view class="heading-dot"></view>
+                        <text class="section-title">
+                            放进句子里
+                        </text>
+                    </view>
+                    <view wx:for="{{entry.examples}}" class="example-row">
+                        <text class="example-index">
+                            {{index}}1
+                        </text>
+                        <text user-select="true" class="content-text example-text">
+                            {{item}}
+                        </text>
+                    </view>
+                </view>
+            </block>
+            <block wx:if="{{entry.notes.length}}">
+                <view class="panel content-section note-section">
+                    <view class="content-heading">
+                        <view class="heading-dot heading-dot-warm"></view>
+                        <text class="section-title">
+                            学习小贴士
+                        </text>
+                    </view>
+                    <view wx:for="{{entry.notes}}" wx:key="displayKey" class="note-item">
+                        <text class="item-title">
+                            {{item.title}}
+                        </text>
+                        <text user-select="true" class="content-text">
+                            {{item.content}}
+                        </text>
+                    </view>
+                </view>
+            </block>
+            <view class="panel content-section">
+                <view class="content-heading">
+                    <view class="heading-dot"></view>
+                    <text class="section-title">
+                        一起认识的词语
+                    </text>
+                </view>
+                <view wx:for="{{entry.relations}}" wx:key="displayKey" class="relation-item">
+                    <text class="relation-label">
+                        {{item.relationTypeLabel}}
+                    </text>
+                    <text user-select="true" class="related-word">
+                        {{item.word}}
+                    </text>
+                    <block wx:if="{{item.explanation}}">
+                        <text class="content-text relation-explanation">
+                            {{item.explanation}}
+                        </text>
+                    </block>
+                    <block wx:if="{{item.note}}">
+                        <text class="content-text relation-note">
+                            {{item.note}}
+                        </text>
+                    </block>
+                </view>
+            </view>
+            <view class="panel content-section story-section">
+                <view class="content-heading">
+                    <view class="heading-dot heading-dot-warm"></view>
+                    <text class="section-title">
+                        用法情景
+                    </text>
+                </view>
+                <view wx:for="{{entry.stories}}" wx:key="displayKey" class="story-item">
+                    <block wx:if="{{item.title}}">
+                        <text class="item-title story-title">
+                            {{item.title}}
+                        </text>
+                    </block>
+                    <text user-select="true" class="content-text story-text">
+                        {{item.content}}
+                    </text>
+                </view>
+            </view>
+            <view class="detail-practice">
+                <text class="practice-intro">
+                    记住它的意思了吗？来试一试吧
+                </text>
+                <button bindtap="startPractice" hover-class="button-hover" class="button button-primary">
+                    练一练这个词语
+                </button>
+            </view>
+        </block>
+    </view>
+</view>

@@ -1,0 +1,8 @@
+<view class="notice">
+    <view class="notice-title">
+        请在手机微信中打开
+    </view>
+    <button bindtap="exit" class="exit-button">
+        关闭小程序
+    </button>
+</view>

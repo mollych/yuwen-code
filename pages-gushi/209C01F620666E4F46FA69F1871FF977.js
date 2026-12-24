@@ -1,0 +1,22 @@
+module.exports = {
+    title: "清平乐·村居",
+    name: "宋·辛弃疾",
+    line1: "máo yán dī xiǎo",
+    line2: "茅 檐 低 小,",
+    line3: "xī shàng qīng qīng cǎo",
+    line4: "溪 上 青 青 草.",
+    line5: "zuì lǐ wú yīn xiāng mèi hǎo",
+    line6: "醉 里 吴 音 相 媚 好,",
+    line7: "bái fà shuí jiā wēng ǎo",
+    line8: "白 发 谁 家 翁 媪?",
+    line9: "dà ér chú dòu xī dōng",
+    line10: "大 儿 锄 豆 溪 东,",
+    line11: "zhōng ér zhèng zhī jī lóng",
+    line12: "中 儿 正 织 鸡 笼.",
+    line13: "zuì xǐ xiǎo ér wú lài",
+    line14: "最 喜 小 儿 亡 赖,",
+    line15: "xī tóu wò bō lián péng",
+    line16: "溪 头 卧 剥 莲 蓬.",
+    jiexi: "草屋的茅檐又低又小，溪边长满了碧绿的小草。 含有醉意的吴地方言，听起来温柔又美好，那满头白发的老人是谁家的呀？大儿子在溪水东面豆田锄草，二儿子正忙于编织鸡笼。 最令人喜爱的是淘气的小儿子，他正横卧在溪头草丛，剥着刚摘下的莲蓬。",
+    audio: "https://mp-f8b2202e-3122-48e4-9c72-9407860f72c5.cdn.bspapp.com/gushi/gushi56.mp3"
+};

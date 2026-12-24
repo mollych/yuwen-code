@@ -1,0 +1,56 @@
+<view class="list-page">
+    <view style="padding-top:{{headerTopInset}}px;" class="list-shell">
+        <view class="header">
+            <view bindtap="handleBackTap" class="icon-button">
+                {{backIcon}}
+            </view>
+            <view class="progress-card">
+                <view class="progress-top">
+                    <text class="level-text">
+                        拼音列表
+                    </text>
+                    <text class="count-text">
+                        {{totalCount}} 项
+                    </text>
+                </view>
+                <view class="progress-bar">
+                    <view style="width:100%;" class="progress-fill"></view>
+                </view>
+            </view>
+            <view class="star-box">
+                <text class="star-icon">
+                    ★
+                </text>
+                <text class="star-count">
+                    8
+                </text>
+            </view>
+        </view>
+        <view class="hero">
+            <view class="hero-tip">
+                {{promptText}}
+            </view>
+            <view class="hero-subtip">
+                {{desc}}
+            </view>
+        </view>
+        <view class="grid-card">
+            <view class="grid-list {{pinyinList.length>20 ? 'grid-list--dense' : ''}}">
+                <view bindtap="mp3play" data-idx="{{index}}" data-mp3="{{item.mp3}}" data-word="{{item.word}}" wx:for="{{pinyinList}}" wx:key="word" class="grid-item {{active==item.word ? 'active' : ''}} {{playing==item.word ? 'playing' : ''}} {{item.word==' ' ? 'empty' : ''}}">
+                    <view class="grid-indicator"></view>
+                    <view class="grid-word">
+                        {{item.word}}
+                    </view>
+                    <view class="grid-desc">
+                        {{item.desc}}
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="footer">
+            <button open-type="share" class="share-button">
+                分享给好友
+            </button>
+        </view>
+    </view>
+</view>

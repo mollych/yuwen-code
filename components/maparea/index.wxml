@@ -1,0 +1,10 @@
+<view style="position:relative;width:{{fittedWidth}}px;" bindtap="imgtap" class="clear {{fitToScreen ? 'clear--fit' : ''}}">
+    <image style="width:{{fittedWidth}}px;height:{{fittedHeight}}px;" bindload="imgLoad" binderror="imgError" mode="{{imgMode}}" src="{{imgSrc}}" data-mode="{{imgMode}}" data-generation="{{imageGeneration}}" id="maparea-img" class="img img--{{imgMode}}"/>
+    <view class="hotspot-layer {{layoutReady ? '' : 'hotspot-layer--pending'}}"></view>
+    <view aria-hidden="true" class="tap-feedback-layer">
+        <view style="left:{{item.x}}px;top:{{item.y}}px;" wx:for="{{tapFeedbacks}}" wx:key="id" class="tap-feedback">
+            <view class="tap-feedback__glow"></view>
+            <view class="tap-feedback__ring"></view>
+        </view>
+    </view>
+</view>

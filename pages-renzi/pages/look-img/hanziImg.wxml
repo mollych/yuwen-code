@@ -1,0 +1,89 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-info">
+            <view class="hero-title">
+                看图识字
+            </view>
+            <view class="hero-sub">
+                图像联想 + 字形观察 + 笔顺演示
+            </view>
+            <view class="hero-badge">
+                {{progressText}}
+            </view>
+        </view>
+        <view class="hero-side">
+            <view class="hero-hanzi">
+                {{curHanzi}}
+            </view>
+            <view class="hero-pinyin">
+                {{curPinyin}}
+            </view>
+        </view>
+    </view>
+    <view class="preview-card">
+        <view class="mode-tabs">
+            <view bindtap="switchViewMode" data-mode="{{item.key}}" wx:for="{{viewModeOptions}}" wx:key="key" class="mode-tab {{viewMode===item.key ? 'active' : ''}}">
+                {{item.label}}
+            </view>
+        </view>
+        <view class="preview-stage">
+            <image mode="aspectFit" src="{{svgUrl}}" class="preview-image glyph"/>
+            <image mode="aspectFit" src="{{imgUrl}}" class="preview-image photo"/>
+            <view class="preview-empty">
+                <view class="preview-empty-title">
+                    笔顺演示加载失败
+                </view>
+                <view class="preview-empty-sub">
+                    当前汉字的书写数据未能加载
+                </view>
+            </view>
+        </view>
+        <view class="hanzi-card">
+            <view class="hanzi-word">
+                {{curHanzi}}
+            </view>
+            <view class="hanzi-pinyin">
+                {{curPinyin}}
+            </view>
+            <view class="hanzi-tip">
+                跟着笔顺写一写
+            </view>
+        </view>
+    </view>
+    <view class="action-row">
+        <view bindtap="playVoice" hover-class="action-btn-hover" class="action-btn sound-btn">
+            <image mode="aspectFit" src="../../images/voice.png" class="action-icon"/>
+            <view class="action-text">
+                发音
+            </view>
+        </view>
+        <view bindtap="toAll" hover-class="action-btn-hover" class="action-btn list-btn">
+            <image mode="aspectFit" src="../../images/all.png" class="action-icon"/>
+            <view class="action-text">
+                字表
+            </view>
+        </view>
+    </view>
+    <view class="pager-card">
+        <view bindtap="before" hover-class="pager-btn-hover" class="pager-btn">
+            <image mode="aspectFit" src="../../images/left.png" class="pager-icon"/>
+            <view class="pager-text">
+                上一个
+            </view>
+        </view>
+        <view class="pager-center">
+            <view class="pager-current">
+                {{hanziIndex}}1
+            </view>
+            <view class="pager-total">
+                / {{totalCount}}
+            </view>
+        </view>
+        <view bindtap="next" hover-class="pager-btn-hover" class="pager-btn next">
+            <view class="pager-text">
+                下一个
+            </view>
+            <image mode="aspectFit" src="../../images/right.png" class="pager-icon"/>
+        </view>
+    </view>
+</view>

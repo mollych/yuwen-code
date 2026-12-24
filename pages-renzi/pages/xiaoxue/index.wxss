@@ -1,0 +1,639 @@
+page {
+    background: linear-gradient(180deg,#e7f4e7,#f6fbf2 36%,#fff);
+}
+
+.page,page {
+    min-height: 100vh;
+}
+
+.page {
+    box-sizing: border-box;
+    padding: 28rpx 24rpx calc(36rpx + env(safe-area-inset-bottom));
+}
+
+.footer-card,.grade-card,.hero,.overview-card {
+    background: hsla(0,0%,100%,.95);
+    border-radius: 32rpx;
+    box-shadow: 0 16rpx 38rpx rgba(88,160,103,.12);
+}
+
+.hero {
+    background: linear-gradient(135deg,#56bd73,#7fd59a);
+    color: #fff;
+    display: -webkit-flex;
+    display: flex;
+    gap: 20rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 34rpx 30rpx;
+}
+
+.hero-copy {
+    -webkit-flex: 1;
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 52rpx;
+    font-weight: 800;
+    letter-spacing: 4rpx;
+}
+
+.hero-subtitle {
+    color: hsla(0,0%,100%,.92);
+    font-size: 26rpx;
+    line-height: 1.6;
+    margin-top: 14rpx;
+}
+
+.hero-badges {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 20rpx;
+}
+
+.hero-badge {
+    background: hsla(0,0%,100%,.18);
+    border-radius: 999rpx;
+    font-size: 22rpx;
+    font-weight: 700;
+    padding: 8rpx 18rpx;
+}
+
+.hero-side {
+    background: hsla(0,0%,100%,.16);
+    border-radius: 24rpx;
+    padding: 22rpx 18rpx;
+    width: 220rpx;
+}
+
+.hero-side-title {
+    font-size: 24rpx;
+    font-weight: 700;
+}
+
+.hero-side-path {
+    color: hsla(0,0%,100%,.9);
+    font-size: 24rpx;
+    line-height: 1.7;
+    margin-top: 12rpx;
+}
+
+.overview-grid {
+    display: grid;
+    gap: 18rpx;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    margin-top: 22rpx;
+}
+
+.overview-card {
+    padding: 28rpx 18rpx;
+    text-align: center;
+}
+
+.overview-value {
+    color: #2d6b44;
+    font-size: 32rpx;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.overview-label {
+    color: #84a08d;
+    font-size: 22rpx;
+    margin-top: 8rpx;
+}
+
+.section-head {
+    margin-bottom: 18rpx;
+    margin-top: 30rpx;
+}
+
+.section-title {
+    color: #2d6b44;
+    font-size: 34rpx;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    color: #7f9586;
+    font-size: 24rpx;
+    margin-top: 8rpx;
+}
+
+.grade-grid {
+    display: grid;
+    gap: 18rpx;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.grade-card {
+    border-radius: 26rpx;
+    box-sizing: border-box;
+    color: #fff;
+    min-height: 208rpx;
+    overflow: hidden;
+    padding: 16rpx 24rpx;
+    position: relative;
+}
+
+.grade-card::after {
+    background: hsla(0,0%,100%,.16);
+    border-radius: 50%;
+    content: "";
+    height: 120rpx;
+    position: absolute;
+    right: -20rpx;
+    top: -40rpx;
+    width: 120rpx;
+}
+
+.grade-card-hover {
+    -webkit-transform: scale(.98);
+    transform: scale(.98);
+}
+
+.grade-level {
+    font-size: 40rpx;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.grade-level,.grade-name {
+    position: relative;
+    z-index: 1;
+}
+
+.grade-name {
+    font-size: 26rpx;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-top: 8rpx;
+}
+
+.grade-desc {
+    font-size: 24rpx;
+    margin-top: 10rpx;
+    opacity: .94;
+}
+
+.grade-arrow,.grade-desc {
+    position: relative;
+    z-index: 1;
+}
+
+.grade-arrow {
+    -webkit-align-items: center;
+    align-items: center;
+    background: hsla(0,0%,100%,.22);
+    border-radius: 999rpx;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    font-size: 22rpx;
+    font-weight: 700;
+    -webkit-justify-content: center;
+    justify-content: center;
+    line-height: 1.4;
+    margin-top: 12rpx;
+    padding: 6rpx 18rpx;
+}
+
+.footer-card {
+    margin-top: 26rpx;
+    padding: 28rpx;
+}
+
+.footer-title {
+    color: #2d6b44;
+    font-size: 30rpx;
+    font-weight: 800;
+}
+
+.footer-text {
+    color: #678271;
+    font-size: 24rpx;
+    line-height: 1.8;
+    margin-top: 14rpx;
+}
+
+.footer-actions {
+    display: -webkit-flex;
+    display: flex;
+    gap: 18rpx;
+    margin-top: 22rpx;
+}
+
+.footer-link {
+    -webkit-align-items: center;
+    align-items: center;
+    background: #eff8f0;
+    border-radius: 999rpx;
+    box-sizing: border-box;
+    color: #2d6b44;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 72rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    min-width: 180rpx;
+    padding: 0 20rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .page {
+        margin: 0 auto;
+        max-width: 960px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .footer-link,.footer-text,.footer-title,.grade-arrow,.grade-desc,.grade-level,.hero-badge,.hero-side-path,.hero-side-title,.hero-subtitle,.overview-label,.overview-value,.section-subtitle,.section-title {
+        font-size: 16px;
+    }
+
+    .grade-name {
+        font-size: 32px;
+    }
+
+    .hero {
+        gap: calc(6.454545px + .852273vw);
+        padding: calc(10.972727px + 1.448864vw) calc(9.681818px + 1.278409vw);
+    }
+
+    .hero,.overview-card {
+        border-radius: calc(10.327273px + 1.363636vw);
+    }
+
+    .overview-card {
+        padding: calc(9.036364px + 1.193182vw) calc(5.809091px + .767045vw);
+    }
+
+    .grade-card {
+        min-height: calc(65.190909px + 8.607955vw);
+        padding: calc(8.390909px + 1.107955vw) calc(7.745455px + 1.022727vw);
+    }
+
+    .footer-card,.grade-card {
+        border-radius: calc(10.327273px + 1.363636vw);
+    }
+
+    .footer-card {
+        margin-top: calc(8.390909px + 1.107955vw);
+        padding: calc(9.036364px + 1.193182vw);
+    }
+
+    .hero-title {
+        font-size: calc(22.545455px + 2.272727vw);
+        letter-spacing: calc(1.290909px + .170455vw);
+    }
+
+    .hero-subtitle {
+        font-size: calc(9.018182px + .909091vw);
+        margin-top: calc(4.518182px + .596591vw);
+    }
+
+    .hero-badges {
+        gap: calc(3.872727px + .511364vw);
+        margin-top: calc(6.454545px + .852273vw);
+    }
+
+    .hero-badge {
+        border-radius: calc(322.404545px + 42.571023vw);
+        font-size: calc(9.018182px + .909091vw);
+        padding: calc(2.581818px + .340909vw) calc(5.809091px + .767045vw);
+    }
+
+    .hero-side {
+        border-radius: calc(7.745455px + 1.022727vw);
+        padding: calc(7.1px + .9375vw) calc(5.809091px + .767045vw);
+        width: calc(71px + 9.375vw);
+    }
+
+    .hero-side-path,.hero-side-title {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .hero-side-path {
+        margin-top: calc(3.872727px + .511364vw);
+    }
+
+    .overview-grid {
+        gap: calc(5.809091px + .767045vw);
+        margin-top: calc(7.1px + .9375vw);
+    }
+
+    .overview-label,.overview-value {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .overview-label {
+        margin-top: calc(2.581818px + .340909vw);
+    }
+
+    .section-head {
+        margin-bottom: calc(5.809091px + .767045vw);
+        margin-top: calc(9.681818px + 1.278409vw);
+    }
+
+    .section-subtitle,.section-title {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .section-subtitle {
+        margin-top: calc(2.581818px + .340909vw);
+    }
+
+    .grade-grid {
+        gap: calc(5.809091px + .767045vw);
+    }
+
+    .grade-card::after {
+        height: calc(38.727273px + 5.113636vw);
+        right: calc(-6.454545px - .852273vw);
+        top: calc(-12.909091px - 1.704545vw);
+        width: calc(38.727273px + 5.113636vw);
+    }
+
+    .grade-level {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .grade-name {
+        font-size: calc(18.036364px + 1.818182vw);
+        margin-top: calc(4.518182px + .596591vw);
+    }
+
+    .grade-desc {
+        margin-top: calc(3.227273px + .426136vw);
+    }
+
+    .grade-arrow,.grade-desc {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .grade-arrow {
+        border-radius: calc(322.404545px + 42.571023vw);
+        margin-top: calc(7.1px + .9375vw);
+        padding: calc(2.581818px + .340909vw) calc(5.809091px + .767045vw);
+    }
+
+    .footer-text,.footer-title {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .footer-text {
+        margin-top: calc(4.518182px + .596591vw);
+    }
+
+    .footer-actions {
+        gap: calc(5.809091px + .767045vw);
+        margin-top: calc(7.1px + .9375vw);
+    }
+
+    .footer-link {
+        border-radius: calc(322.404545px + 42.571023vw);
+        font-size: calc(9.018182px + .909091vw);
+        height: calc(23.236364px + 3.068182vw);
+        min-width: calc(58.090909px + 7.670455vw);
+        padding: 0 calc(6.454545px + .852273vw);
+    }
+
+    .page {
+        margin: 0 auto;
+        max-width: 1040px;
+        padding-left: 0;
+        padding-right: 0;
+        width: calc(100% - 48px);
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    .grade-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media (min-width:1120px) {
+    .hero {
+        border-radius: 25.6px;
+        gap: 16px;
+        padding: 27.2px 24px;
+    }
+
+    .overview-card {
+        border-radius: 25.6px;
+        padding: 22.4px 14.4px;
+    }
+
+    .grade-card {
+        border-radius: 25.6px;
+        min-height: 161.6px;
+        padding: 20.8px 19.2px;
+    }
+
+    .footer-card {
+        border-radius: 25.6px;
+        margin-top: 20.8px;
+        padding: 22.4px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        letter-spacing: 3.2px;
+    }
+
+    .hero-subtitle {
+        font-size: 19.2px;
+        margin-top: 11.2px;
+    }
+
+    .hero-badges {
+        gap: 9.6px;
+        margin-top: 16px;
+    }
+
+    .hero-badge {
+        border-radius: 799.2px;
+        font-size: 19.2px;
+        padding: 6.4px 14.4px;
+    }
+
+    .hero-side {
+        border-radius: 19.2px;
+        padding: 17.6px 14.4px;
+        width: 176px;
+    }
+
+    .hero-side-path,.hero-side-title {
+        font-size: 19.2px;
+    }
+
+    .hero-side-path {
+        margin-top: 9.6px;
+    }
+
+    .overview-grid {
+        gap: 14.4px;
+        margin-top: 17.6px;
+    }
+
+    .overview-label,.overview-value {
+        font-size: 19.2px;
+    }
+
+    .overview-label {
+        margin-top: 6.4px;
+    }
+
+    .section-head {
+        margin-bottom: 14.4px;
+        margin-top: 24px;
+    }
+
+    .section-title {
+        font-size: 19.2px;
+    }
+
+    .section-subtitle {
+        font-size: 19.2px;
+        margin-top: 6.4px;
+    }
+
+    .grade-grid {
+        gap: 14.4px;
+    }
+
+    .grade-card::after {
+        height: 96px;
+        right: -16px;
+        top: -32px;
+        width: 96px;
+    }
+
+    .grade-level {
+        font-size: 19.2px;
+    }
+
+    .grade-name {
+        font-size: 38.4px;
+        margin-top: 11.2px;
+    }
+
+    .grade-desc {
+        font-size: 19.2px;
+        margin-top: 8px;
+    }
+
+    .grade-arrow {
+        border-radius: 799.2px;
+        margin-top: 17.6px;
+        padding: 6.4px 14.4px;
+    }
+
+    .footer-text,.footer-title,.grade-arrow {
+        font-size: 19.2px;
+    }
+
+    .footer-text {
+        margin-top: 11.2px;
+    }
+
+    .footer-actions {
+        gap: 14.4px;
+        margin-top: 17.6px;
+    }
+
+    .footer-link {
+        border-radius: 799.2px;
+        font-size: 19.2px;
+        height: 57.6px;
+        min-width: 144px;
+        padding: 0 16px;
+    }
+
+    .page {
+        margin: 0 auto;
+        max-width: 1040px;
+        padding-left: 0;
+        padding-right: 0;
+        width: calc(100% - 48px);
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    .grade-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .grade-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .grade-card {
+        -webkit-align-content: center;
+        align-content: center;
+        box-sizing: border-box;
+        -webkit-column-gap: 12px;
+        column-gap: 12px;
+        display: grid;
+        grid-template-areas: "level entry" "term entry";
+        grid-template-columns: minmax(0,1fr) auto;
+        min-height: 120px;
+        padding: 20px;
+        row-gap: 8px;
+    }
+
+    .grade-level {
+        font-size: 30px;
+        grid-area: level;
+        line-height: 1.3;
+    }
+
+    .grade-name {
+        font-size: 18px;
+        grid-area: term;
+        line-height: 1.4;
+        margin: 0;
+    }
+
+    .grade-arrow {
+        align-self: center;
+        font-size: 16px;
+        grid-area: entry;
+        margin: 0;
+        padding: 10px 14px;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width:1120px) {
+    .grade-card {
+        min-height: 132px;
+        padding: 22px 24px;
+    }
+
+    .grade-level {
+        font-size: 34px;
+    }
+
+    .grade-name {
+        font-size: 20px;
+    }
+
+    .grade-arrow {
+        font-size: 18px;
+    }
+}

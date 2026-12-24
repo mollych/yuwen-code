@@ -1,0 +1,333 @@
+<view class="lexicon-page catalog-page">
+    <block wx:if="{{practiceMenuOpen}}">
+        <view bindtap="closePracticeMenu" class="practice-menu-mask"></view>
+    </block>
+    <view class="lexicon-shell">
+        <view class="page-heading catalog-heading">
+            <block wx:if="{{view!=='entries'}}">
+                <block wx:if="{{headingParent}}">
+                    <button bindtap="openBreadcrumb" hover-class="breadcrumb-hover" aria-label="返回{{headingParent.label}}" data-url="{{headingParent.url}}" class="eyebrow heading-parent">
+                        📖 {{headingParent.label}}
+                    </button>
+                </block>
+                <block wx:else="">
+                    <text class="eyebrow">
+                        📖 词语小课堂
+                    </text>
+                </block>
+            </block>
+            <view class="catalog-title-row">
+                <text class="page-title">
+                    {{title}}
+                </text>
+                <block wx:if="{{view==='entries'}}">
+                    <view class="practice-menu-wrap">
+                        <block wx:if="{{!practiceMenuOpen&&!loading&&items.length}}">
+                            <view aria-hidden="true" class="practice-halo"></view>
+                        </block>
+                        <button bindtap="startPractice" disabled="{{loading}}" hover-class="practice-press" aria-label="练一练，收起练习菜单" class="button practice-link {{practiceMenuOpen ? 'practice-open' : ''}} {{loading||!items.length ? 'button-disabled' : 'practice-animated'}}">
+                            <view aria-hidden="true" class="practice-sheen"></view>
+                            <view aria-hidden="true" class="practice-icon">
+                                ✎
+                            </view>
+                            <view class="practice-labels">
+                                <text class="practice-title">
+                                    练一练
+                                </text>
+                                <text class="practice-caption">
+                                    选个练习开始吧
+                                </text>
+                            </view>
+                            <text class="practice-caret {{practiceMenuOpen ? 'practice-caret-open' : ''}}">
+                                ▾
+                            </text>
+                        </button>
+                        <block wx:if="{{practiceMenuOpen}}">
+                            <view class="practice-menu">
+                                <block wx:if="{{kind==='idiom'}}">
+                                    <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="fill" class="practice-menu-item">
+                                        <text class="practice-menu-symbol practice-symbol-orange">
+                                            拼
+                                        </text>
+                                        <view class="practice-menu-copy">
+                                            <text class="practice-menu-title">
+                                                拼词练习
+                                            </text>
+                                            <text class="practice-menu-description">
+                                                选字补全成语
+                                            </text>
+                                        </view>
+                                        <text class="practice-menu-arrow">
+                                            ›
+                                        </text>
+                                    </button>
+                                </block>
+                                <block wx:else="">
+                                    <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="dictation" class="practice-menu-item">
+                                        <text class="practice-menu-symbol practice-symbol-orange">
+                                            ♫
+                                        </text>
+                                        <view class="practice-menu-copy">
+                                            <text class="practice-menu-title">
+                                                词语听写
+                                            </text>
+                                            <text class="practice-menu-description">
+                                                听读音，选字拼词
+                                            </text>
+                                        </view>
+                                        <text class="practice-menu-arrow">
+                                            ›
+                                        </text>
+                                    </button>
+                                    <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="pinyin-word" class="practice-menu-item">
+                                        <text class="practice-menu-symbol practice-symbol-blue">
+                                            拼
+                                        </text>
+                                        <view class="practice-menu-copy">
+                                            <text class="practice-menu-title">
+                                                看音选词
+                                            </text>
+                                            <text class="practice-menu-description">
+                                                看拼音，选汉字
+                                            </text>
+                                        </view>
+                                        <text class="practice-menu-arrow">
+                                            ›
+                                        </text>
+                                    </button>
+                                    <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="word-pinyin" class="practice-menu-item">
+                                        <text class="practice-menu-symbol practice-symbol-purple">
+                                            音
+                                        </text>
+                                        <view class="practice-menu-copy">
+                                            <text class="practice-menu-title">
+                                                看词选音
+                                            </text>
+                                            <text class="practice-menu-description">
+                                                看词语，选拼音
+                                            </text>
+                                        </view>
+                                        <text class="practice-menu-arrow">
+                                            ›
+                                        </text>
+                                    </button>
+                                </block>
+                                <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="meaning" class="practice-menu-item">
+                                    <text class="practice-menu-symbol practice-symbol-green">
+                                        义
+                                    </text>
+                                    <view class="practice-menu-copy">
+                                        <text class="practice-menu-title">
+                                            词义练习
+                                        </text>
+                                        <text class="practice-menu-description">
+                                            读懂词语的意思
+                                        </text>
+                                    </view>
+                                    <text class="practice-menu-arrow">
+                                        ›
+                                    </text>
+                                </button>
+                            </view>
+                        </block>
+                    </view>
+                </block>
+            </view>
+            <block wx:if="{{subtitle}}">
+                <text class="page-subtitle">
+                    {{subtitle}}
+                </text>
+            </block>
+        </view>
+        <block wx:if="{{showCatalogTabs}}">
+            <view class="catalog-tabs">
+                <block wx:if="{{hasGradeCatalog}}">
+                    <button bindtap="switchCatalogTab" hover-class="catalog-tab-hover" aria-label="按年级" data-tab="grades" class="catalog-tab {{catalogTab==='grades' ? 'catalog-tab-active' : ''}}">
+                        按年级
+                    </button>
+                </block>
+                <button bindtap="switchCatalogTab" hover-class="catalog-tab-hover" aria-label="按主题" data-tab="categories" class="catalog-tab {{catalogTab==='categories' ? 'catalog-tab-active' : ''}}">
+                    按主题
+                </button>
+                <button bindtap="switchCatalogTab" hover-class="catalog-tab-hover" aria-label="按字形形式" data-tab="patterns" class="catalog-tab {{catalogTab==='patterns' ? 'catalog-tab-active' : ''}}">
+                    按字形形式
+                </button>
+            </view>
+        </block>
+        <block wx:if="{{legacyNotice}}">
+            <view class="catalog-notice">
+                <text>
+                    {{legacyNotice}}
+                </text>
+            </view>
+        </block>
+        <block wx:if="{{topicNotice}}">
+            <view class="topic-notice">
+                <text>
+                    {{topicNotice}}
+                </text>
+            </view>
+        </block>
+        <block wx:if="{{view!=='entries'}}">
+            <block wx:if="{{metaLoading}}">
+                <view class="panel state-panel">
+                    <view class="state-symbol">
+                        …
+                    </view>
+                    <text class="state-title">
+                        正在整理小书架
+                    </text>
+                    <text class="state-description">
+                        分类目录马上就来啦
+                    </text>
+                </view>
+            </block>
+            <block wx:elif="{{metaError}}">
+                <view class="panel state-panel">
+                    <view class="state-symbol">
+                        !
+                    </view>
+                    <text class="state-title">
+                        目录暂时没能打开
+                    </text>
+                    <text class="state-description">
+                        {{metaError}}
+                    </text>
+                    <button bindtap="retryMeta" loading="{{metaLoading}}" disabled="{{metaLoading}}" hover-class="button-hover" class="button button-secondary state-action {{metaLoading ? 'button-disabled' : ''}}">
+                        再试一次
+                    </button>
+                </view>
+            </block>
+            <block wx:else="">
+                <block wx:if="{{!showCatalogTabs}}">
+                    <view class="section-heading catalog-section-heading">
+                        <text class="section-title">
+                            选一个分类
+                        </text>
+                        <block wx:if="{{cards.length}}"></block>
+                    </view>
+                </block>
+                <block wx:if="{{cards.length}}">
+                    <view class="catalog-grid">
+                        <view wx:for="{{cards}}" wx:key="code" class="catalog-cell">
+                            <button bindtap="openCard" hover-class="catalog-card-hover" aria-label="打开{{item.displayLabel}}" data-code="{{item.code}}" class="catalog-card catalog-tone-{{item.tone}} {{view==='patterns' ? 'pattern-card' : ''}}">
+                                <view class="card-deco"></view>
+                                <block wx:if="{{view!=='patterns'}}">
+                                    <view class="catalog-icon">
+                                        {{item.icon}}
+                                    </view>
+                                </block>
+                                <text class="catalog-card-label">
+                                    {{item.displayLabel}}
+                                </text>
+                                <block wx:if="{{item.displayLabel&&item.displayLabel!==item.label}}">
+                                    <text class="catalog-card-subtitle">
+                                        {{item.label}}
+                                    </text>
+                                </block>
+                                <view class="catalog-card-footer">
+                                    <text class="catalog-count">
+                                        {{item.count}} 个词语
+                                    </text>
+                                    <text class="catalog-arrow">
+                                        ›
+                                    </text>
+                                </view>
+                            </button>
+                        </view>
+                    </view>
+                </block>
+                <block wx:else="">
+                    <view class="panel state-panel">
+                        <view class="state-symbol">
+                            📖
+                        </view>
+                        <text class="state-title">
+                            这个书架正在整理中
+                        </text>
+                        <text class="state-description">
+                            可以沿着上方目录，看看其他分类
+                        </text>
+                    </view>
+                </block>
+                <button bindtap="openAllEntries" hover-class="button-hover" class="button button-secondary all-entries-button">
+                    全部{{parentTopicLabel}}
+                    <text class="inline-arrow">
+                        ›
+                    </text>
+                </button>
+            </block>
+        </block>
+        <block wx:else="">
+            <block wx:if="{{metaError}}">
+                <view class="entries-meta-error">
+                    <text class="inline-error">
+                        {{metaError}}
+                    </text>
+                    <button bindtap="retryMeta" loading="{{metaLoading}}" disabled="{{metaLoading}}" hover-class="button-hover" class="button button-quiet retry-meta {{metaLoading ? 'button-disabled' : ''}}">
+                        重试分类
+                    </button>
+                </view>
+            </block>
+            <view class="section-heading entries-section-heading">
+                <text class="section-title">
+                    词语卡片
+                </text>
+                <text class="section-hint">
+                    共 {{total}} 个
+                </text>
+            </view>
+            <view class="entry-grid">
+                <view wx:for="{{items}}" wx:key="id" class="entry-cell {{item.readingUnits.length>2 ? 'entry-cell-wide' : ''}} {{item.readingCompact ? 'entry-cell-long' : ''}}">
+                    <view bindtap="readWord" hover-class="entry-card-hover" role="button" aria-label="朗读完整词语{{item.word}}" data-id="{{item.id}}" class="entry-card">
+                        <view class="entry-writing-grid">
+                            <button catchtap="readWord" hover-class="entry-character-hover" aria-label="朗读完整词语{{item.word}}" data-id="{{item.id}}" data-index="{{item3.index}}" wx:for="{{item.readingUnits}}" wx:for-item="item3" wx:for-index="index3" wx:key="key" class="entry-character">
+                                <view class="entry-pinyin-box">
+                                    <text class="entry-pinyin">
+                                        {{item3.pinyin}}
+                                    </text>
+                                </view>
+                                <view class="entry-hanzi-box">
+                                    <text class="entry-hanzi kaiti">
+                                        {{item3.char}}
+                                    </text>
+                                </view>
+                            </button>
+                        </view>
+                        <block wx:if="{{!item.readingAligned&&item.pinyin}}">
+                            <text class="reading-fallback">
+                                {{item.pinyin}}
+                            </text>
+                        </block>
+                        <text class="entry-tap-hint">
+                            点击词语，听完整读音
+                        </text>
+                        <view catchtap="openDetail" role="link" aria-label="查看{{item.word}}详情" data-id="{{item.id}}" class="entry-card-footer">
+                            <text class="entry-detail-label">
+                                查看详情
+                            </text>
+                            <text class="entry-arrow">
+                                ›
+                            </text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <block wx:if="{{error&&items.length}}">
+                <view class="panel pagination-error">
+                    <text class="inline-error">
+                        {{error}}
+                    </text>
+                    <button bindtap="retry" loading="{{loadingMore}}" disabled="{{loading}}" hover-class="button-hover" class="button button-secondary pagination-retry {{loading||loadingMore ? 'button-disabled' : ''}}">
+                        重新加载
+                    </button>
+                </view>
+            </block>
+            <block wx:elif="{{items.length&&hasMore}}">
+                <button bindtap="loadMore" loading="{{loadingMore}}" disabled="{{loading}}" hover-class="button-hover" class="button button-secondary load-more {{loading||loadingMore ? 'button-disabled' : ''}}">
+                    正在加载…
+                </button>
+            </block>
+        </block>
+    </view>
+</view>

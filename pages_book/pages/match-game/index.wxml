@@ -1,0 +1,129 @@
+<view class="match-page game-page">
+    <block wx:if="{{loading}}">
+        <view class="notice">
+            正在打乱字卡…
+        </view>
+    </block>
+    <block wx:elif="{{error}}">
+        <view class="notice">
+            {{error}}
+            <button bindtap="load" class="primary">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:elif="{{!total}}">
+        <view class="notice">
+            这个单元的字卡正在准备中
+            <button bindtap="back" class="primary">
+                返回单元
+            </button>
+        </view>
+    </block>
+    <block wx:else="">
+        <view class="game-heading">
+            <view class="game-title-group">
+                <text class="unit-title">
+                    {{title}}
+                </text>
+                <text class="game-mode-label {{mode==='hell' ? 'game-mode-hell' : ''}}">
+                    {{difficultyName}}
+                </text>
+            </view>
+            <text class="score">
+                已配对 
+                <text class="score-num">
+                    {{count}}
+                </text>
+                 / {{total}}
+            </text>
+        </view>
+        <block wx:if="{{mode!=='hell'}}">
+            <view class="game-mode">
+                <text>
+                    边消边补 · 随机换位
+                </text>
+            </view>
+        </block>
+        <view class="progress-track">
+            <view style="width:{{percent}}%" class="progress-fill"></view>
+        </view>
+        <view class="game-board">
+            <view class="game-board-heading">
+                <view class="game-hint">
+                    {{hint}}
+                </view>
+                <button bindtap="toggleMusic" hover-class="music-pressed" aria-label="关闭背景音乐" class="music-toggle {{musicPlaying ? 'music-active' : ''}}">
+                    <image src="../../images/music-on.svg" mode="aspectFit" class="music-icon"/>
+                </button>
+            </view>
+            <block wx:if="{{!finished}}">
+                <view class="tile-grid {{mode==='hell' ? 'stacked-grid' : ''}}">
+                    <view style="{{item.position}}" wx:for="{{tiles}}" wx:key="key" class="tile-slot {{item.empty ? 'slot-empty' : ''}} {{item.blocked ? 'slot-blocked' : ''}} {{mode==='hell'?'stack-layer-'+item.layer:''}}">
+                        <block wx:if="{{!item.empty}}">
+                            <button bindtap="choose" disabled="{{item.blocked}}" hover-class="tile-pressed" aria-label="{{item.label}}，被覆盖，暂不可配对" data-index="{{item.index}}" class="tile tile-{{item.kind}} {{item.long ? 'tile-long' : ''}} {{item.state}} {{item.blocked ? 'tile-blocked' : ''}}">
+                                {{item.label}}
+                            </button>
+                        </block>
+                    </view>
+                </view>
+            </block>
+            <block wx:else="">
+                <view class="tile-grid">
+                    <view class="success">
+                        <view class="success-medal">
+                            ★
+                        </view>
+                        <view class="success-title">
+                            全部消除！
+                        </view>
+                        <view class="success-note">
+                            又认熟了 {{total}} 个汉字
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <view class="game-actions">
+                <button hover-class="pressed" bindtap="restart" class="secondary">
+                    再玩一次
+                </button>
+                <button hover-class="pressed" bindtap="upgradeDifficulty" aria-label="升级难度，挑战{{nextRank}}" class="primary">
+                    升级难度
+                </button>
+            </view>
+            <block wx:if="{{finished&&nextRank}}">
+                <button bindtap="back" hover-class="pressed" class="return-unit-link">
+                    返回单元
+                </button>
+            </block>
+        </view>
+        <view class="collected">
+            <view class="collected-heading">
+                已经配对
+                <text>
+                    {{count}} 组
+                </text>
+            </view>
+            <view class="collected-tip">
+                ♪ 点击字卡听读音
+            </view>
+            <block wx:if="{{!matched.length}}">
+                <view class="collected-empty">
+                    消除的汉字会收集在这里
+                </view>
+            </block>
+            <block wx:else="">
+                <view class="collected-grid">
+                    <button bindtap="readMatched" hover-class="collected-pressed" aria-label="{{item.text}}，点击听读音" data-id="{{item.id}}" wx:for="{{matched}}" wx:key="id" class="collected-item">
+                        <text class="collected-pinyin">
+                            {{item.pinyin}}
+                        </text>
+                        <text class="collected-hanzi">
+                            {{item.text}}
+                        </text>
+                    </button>
+                </view>
+            </block>
+        </view>
+    </block>
+</view>

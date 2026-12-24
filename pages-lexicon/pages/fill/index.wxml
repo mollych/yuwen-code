@@ -1,0 +1,181 @@
+<view class="lexicon-page practice-page idiom-practice-page {{checked ? 'practice-checked' : ''}}">
+    <view class="lexicon-shell practice-shell">
+        <view class="page-heading">
+            <text class="eyebrow">
+                成语小挑战
+            </text>
+            <text class="page-title">
+                拼词练习
+            </text>
+            <text class="page-subtitle">
+                选两个字，把成语补完整
+            </text>
+        </view>
+        <block wx:if="{{loading}}">
+            <view class="panel state-panel">
+                <text class="state-title">
+                    正在准备这组练习…
+                </text>
+            </view>
+        </block>
+        <block wx:elif="{{error}}">
+            <view class="panel state-panel">
+                <text class="state-title">
+                    练习还没准备好
+                </text>
+                <text class="state-description">
+                    {{error}}
+                </text>
+                <button bindtap="retry" class="button button-primary state-action">
+                    再试一次
+                </button>
+                <button bindtap="backToList" class="button button-quiet state-action">
+                    返回成语列表
+                </button>
+            </view>
+        </block>
+        <block wx:elif="{{finished}}">
+            <view class="panel finish-panel">
+                <view class="finish-mark">
+                    ✓
+                </view>
+                <text class="finish-title">
+                    这组练习完成啦！
+                </text>
+                <view class="score-card">
+                    <text class="score-value">
+                        {{scoreText}}
+                    </text>
+                    <text class="score-caption">
+                        答对 {{correctCount}} 题 / 共 {{totalQuestions}} 题
+                    </text>
+                </view>
+                <view class="finish-actions">
+                    <button bindtap="restart" class="button button-primary">
+                        再练一组
+                    </button>
+                    <button open-type="share" class="button button-secondary">
+                        分享这组练习
+                    </button>
+                    <button bindtap="backToList" class="button button-quiet">
+                        返回成语列表
+                    </button>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{currentQuestion}}">
+            <view class="question-progress">
+                <text class="progress-label">
+                    补全成语
+                </text>
+                <view>
+                    <text class="progress-current">
+                        {{questionIndex}}1
+                    </text>
+                    <text class="progress-total">
+                         / {{totalQuestions}} 题
+                    </text>
+                </view>
+            </view>
+            <view class="practice-workspace">
+                <view class="panel fill-panel practice-prompt">
+                    <view class="fill-word {{slots.length>4 ? 'fill-word-long' : ''}}">
+                        <view wx:for="{{slots}}" wx:key="index" class="fill-reading-cell">
+                            <text class="fill-pinyin">
+                                {{item.pinyin}}
+                            </text>
+                            <block wx:if="{{item.blank}}">
+                                <button size="mini" disabled="{{checked}}" bindtap="selectBlank" aria-label="第{{item.blankIndex}}1个空，{{item.char}}" data-index="{{item.blankIndex}}" class="fill-slot fill-blank {{item.active ? 'fill-active' : ''}} {{checked?result.correct?'fill-correct':'fill-review':''}}">
+                                    <text class="fill-character">
+                                        {{item.char}}
+                                    </text>
+                                    <text class="blank-number">
+                                        {{item.blankIndex}}1
+                                    </text>
+                                </button>
+                            </block>
+                            <block wx:else="">
+                                <view class="fill-slot">
+                                    <text class="fill-character">
+                                        {{item.char}}
+                                    </text>
+                                </view>
+                            </block>
+                        </view>
+                    </view>
+                    <text class="fill-instruction">
+                        记住这个成语，继续下一题吧
+                    </text>
+                    <block wx:if="{{currentQuestion.definition}}">
+                        <view class="fill-hint">
+                            <text class="hint-label">
+                                词义提示
+                            </text>
+                            <text>
+                                {{currentQuestion.definition}}
+                            </text>
+                        </view>
+                    </block>
+                </view>
+                <view class="practice-answer-area">
+                    <view class="tile-heading">
+                        <text>
+                            选字填空
+                        </text>
+                        <text class="tile-count">
+                            已选 {{filledCount}} / 2
+                        </text>
+                    </view>
+                    <view class="fill-options">
+                        <view wx:for="{{options}}" wx:key="id" class="fill-option-cell">
+                            <button size="mini" disabled="{{checked}}" bindtap="selectOption" hover-class="fill-option-hover" aria-label="{{item.char}}，已选，点击撤回" data-id="{{item.id}}" class="fill-option {{item.used ? 'fill-option-used' : ''}}">
+                                {{item.char}}
+                                <block wx:if="{{item.used}}">
+                                    <text class="tile-check">
+                                        ✓
+                                    </text>
+                                </block>
+                            </button>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view aria-hidden="{{!checked}}" class="panel feedback-panel {{checked ? '' : 'practice-pending'}} {{result.correct ? 'feedback-correct' : 'feedback-review'}}">
+                <text class="feedback-title">
+                    答对啦！
+                </text>
+                <text class="fill-answer">
+                    {{currentQuestion.word}}
+                </text>
+            </view>
+            <view class="practice-footer">
+                <view aria-hidden="{{!checked}}" class="question-actions {{checked ? '' : 'practice-pending'}}">
+                    <text class="fill-instruction auto-next-note">
+                        即将进入下一题…
+                    </text>
+                </view>
+                <button open-type="share" class="button button-quiet fill-share">
+                    分享同一组练习
+                </button>
+            </view>
+        </block>
+        <block wx:else="">
+            <view class="panel state-panel">
+                <text class="state-title">
+                    这个分类暂时没有可拼的成语
+                </text>
+                <text class="state-description">
+                    换一个年级或分类试试吧
+                </text>
+                <button bindtap="backToList" class="button button-secondary state-action">
+                    返回成语列表
+                </button>
+            </view>
+        </block>
+    </view>
+    <block wx:if="{{showConfetti}}">
+        <view aria-hidden="true" class="fill-confetti">
+            <view style="left:{{item.left}}%;background:{{item.color}};animation-delay:{{item.delay}}ms;animation-duration:{{item.dur}}ms;" wx:for="{{confetti}}" wx:key="index" class="fill-confetti-piece"></view>
+        </view>
+    </block>
+</view>

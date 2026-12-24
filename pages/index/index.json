@@ -1,0 +1,8 @@
+{
+    "navigationBarTitleText": "拼音发音天天练",
+    "navigationBarBackgroundColor": "#69B86B",
+    "navigationBarTextStyle": "white",
+    "usingComponents": {
+        "my-top-tip": "/components/my-top-tip/my-top-tip"
+    }
+}

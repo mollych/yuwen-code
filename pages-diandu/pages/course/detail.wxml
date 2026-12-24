@@ -1,0 +1,11 @@
+<view class="container">
+    <view class="header">
+        <image src="/images/header.png" class="background-image"/>
+    </view>
+    <view class="pyList">
+        <view bindtap="setItemIndex" data-index="{{index}}" wx:for="{{course.pyList}}" wx:key="index">
+            {{item}}
+        </view>
+    </view>
+    <view class="pyStuday"></view>
+</view>

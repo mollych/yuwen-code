@@ -1,0 +1,11 @@
+<view class="reader-page">
+    <maparea fit-to-screen="true" debug="true" tap-feedback="true" hrefAreaColor="{{hrefAreaColor}}" hrefAreas="{{mapHrefAreas}}" img="{{imgSrc}}" mode="{{mode}}" noHrefAreaColor="{{noHrefAreaColor}}" noHrefAreas="{{mapNoHrefAreas}}"></maparea>
+    <view class="dianduye">
+        <button bindtap="goto_pages" data-url="/dupinyin/pages/yd2-2/yd2-2" class="dianduye25">
+            上一页
+        </button>
+        <button bindtap="goto_pages" data-url="/dupinyin/pages/py5/py5" class="dianduye25">
+            下一页
+        </button>
+    </view>
+</view>

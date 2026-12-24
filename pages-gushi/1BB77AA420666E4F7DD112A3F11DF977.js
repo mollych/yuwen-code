@@ -1,0 +1,20 @@
+module.exports = {
+    title: "敕勒歌",
+    name: "南北朝·北朝民歌",
+    line1: "chì lè chuān",
+    line2: "敕 勒 川，",
+    line3: "yīn shān xià",
+    line4: "阴 山 下.",
+    line5: "tiān sì qióng lú",
+    line6: "天 似 穹 庐，",
+    line7: "lóng gài sì yě",
+    line8: "笼 盖 四 野.",
+    line9: "tiān cāng cāng",
+    line10: "天 苍 苍，",
+    line11: "yě máng máng",
+    line12: "野 茫 茫.",
+    line13: "fēng chuī cǎo dī xiàn niú yáng",
+    line14: "风 吹 草 低 见 牛 羊.",
+    jiexi: "辽阔的敕勒大平原，就在阴山脚下。 敕勒川的天空啊，看起来好像牧民们居住的毡帐一般。它的四面与大地相连。 蔚蓝的天空一望无际，碧绿的原野茫茫不尽。",
+    audio: "https://mp-f8b2202e-3122-48e4-9c72-9407860f72c5.cdn.bspapp.com/gushi/gushi20.mp3"
+};

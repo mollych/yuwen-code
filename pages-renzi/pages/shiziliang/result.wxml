@@ -1,0 +1,181 @@
+<view class="header">
+    <view class="header-content">
+        <view class="celebration-icon">
+            🎉
+        </view>
+        <view class="header-title">
+            识字量测试结果
+        </view>
+        <view class="header-subtitle">
+            恭喜完成测试！
+        </view>
+    </view>
+</view>
+<view class="resultBox">
+    <view class="achievement-banner">
+        <view class="achievement-icon">
+            🏆
+        </view>
+        <view class="achievement-text">
+            <view class="achievement-title">
+                加油哦！
+            </view>
+            <view class="achievement-desc">
+                从小学一年级到六年级的
+                <text class="highlight">
+                    2800
+                </text>
+                多汉字中，挑选出最重要的
+                <text class="highlight">
+                    {{total}}
+                </text>
+                个字
+            </view>
+        </view>
+    </view>
+    <view class="result-card">
+        <view class="score-section">
+            <view class="score-circle">
+                <view class="score-number">
+                    {{rate}}%
+                </view>
+                <view class="score-label">
+                    超越率
+                </view>
+            </view>
+            <view class="score-stats">
+                <view class="stat-item">
+                    <view class="stat-icon">
+                        👥
+                    </view>
+                    <view class="stat-text">
+                        已有
+                        <text class="stat-number">
+                            {{totalPeople}}
+                        </text>
+                        人参与
+                    </view>
+                </view>
+                <view class="stat-item">
+                    <view class="stat-icon">
+                        🎯
+                    </view>
+                    <view class="stat-text">
+                        超越了
+                        <text class="stat-number">
+                            {{rate}}%
+                        </text>
+                        的小朋友
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="divider"></view>
+        <view class="performance-section">
+            <view class="performance-title">
+                📊 答题表现
+            </view>
+            <view class="performance-stats">
+                <view class="performance-item total">
+                    <view class="performance-number">
+                        {{hanziTestSuccess}}{{hanziTestFail}}
+                    </view>
+                    <view class="performance-label">
+                        总题数
+                    </view>
+                    <view class="performance-icon">
+                        📝
+                    </view>
+                </view>
+                <view class="performance-item correct">
+                    <view class="performance-number">
+                        {{hanziTestSuccess}}
+                    </view>
+                    <view class="performance-label">
+                        答对
+                    </view>
+                    <view class="performance-icon">
+                        ✅
+                    </view>
+                </view>
+                <view class="performance-item wrong">
+                    <view class="performance-number">
+                        {{hanziTestFail}}
+                    </view>
+                    <view class="performance-label">
+                        答错
+                    </view>
+                    <view class="performance-icon">
+                        ❌
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="divider"></view>
+        <view class="level-section">
+            <view class="level-icon">
+                🌟
+            </view>
+            <view class="level-content">
+                <view class="level-title">
+                    识字量评估
+                </view>
+                <view class="level-result">
+                    <text>
+                        您的识字量约为
+                    </text>
+                    <text class="level-number">
+                        {{ziLiang}}
+                    </text>
+                    <text>
+                        字
+                    </text>
+                </view>
+                <view class="level-grade">
+                    <text>
+                        已达到
+                    </text>
+                    <text class="grade-highlight">
+                        小学{{nj}}{{level}}
+                    </text>
+                    <text>
+                        水平
+                    </text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="action-section">
+        <view class="share-encouragement">
+            <view class="share-icon">
+                🎊
+            </view>
+            <view class="share-text">
+                <view class="share-title">
+                    分享你的成就
+                </view>
+                <view class="share-subtitle">
+                    让朋友们看看你的识字水平吧！
+                </view>
+            </view>
+        </view>
+        <view class="button-group">
+            <button openType="share" class="share-btn primary">
+                <view class="btn-icon">
+                    📤
+                </view>
+                <view class="btn-text">
+                    分享成绩
+                </view>
+            </button>
+            <view bindtap="toCheck" class="retry-btn">
+                <view class="btn-icon">
+                    🔄
+                </view>
+                <view class="btn-text">
+                    重新测试
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

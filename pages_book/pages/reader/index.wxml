@@ -1,0 +1,481 @@
+<view class="reader">
+    <view bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchCancel" class="paper-area">
+        <block wx:if="{{loading}}">
+            <view class="reader-state">
+                <view class="state-mark">
+                    语
+                </view>
+                <text>
+                    正在翻开课本…
+                </text>
+            </view>
+        </block>
+        <block wx:elif="{{error}}">
+            <view class="reader-state">
+                <text>
+                    {{error}}
+                </text>
+                <button bindtap="retry">
+                    重新加载
+                </button>
+            </view>
+        </block>
+        <block wx:elif="{{page}}">
+            <block wx:if="{{page.image_url}}">
+                <view class="paper-viewport">
+                    <view style="{{canvasStyle}}" class="paper-canvas">
+                        <view style="{{paperStyle}}" class="paper">
+                            <block wx:if="{{imageMounted}}">
+                                <image src="{{page.image_url}}" mode="aspectFit" bindload="imageLoad" binderror="imageFail" data-id="{{page.id}}" data-token="{{imageToken}}" class="page-image"/>
+                            </block>
+                            <block wx:if="{{audioEnabled&&imageLoaded&&!imageError&&paperStyle}}">
+                                <block wx:if="{{item.visible}}">
+                                    <button style="{{item.style}}" bindtap="tapPoint" aria-label="{{item.caption}}" data-id="{{item.id}}" class="hotspot {{activePoint===item.id ? 'selected' : ''}} {{item.hasAudio ? '' : 'silent'}}">
+                                        <text class="point-number">
+                                            {{item.number}}
+                                        </text>
+                                    </button>
+                                </block>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:if="{{imageError}}">
+                <view class="reader-state image-state">
+                    <text>
+                        课本图片加载失败
+                    </text>
+                    <text class="state-hint">
+                        请检查网络，或试着打开大图
+                    </text>
+                    <button bindtap="retryImage">
+                        重新加载图片
+                    </button>
+                    <button bindtap="previewImage">
+                        查看大图
+                    </button>
+                </view>
+            </block>
+            <block wx:elif="{{!page.image_url}}">
+                <view class="reader-state">
+                    <view class="state-mark">
+                        语
+                    </view>
+                    <text>
+                        {{page.emptyText}}
+                    </text>
+                    <text class="state-hint">
+                        本页暂无课本图片
+                    </text>
+                </view>
+            </block>
+            <block wx:elif="{{!imageLoaded}}">
+                <view class="image-loading">
+                    图片加载中…
+                </view>
+            </block>
+        </block>
+        <block wx:if="{{pages.length}}">
+            <picker range="{{pages}}" range-key="displayLabel" value="{{pickerIndex}}" bindchange="pickPage" class="page-position">
+                <view>
+                    {{pickerIndex}}1 / {{pages.length}} 页⌄
+                </view>
+            </picker>
+        </block>
+    </view>
+    <view class="reader-bottom">
+        <block wx:if="{{audioError}}">
+            <view class="reading-error">
+                {{audioError}}
+            </view>
+        </block>
+        <view class="learning-actions">
+            <button bindtap="openStudy" disabled="{{loading}}" data-mode="characters" class="learning-action character-action">
+                <text class="action-title">
+                    字卡
+                </text>
+                <text class="action-caption">
+                    本页 {{studyData.characters.length}} 个生字
+                </text>
+            </button>
+            <button bindtap="openStudy" disabled="{{loading}}" data-mode="words" class="learning-action word-action">
+                <text class="action-title">
+                    词卡
+                </text>
+                <text class="action-caption">
+                    本页词语
+                </text>
+            </button>
+            <button bindtap="playAll" disabled="{{loading}}" class="learning-action read-action {{playing ? 'is-playing' : ''}}">
+                <text class="action-title">
+                    停止播放
+                </text>
+                <text class="action-caption">
+                    正在朗读
+                </text>
+            </button>
+        </view>
+        <view class="pagination">
+            <button bindtap="previous" disabled="{{!audioEnabled}}">
+                ‹ 上一页
+            </button>
+            <button bindtap="openStudy" disabled="{{loading}}" data-mode="practice" class="practice-action">
+                本页练习
+            </button>
+            <button bindtap="next" disabled="{{!audioEnabled}}">
+                下一页 ›
+            </button>
+        </view>
+    </view>
+    <block wx:if="{{studyOpen}}">
+        <view class="study-overlay">
+            <view bindtap="closeStudy" catchtouchmove="stopStudyTouch" class="study-backdrop"></view>
+            <view class="study-sheet">
+                <view class="study-heading">
+                    <view class="study-tabs">
+                        <button bindtap="studyTab" disabled="{{studyLoading}}" data-mode="characters">
+                            字卡
+                        </button>
+                        <button bindtap="studyTab" disabled="{{studyLoading}}" data-mode="words">
+                            词卡
+                        </button>
+                        <button bindtap="studyTab" data-mode="practice">
+                            认读自测
+                        </button>
+                    </view>
+                    <button bindtap="closeStudy" class="study-close">
+                        关闭
+                    </button>
+                </view>
+                <scroll-view scroll-y="true" enhanced="true" show-scrollbar="false" scroll-into-view="study-card-top-{{studyMediaToken}}" class="study-scroll">
+                    <view id="study-card-top-{{studyMediaToken}}" class="study-scroll-content">
+                        <block wx:if="{{studyLoading}}">
+                            <view class="study-state">
+                                正在整理本页字词…
+                            </view>
+                        </block>
+                        <block wx:elif="{{studyError}}">
+                            <view class="study-state">
+                                <text>
+                                    {{studyError}}
+                                </text>
+                                <button bindtap="loadStudy">
+                                    重新加载
+                                </button>
+                            </view>
+                        </block>
+                        <block wx:elif="{{!studyEntries.length}}">
+                            <view class="study-state">
+                                <text>
+                                    本页尚未收录练习字词
+                                </text>
+                                <text class="study-state-hint">
+                                    字词卡片还需整理，可以先点读课本
+                                </text>
+                                <button bindtap="loadStudy">
+                                    重新加载
+                                </button>
+                            </view>
+                        </block>
+                        <block wx:elif="{{practiceDone&&studyMode==='practice'}}">
+                            <view class="practice-result">
+                                <text class="study-title">
+                                    本轮认读完成
+                                </text>
+                                <text class="result-number">
+                                    {{practiceKnown}}
+                                    <text>
+                                         / {{practiceTotal}}
+                                    </text>
+                                </text>
+                                <text class="result-caption">
+                                    个字词已标记为认识
+                                </text>
+                                <button bindtap="retryStudyPractice" class="study-primary">
+                                    再认一认不熟悉的
+                                </button>
+                                <button bindtap="closeStudy" class="study-return">
+                                    回到课本
+                                </button>
+                            </view>
+                        </block>
+                        <block wx:else="">
+                            <view class="study-card {{studyCurrent.kind==='word' ? 'is-word' : ''}}">
+                                <view class="study-card-heading">
+                                    <text class="study-card-type">
+                                        生字卡 · {{studyIndex}}1 / {{studyEntries.length}}
+                                    </text>
+                                    <block wx:if="{{studyCurrent.kind==='character'&&studyDetails&&studyDetails.visualTabs.length>1}}">
+                                        <view class="study-visual-tabs">
+                                            <button bindtap="selectStudyVisual" aria-label="查看{{item.label}}" data-key="{{item.key}}" data-token="{{studyMediaToken}}" wx:for="{{studyDetails.visualTabs}}" wx:key="key">
+                                                {{item.label}}
+                                            </button>
+                                        </view>
+                                    </block>
+                                </view>
+                                <block wx:if="{{studyCurrent.kind==='character'}}">
+                                    <view class="study-character-stage">
+                                        <block wx:if="{{studyVisualKey==='stroke'}}"></block>
+                                        <block wx:else=""></block>
+                                    </view>
+                                </block>
+                                <block wx:else="">
+                                    <text class="study-text {{studyCurrent.text.length>4 ? 'long-text' : ''}}">
+                                        {{studyCurrent.text}}
+                                    </text>
+                                </block>
+                                <block wx:if="{{studyCurrent.kind==='character'&&studyDetails}}">
+                                    <view class="study-visual-caption">
+                                        <block wx:if="{{studyWriting}}"></block>
+                                        <block wx:elif="{{studyWriterMounted}}"></block>
+                                        <block wx:else=""></block>
+                                    </view>
+                                </block>
+                                <block wx:if="{{studyMode==='practice'&&!answerVisible}}">
+                                    <text class="study-card-note">
+                                        先读出这个字，再看答案
+                                    </text>
+                                </block>
+                                <block wx:elif="{{studyWriterFailed}}">
+                                    <text class="study-card-note">
+                                        笔顺暂时无法展示，可以先认读这个字
+                                    </text>
+                                </block>
+                            </view>
+                            <block wx:if="{{studyDetailLoading}}">
+                                <view class="study-detail-status">
+                                    正在加载字卡详情…
+                                </view>
+                            </block>
+                            <block wx:elif="{{studyDetailError}}">
+                                <view class="study-detail-status">
+                                    <text>
+                                        {{studyDetailError}}
+                                    </text>
+                                    <button bindtap="retryStudyDetails" class="study-audio">
+                                        重新获取
+                                    </button>
+                                </view>
+                            </block>
+                            <block wx:if="{{studyDetails&&(studyMode!=='practice'||answerVisible)}}">
+                                <view class="study-section study-reading">
+                                    <view class="study-section-heading study-reading-heading">
+                                        <view class="study-reading-labels">
+                                            <text class="study-section-title">
+                                                拆分拼读
+                                            </text>
+                                            <block wx:if="{{studyDetails.spellingLabel}}">
+                                                <text class="study-detail-note">
+                                                    {{studyDetails.spellingLabel}}
+                                                </text>
+                                            </block>
+                                        </view>
+                                        <block wx:if="{{studyDetails.pronunciationUrl||studyDetails.spellingComplete}}">
+                                            <view class="study-reading-actions">
+                                                <block wx:if="{{studyDetails.pronunciationUrl}}">
+                                                    <button bindtap="playStudyPronunciation" disabled="{{!audioEnabled}}" class="study-audio {{studyAudioActive==='pronunciation' ? 'is-playing' : ''}}">
+                                                        听发音
+                                                    </button>
+                                                </block>
+                                                <block wx:if="{{studyDetails.spellingComplete}}">
+                                                    <button bindtap="playStudySpelling" disabled="{{!audioEnabled}}" class="study-audio study-blend {{studyAudioActive==='spelling' ? 'is-playing' : ''}}">
+                                                        拆分连读
+                                                    </button>
+                                                </block>
+                                            </view>
+                                        </block>
+                                    </view>
+                                    <block wx:if="{{studyDetails.spellingParts.length}}">
+                                        <view class="study-spelling">
+                                            <view wx:for="{{studyDetails.spellingParts}}" wx:key="key" class="study-spelling-part">
+                                                <block wx:if="{{item.separator}}">
+                                                    <text class="study-spelling-plus">
+                                                        {{item.separator}}
+                                                    </text>
+                                                </block>
+                                                <button bindtap="playStudyStep" disabled="{{!audioEnabled}}" data-index="{{item.index}}" class="study-spelling-step role-{{item.role}} {{studySpellingStep===item.key ? 'is-playing' : ''}}">
+                                                    <text>
+                                                        {{item.text}}
+                                                    </text>
+                                                    <block wx:if="{{item.label}}">
+                                                        <text class="study-step-label">
+                                                            {{item.label}}
+                                                        </text>
+                                                    </block>
+                                                </button>
+                                            </view>
+                                        </view>
+                                    </block>
+                                    <block wx:if="{{studyDetails.spellingResults.length}}">
+                                        <view class="study-spelling-results">
+                                            <button bindtap="playStudyStep" disabled="{{!audioEnabled}}" data-index="{{item.index}}" wx:for="{{studyDetails.spellingResults}}" wx:key="key" class="study-spelling-step {{studySpellingStep===item.key ? 'is-playing' : ''}}">
+                                                <text>
+                                                    {{item.text}}
+                                                </text>
+                                                <block wx:if="{{item.label}}">
+                                                    <text class="study-step-label">
+                                                        {{item.label}}
+                                                    </text>
+                                                </block>
+                                            </button>
+                                        </view>
+                                    </block>
+                                    <block wx:elif="{{studyDetails.pinyin}}">
+                                        <text class="study-pinyin {{studyDetails.spellingParts.length ? 'study-spelling-results' : ''}}">
+                                            {{studyDetails.pinyin}}
+                                        </text>
+                                    </block>
+                                    <block wx:else="">
+                                        <text class="study-detail-note">
+                                            本条暂未收录拼音，请对照课本认读
+                                        </text>
+                                    </block>
+                                    <block wx:if="{{studyDetails.spelling_audio_url}}">
+                                        <view class="study-inline-actions">
+                                            <button bindtap="playStudySpellingAudio" disabled="{{!audioEnabled}}" class="study-audio {{studyAudioActive==='spelling-audio' ? 'is-playing' : ''}}">
+                                                听完整拼读
+                                            </button>
+                                        </view>
+                                    </block>
+                                    <block wx:if="{{!audioEnabled&&(studyDetails.pronunciationUrl||studyDetails.spelling_audio_url||studyDetails.spelling_steps.length)}}">
+                                        <text class="study-detail-note">
+                                            发音已关闭
+                                        </text>
+                                    </block>
+                                </view>
+                                <block wx:if="{{studyDetails.hasFacts}}">
+                                    <view class="study-section study-shape-section">
+                                        <text class="study-section-title">
+                                            认识字形
+                                        </text>
+                                        <view class="study-facts">
+                                            <block wx:if="{{studyDetails.radical||studyDetails.radical_name}}">
+                                                <view class="study-fact-radical">
+                                                    <text>
+                                                        偏旁
+                                                    </text>
+                                                    <text>
+                                                        {{studyDetails.radical}}
+                                                        <block wx:if="{{studyDetails.radical&&studyDetails.radical_name}}">
+                                                            <text>
+                                                                 · 
+                                                            </text>
+                                                        </block>
+                                                        {{studyDetails.radical_name}}
+                                                    </text>
+                                                </view>
+                                            </block>
+                                            <block wx:if="{{studyDetails.structure}}">
+                                                <view>
+                                                    <text>
+                                                        结构
+                                                    </text>
+                                                    <text>
+                                                        {{studyDetails.structure}}
+                                                    </text>
+                                                </view>
+                                            </block>
+                                            <block wx:if="{{studyDetails.stroke_count}}">
+                                                <view class="study-fact-strokes">
+                                                    <text>
+                                                        笔画
+                                                    </text>
+                                                    <text>
+                                                        {{studyDetails.stroke_count}} 画
+                                                    </text>
+                                                </view>
+                                            </block>
+                                        </view>
+                                    </view>
+                                </block>
+                                <block wx:if="{{studyDetails.words.length}}">
+                                    <view class="study-section study-words-section">
+                                        <text class="study-section-title">
+                                            组词点读
+                                        </text>
+                                        <view class="study-words">
+                                            <button bindtap="playStudyWord" disabled="{{!audioEnabled}}" aria-label="朗读{{item.text}}" data-index="{{index}}" wx:for="{{studyDetails.words}}" wx:key="key" class="study-word {{studyAudioActive==='word:'+index ? 'is-playing' : ''}}">
+                                                <block wx:if="{{item.wholePinyin}}">
+                                                    <text class="study-word-annotation">
+                                                        {{item.wholePinyin}}
+                                                    </text>
+                                                </block>
+                                                <view wx:for="{{item.cells}}" wx:for-item="item3" wx:for-index="index3" wx:key="key" class="study-word-cell">
+                                                    <view class="study-word-pinyin pinyinfont">
+                                                        <text>
+                                                            {{item3.pinyin}}
+                                                        </text>
+                                                    </view>
+                                                    <view class="study-word-character kaiti">
+                                                        <text>
+                                                            {{item3.character}}
+                                                        </text>
+                                                    </view>
+                                                </view>
+                                            </button>
+                                        </view>
+                                        <block wx:if="{{audioEnabled}}">
+                                            <text class="study-word-hint">
+                                                正在逐字连读…
+                                            </text>
+                                        </block>
+                                    </view>
+                                </block>
+                                <block wx:if="{{studyDetails.meanings.length}}">
+                                    <view class="study-section study-meaning-section">
+                                        <text class="study-section-title">
+                                            字义
+                                        </text>
+                                        <text wx:for="{{studyDetails.meanings}}" class="study-detail-paragraph">
+                                            {{item}}
+                                        </text>
+                                    </view>
+                                </block>
+                                <view class="study-section study-example-section">
+                                    <text class="study-section-title">
+                                        例句
+                                    </text>
+                                    <text wx:for="{{studyDetails.example_sentences}}" class="study-detail-paragraph">
+                                        {{item}}
+                                    </text>
+                                </view>
+                                <block wx:if="{{studyAudioError}}">
+                                    <view class="study-audio-status">
+                                        {{studyAudioError}}
+                                    </view>
+                                </block>
+                                <button bindtap="stopStudyAudio" class="study-stop-audio">
+                                    停止播放
+                                </button>
+                            </block>
+                        </block>
+                    </view>
+                </scroll-view>
+                <block wx:if="{{!studyLoading&&!studyError&&studyEntries.length&&!practiceDone}}">
+                    <view class="study-footer">
+                        <block wx:if="{{studyMode==='practice'}}">
+                            <view class="study-controls">
+                                <block wx:if="{{!answerVisible}}"></block>
+                                <block wx:else=""></block>
+                            </view>
+                        </block>
+                        <block wx:else="">
+                            <view class="study-navigation">
+                                <button bindtap="studyPrevious" disabled="{{!audioEnabled}}">
+                                    上一张
+                                </button>
+                                <text>
+                                    {{studyIndex}}1 / {{studyEntries.length}}
+                                </text>
+                                <button bindtap="studyNext" disabled="true" class="study-next">
+                                    下一张
+                                </button>
+                            </view>
+                        </block>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </block>
+</view>

@@ -1,0 +1,123 @@
+<view class="page">
+    <view class="content-box">
+        <view class="pronunciation-row reveal r1">
+            <view bindtap="d1" hover-class="block-hover" class="pronunciation-block {{playing==='main' ? 'playing' : ''}} {{hintActive ? 'hint' : ''}}">
+                <view class="main-char">
+                    {{value}}
+                </view>
+                <view class="sub-char">
+                    🔊 {{text}}
+                </view>
+                <block wx:if="{{hintActive}}">
+                    <view class="tap-hint">
+                        👆点我听
+                    </view>
+                </block>
+            </view>
+            <view class="image-block">
+                <image src="{{img}}" mode="aspectFill" class="character-image"/>
+                <view class="image-tags">
+                    <text class="pinyin">
+                        {{pinyin}}
+                    </text>
+                    <text class="hanzi">
+                        {{hanzi}}
+                    </text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="guideRead" hover-class="guide-hover" class="guide-btn reveal r1 {{guidePlaying ? 'on' : ''}}">
+            <block wx:if="{{guidePlaying}}">
+                <text>
+                    🔊 正在领读…（点我停）
+                </text>
+            </block>
+            <block wx:else="">
+                <text>
+                    ▶ 跟我读一遍
+                </text>
+            </block>
+        </view>
+        <view class="section pronunciation-section reveal r2">
+            <view class="section-title">
+                <text class="title-dot">
+                    💡
+                </text>
+                发音要领
+            </view>
+            <view class="section-content">
+                {{yaoling}}
+            </view>
+        </view>
+        <view class="section tone-section reveal r3">
+            <view class="section-title">
+                <text class="title-dot">
+                    🎼
+                </text>
+                四声调读法
+                <text class="tone-tip">
+                    点卡片听发音
+                </text>
+            </view>
+            <view class="tone-row">
+                <view bindtap="tone{{index}}1" hover-class="block-hover" wx:key="idx" class="tone-block t{{index}} {{playing==='tone'+(index+1) ? 'playing' : ''}}">
+                    <view class="tone-num">
+                        {{index}}1声
+                    </view>
+                    <view class="tone-char">
+                        {{item}}
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="section writing-section reveal r4">
+            <view class="section-title">
+                <text class="title-dot">
+                    ✏️
+                </text>
+                写一写
+            </view>
+            <view class="writing-wrap">
+                <image src="{{xie}}" mode="aspectFit" class="writing-image"/>
+            </view>
+        </view>
+        <button open-type="share" class="share-button">
+            <text class="share-icon">
+                💌
+            </text>
+            <text class="share-label">
+                邀请好友一起学
+            </text>
+        </button>
+    </view>
+    <block wx:if="{{celebrate}}">
+        <view class="celebrate-mask {{celebrate ? 'show' : ''}}">
+            <view class="confetti c-a">
+                🌟
+            </view>
+            <view class="confetti c-b">
+                🎈
+            </view>
+            <view class="confetti c-c">
+                ✨
+            </view>
+            <view class="confetti c-d">
+                ⭐
+            </view>
+            <view class="confetti c-e">
+                🎊
+            </view>
+            <view class="celebrate-card">
+                <view class="celebrate-emoji">
+                    🎉
+                </view>
+                <view class="celebrate-text">
+                    全部读完啦！
+                </view>
+                <view class="celebrate-sub">
+                    你真棒，给自己鼓鼓掌 👏
+                </view>
+            </view>
+        </view>
+    </block>
+</view>

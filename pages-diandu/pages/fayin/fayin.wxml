@@ -1,0 +1,46 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-deco deco-1">
+            ⭐
+        </view>
+        <view class="hero-deco deco-2">
+            🎵
+        </view>
+        <view class="hero-info">
+            <view class="hero-title">
+                音调表
+            </view>
+            <view class="hero-sub">
+                四个声调 · 点一点跟我读
+            </view>
+        </view>
+        <view class="hero-mascot">
+            🐧
+        </view>
+    </view>
+    <view class="tip-bar">
+        <text class="tip-icon">
+            💡
+        </text>
+        <text class="tip-text">
+            {{pageDesc}}
+        </text>
+    </view>
+    <view class="tab-nav">
+        <view bindtap="switchTab" data-index="{{item.index}}" wx:for="{{tabList}}" wx:key="index" class="tab-item {{currentTab==item.index ? 'active' : ''}}">
+            {{item.name}}
+        </view>
+    </view>
+    <view class="pinyin-grid">
+        <view style="animation-delay:{{index * 26}}ms" wx:for="{{pinyinList[currentTab].data}}" wx:key="id" class="cell">
+            <view bindtap="mp3play" hover-class="card-hover" data-id="{{item.id}}" data-audio-url="{{item.audioUrl}}" data-title="{{item.title}}" class="tone-card c{{index%6}} {{active==item.title ? 'active' : ''}} {{playing==item.title ? 'playing' : ''}}">
+                <view class="tone-letter">
+                    {{item.title}}
+                </view>
+                <view class="tone-spk">
+                    🔊
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

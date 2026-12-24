@@ -1,0 +1,357 @@
+page {
+    background-color: #b5da4e;
+}
+
+.header {
+    position: relative;
+}
+
+.header,.header-bg {
+    height: 195rpx;
+    width: 750rpx;
+}
+
+.header-bg {
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 0;
+}
+
+.text {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.imgHover {
+    -webkit-transform: scaleY(1.1);
+    transform: scaleY(1.1);
+}
+
+.container {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.swiper {
+    height: 1050rpx;
+}
+
+.grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    position: relative;
+    top: -60rpx;
+}
+
+.grid-item {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 10rpx;
+    width: 33.33%;
+}
+
+.grid-item-content {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 250rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.grid-item-image {
+    height: 200rpx;
+    width: 200rpx;
+}
+
+.share {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 40rpx;
+    width: 750rpx;
+}
+
+.share-btn {
+    background-color: #f8a724;
+    color: #fff;
+    width: 400rpx;
+}
+
+.popup {
+    background-color: rgba(0,0,0,.6);
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+}
+
+.popup,.popup-content {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.popup-content {
+    background-color: #fff;
+    border-radius: 20px;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    width: 650rpx;
+}
+
+.close-icon {
+    height: 70rpx;
+    margin-left: 550rpx;
+    margin-top: 10rpx;
+    width: 70rpx;
+}
+
+.popup-image {
+    height: 500rpx;
+    margin-left: 25rpx;
+    width: 500rpx;
+}
+
+.popup-actions {
+    border-top: 1px solid #567b98;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    margin-top: 20rpx;
+    width: 650rpx;
+}
+
+.popup-action,.popup-actions {
+    display: -webkit-flex;
+    display: flex;
+    height: 200rpx;
+}
+
+.popup-action {
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 50%;
+}
+
+.action-icon {
+    height: 100rpx;
+    width: 100rpx;
+}
+
+.action-text {
+    color: #567b98;
+    margin-top: 10rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .header,.header-bg {
+        height: calc(62.931818px + 8.309659vw);
+    }
+
+    .grid {
+        top: calc(-19.363636px - 2.556818vw);
+    }
+
+    .grid-item {
+        padding: calc(3.227273px + .426136vw);
+    }
+
+    .share {
+        margin-top: calc(12.909091px + 1.704545vw);
+    }
+
+    .share-btn {
+        width: calc(129.090909px + 17.045455vw);
+    }
+
+    .popup-content {
+        width: calc(209.772727px + 27.698864vw);
+    }
+
+    .close-icon {
+        height: calc(22.590909px + 2.982955vw);
+        margin-top: calc(3.227273px + .426136vw);
+        width: calc(22.590909px + 2.982955vw);
+    }
+
+    .popup-image {
+        height: calc(161.363636px + 21.306818vw);
+        width: calc(161.363636px + 21.306818vw);
+    }
+
+    .popup-actions {
+        margin-top: calc(6.454545px + .852273vw);
+    }
+
+    .popup-action,.popup-actions {
+        height: calc(64.545455px + 8.522727vw);
+    }
+
+    .action-icon {
+        height: calc(32.272727px + 4.261364vw);
+        width: calc(32.272727px + 4.261364vw);
+    }
+
+    .action-text {
+        margin-top: calc(3.227273px + .426136vw);
+    }
+
+    .header,.header-bg,.share {
+        width: 100%;
+    }
+
+    .grid {
+        margin: 0 auto;
+        max-width: 1040px;
+        width: calc(100% - 48px);
+    }
+
+    .grid-item {
+        width: 20%;
+    }
+
+    .grid-item-content {
+        height: 160px;
+    }
+
+    .grid-item-image {
+        height: calc(32.727273px + 11.363636vw);
+        width: calc(32.727273px + 11.363636vw);
+    }
+
+    .popup-content {
+        max-height: calc(100vh - 48px);
+        max-width: calc(100vw - 48px);
+        overflow-y: auto;
+    }
+
+    .popup-actions {
+        width: 100%;
+    }
+
+    .close-icon {
+        -webkit-align-self: flex-end;
+        align-self: flex-end;
+        margin-right: 12px;
+    }
+
+    .close-icon,.popup-image {
+        margin-left: 0;
+    }
+}
+
+@media (min-width:1120px) {
+    .header,.header-bg {
+        height: 156px;
+    }
+
+    .grid {
+        top: -48px;
+    }
+
+    .grid-item {
+        padding: 8px;
+    }
+
+    .share {
+        margin-top: 32px;
+    }
+
+    .share-btn {
+        width: 320px;
+    }
+
+    .popup-content {
+        width: 520px;
+    }
+
+    .close-icon {
+        height: 56px;
+        margin-top: 8px;
+        width: 56px;
+    }
+
+    .popup-image {
+        height: 400px;
+        width: 400px;
+    }
+
+    .popup-actions {
+        height: 160px;
+        margin-top: 16px;
+    }
+
+    .popup-action {
+        height: 160px;
+    }
+
+    .action-icon {
+        height: 80px;
+        width: 80px;
+    }
+
+    .action-text {
+        margin-top: 8px;
+    }
+
+    .header,.header-bg,.share {
+        width: 100%;
+    }
+
+    .grid {
+        margin: 0 auto;
+        max-width: 1040px;
+        width: calc(100% - 48px);
+    }
+
+    .grid-item {
+        width: 20%;
+    }
+
+    .grid-item-content {
+        height: 160px;
+    }
+
+    .grid-item-image {
+        height: 160px;
+        width: 160px;
+    }
+
+    .popup-content {
+        max-height: calc(100vh - 48px);
+        max-width: calc(100vw - 48px);
+        overflow-y: auto;
+    }
+
+    .popup-actions {
+        width: 100%;
+    }
+
+    .close-icon {
+        -webkit-align-self: flex-end;
+        align-self: flex-end;
+        margin-right: 12px;
+    }
+
+    .close-icon,.popup-image {
+        margin-left: 0;
+    }
+}

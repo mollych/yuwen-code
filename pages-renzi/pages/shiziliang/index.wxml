@@ -1,0 +1,38 @@
+<view class="header">
+    <image src="/images/header.png" class="header-bg"/>
+</view>
+<view class="list">
+    <view class="area1">
+        <view style="width:100%;padding-left:30rpx;padding-top:20rpx;" class="q-tip">
+            识字量测试
+        </view>
+        <view class="q-title">
+            第{{curQuestion}}1题 / 共{{total}}题
+        </view>
+        <view class="audio-question">
+            <view bindtap="playVoice" class="play-button">
+                <view class="play-icon-triangle"></view>
+                <text class="play-text">
+                    点击播放
+                </text>
+            </view>
+        </view>
+        <view class="font-content">
+            <view bindtap="check" data-hanzi="{{item.h}}" data-index="{{index}}" wx:for="{{questionList}}" wx:key="index" class="item-font">
+                <view class="font">
+                    {{item.h}}
+                </view>
+            </view>
+        </view>
+        <view class="test-actions">
+            <view bindtap="toResult" class="end-test-btn">
+                结束测试
+            </view>
+        </view>
+    </view>
+</view>
+<view class="share">
+    <button open-type="share" class="share-btn">
+        邀请好友一起学
+    </button>
+</view>

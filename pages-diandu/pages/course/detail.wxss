@@ -1,0 +1,555 @@
+page {
+    background: #b5da4e;
+}
+
+.container {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    width: 750rpx;
+}
+
+.header {
+    height: 188rpx;
+    position: relative;
+    width: 750rpx;
+    z-index: 1;
+}
+
+.background-image {
+    height: 195rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 750rpx;
+    z-index: 0;
+}
+
+.pyList {
+    display: -webkit-flex;
+    display: flex;
+    font-size: 60rpx;
+    height: -webkit-fit-content;
+    height: fit-content;
+    margin-bottom: 30rpx;
+    overflow-x: scroll;
+    padding: 0 5rpx;
+    width: 100%;
+}
+
+.pyList,.pyList>view {
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.pyList>view {
+    background-color: #fff;
+    border-radius: 10rpx;
+    float: left;
+    font-family: pinyin;
+    margin-right: 30rpx;
+    padding: 10rpx 30rpx;
+    width: -webkit-fit-content;
+    width: fit-content;
+}
+
+.cur {
+    border: 3px solid #d4b106;
+    position: relative;
+}
+
+.pyStuday {
+    background-color: #fff;
+    border-radius: 10rpx;
+    padding: 40rpx 30rpx;
+    width: 100%;
+}
+
+.pinyin,.pyStuday {
+    box-sizing: border-box;
+}
+
+.pinyin {
+    border-bottom: 3px solid #04c437;
+    border-top: 3px solid #04c437;
+    font-family: pinyin;
+    font-size: 90rpx;
+    height: 200rpx;
+    line-height: 175rpx;
+    margin: 0 auto 20px;
+    position: relative;
+    text-align: center;
+    width: 80%;
+}
+
+.pinyin::after {
+    top: 66rpx;
+}
+
+.pinyin::after,.pinyin::before {
+    border-top: 1px dashed #04c437;
+    box-sizing: border-box;
+    content: " ";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+}
+
+.pinyin::before {
+    bottom: 66rpx;
+}
+
+.btns {
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 30rpx;
+}
+
+.btns>view {
+    position: relative;
+    width: 32%;
+}
+
+.btns>view>image {
+    height: 80rpx;
+    width: 100%;
+}
+
+.btns>view>label {
+    color: #fff;
+    font-weight: 600;
+    left: 50rpx;
+    position: absolute;
+    top: 15rpx;
+}
+
+.write {
+    font-weight: 600;
+    letter-spacing: 2rpx;
+    padding: 0 20rpx;
+}
+
+.gif {
+    margin: 0 auto;
+    width: 80%;
+}
+
+.gif>image {
+    margin: 0 auto;
+    width: 100%;
+}
+
+.fenjieBox {
+    border: 2px solid #04c437;
+    border-bottom: 0;
+    box-sizing: border-box;
+    font-family: pinyin;
+    font-size: 50rpx;
+    margin-top: 40rpx;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.fenjieBox>.add {
+    color: #8a2be2;
+    margin: 0 10rpx;
+}
+
+.curLabel {
+    color: #06a02f;
+}
+
+.pinyinBox {
+    border: 2px solid #04c437;
+    box-sizing: border-box;
+    font-size: 90rpx;
+    height: 200rpx;
+    line-height: 180rpx;
+    margin: 0rpx auto 20rpx;
+    text-align: center;
+    width: 100%;
+}
+
+.pinyinBox,.pinyinBox>label {
+    font-family: pinyin;
+    position: relative;
+}
+
+.pinyinBox>label {
+    z-index: 10;
+}
+
+.pinyinBox::after {
+    top: 68rpx;
+}
+
+.pinyinBox::after,.pinyinBox::before {
+    border-top: 1px dashed #04c437;
+    box-sizing: border-box;
+    content: " ";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+}
+
+.pinyinBox::before {
+    bottom: 66rpx;
+}
+
+.pdPlay {
+    background-color: #fff;
+    bottom: 5rpx;
+    position: absolute;
+    right: 5rpx;
+    width: 80rpx;
+    z-index: 10px;
+}
+
+.pinduBox {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+}
+
+.pinduBox>view {
+    border: 2px solid #87e8de;
+    border-radius: 10rpx;
+    box-sizing: border-box;
+    font-size: 45rpx;
+    font-weight: 600;
+    padding: 10rpx 0;
+    text-align: center;
+    width: 23%;
+}
+
+.curTone {
+    border: 2px solid #04c437!important;
+}
+
+.box {
+    background-color: #fff;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.title {
+    color: rgba(0,0,0,.3);
+    font-weight: 700;
+    letter-spacing: 3rpx;
+    text-align: center;
+}
+
+.changeBtn {
+    width: 60rpx;
+}
+
+.typeBox {
+    font-size: 44rpx;
+    font-weight: 600;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.findBox,.typeBox {
+    display: -webkit-flex;
+    display: flex;
+    width: 100%;
+}
+
+.findBox {
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: space-around;
+    justify-content: space-around;
+    margin-top: 40rpx;
+}
+
+.findBox>view {
+    border: 1rpx solid #262626;
+    border-radius: 20rpx;
+    font-family: pinyin;
+    font-size: 100rpx;
+    height: calc((100vw - 40rpx) * .35);
+    line-height: calc((100vw - 40rpx) * .35);
+    margin-bottom: 20rpx;
+    position: relative;
+    text-align: center;
+    width: calc((100vw - 40rpx) * .35);
+}
+
+.findBox>view>image {
+    bottom: 10rpx;
+    position: absolute;
+    right: 10rpx;
+    width: 70rpx;
+}
+
+.fail {
+    background-color: red;
+    color: #fff;
+}
+
+.success {
+    background-color: green;
+    color: #fff;
+}
+
+.nextBtn {
+    background-color: #41ef6f;
+    border-radius: 20rpx;
+    font-size: 34rpx;
+    font-weight: 600;
+    letter-spacing: 10rpx;
+    margin: 20rpx auto 0;
+    padding: 20rpx 0;
+    text-align: center;
+    width: 100%;
+}
+
+.voiceBtnBox {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.voiceBtn {
+    margin: 0 auto;
+    width: 100rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .container {
+        font-size: calc(10.454545px + .852273vw);
+        margin: 0 auto;
+        max-width: 1120px;
+        width: 100%;
+    }
+
+    .header {
+        -webkit-flex-shrink: 0;
+        flex-shrink: 0;
+    }
+
+    .background-image,.header {
+        height: calc(22.727273px + 11.363636vw);
+        width: 100%;
+    }
+
+    .btns,.pyList,.pyStuday {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 1040px;
+        width: calc(100% - 48px);
+    }
+
+    .pyList {
+        font-size: calc(9.818182px + 3.409091vw);
+        margin-bottom: 20px;
+        padding: 0;
+    }
+
+    .pyList>view {
+        border-radius: 8px;
+        -webkit-flex-shrink: 0;
+        flex-shrink: 0;
+        margin-right: 18px;
+        padding: 8px 22px;
+    }
+
+    .pyStuday {
+        border-radius: 16px;
+        padding: calc(2.181818px + 2.840909vw);
+    }
+
+    .pinyin,.pinyinBox {
+        font-size: calc(16.363636px + 5.681818vw);
+        height: calc(44.727273px + 11.363636vw);
+        line-height: calc(39.454545px + 10.227273vw);
+    }
+
+    .pinyin::after,.pinyinBox::after {
+        top: calc(14.909092px + 3.787879vw);
+    }
+
+    .pinyin::before,.pinyinBox::before {
+        bottom: calc(14.909092px + 3.787879vw);
+    }
+
+    .pdPlay {
+        bottom: 4px;
+        right: 4px;
+        width: calc(21.818182px + 3.409091vw);
+    }
+
+    .write {
+        font-size: calc(9.272727px + 1.136364vw);
+        letter-spacing: 1px;
+        line-height: 1.7;
+        padding: 0 14px;
+    }
+
+    .gif {
+        max-width: 480px;
+        width: 80%;
+    }
+
+    .fenjieBox {
+        font-size: calc(8.181818px + 2.840909vw);
+        margin-top: 24px;
+    }
+
+    .fenjieBox>.add {
+        margin: 0 6px;
+    }
+
+    .pinduBox>view {
+        border-radius: 8px;
+        font-size: calc(6.181818px + 2.840909vw);
+        padding: 10px 0;
+    }
+
+    .typeBox {
+        font-size: calc(14.909091px + 1.704545vw);
+    }
+
+    .title {
+        font-size: calc(7.272727px + 1.136364vw);
+        letter-spacing: 1px;
+    }
+
+    .findBox {
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .findBox>view {
+        border-radius: 14px;
+        font-size: calc(20.363636px + 5.681818vw);
+        height: calc(50.909091px + 14.204545vw);
+        line-height: calc(50.909091px + 14.204545vw);
+        margin-bottom: 0;
+        width: 42%;
+    }
+
+    .findBox>view>image {
+        bottom: 8px;
+        right: 8px;
+        width: 44px;
+    }
+
+    .voiceBtn {
+        width: calc(29.090909px + 4.545455vw);
+    }
+
+    .voiceBtnBox {
+        margin-top: 24px;
+    }
+
+    .btns {
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .btns>view {
+        -webkit-flex: 1;
+        flex: 1;
+        width: auto;
+    }
+
+    .btns>view>image {
+        height: calc(25.818182px + 3.409091vw);
+    }
+
+    .btns>view>label {
+        font-size: calc(8.272727px + 1.136364vw);
+        left: 0;
+        line-height: calc(25.818182px + 3.409091vw);
+        text-align: center;
+        top: 0;
+        width: 100%;
+    }
+}
+
+@media (min-width:1120px) {
+    .container {
+        font-size: 20px;
+    }
+
+    .background-image,.header {
+        height: 150px;
+    }
+
+    .pyList {
+        font-size: 48px;
+    }
+
+    .pyStuday {
+        padding: 34px;
+    }
+
+    .pinyin,.pinyinBox {
+        font-size: 80px;
+        height: 172px;
+        line-height: 154px;
+    }
+
+    .pinyin::after,.pinyinBox::after {
+        top: 57.333333px;
+    }
+
+    .pinyin::before,.pinyinBox::before {
+        bottom: 57.333333px;
+    }
+
+    .pdPlay {
+        width: 60px;
+    }
+
+    .write {
+        font-size: 22px;
+    }
+
+    .fenjieBox {
+        font-size: 40px;
+    }
+
+    .pinduBox>view {
+        font-size: 38px;
+    }
+
+    .typeBox {
+        font-size: 34px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .findBox>view {
+        font-size: 84px;
+        height: 210px;
+        line-height: 210px;
+    }
+
+    .voiceBtn {
+        width: 80px;
+    }
+
+    .btns>view>image {
+        height: 64px;
+    }
+
+    .btns>view>label {
+        font-size: 21px;
+        line-height: 64px;
+    }
+}

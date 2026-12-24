@@ -1,0 +1,132 @@
+.writer-box {
+    margin: 26rpx auto;
+    text-align: center;
+}
+
+.writer-shell {
+    background: linear-gradient(90deg,transparent 49.7%,#dbe7d4 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#dbe7d4 50%,transparent 50.3%),#fbfdf5;
+    border: 2rpx solid #dce8d5;
+    border-radius: 16rpx;
+    height: 220px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    width: 220px;
+}
+
+.fallback,.ink,.writer-view {
+    display: block;
+    height: 220px;
+    width: 220px;
+}
+
+.writer-view {
+    position: relative;
+    z-index: 0;
+}
+
+.fallback,.ink {
+    left: 0;
+    position: absolute;
+    top: 0;
+}
+
+.ink {
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ink.can-draw {
+    pointer-events: auto;
+}
+
+.fallback {
+    -webkit-align-items: center;
+    align-items: center;
+    background: linear-gradient(90deg,transparent 49.7%,#dbe7d4 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#dbe7d4 50%,transparent 50.3%),#fbfdf5;
+    color: #729566;
+    font-size: 155px;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.controls,.fallback {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.controls {
+    gap: 14rpx;
+    margin-top: 16rpx;
+}
+
+.control {
+    background: #edf4e4;
+    border-radius: 18rpx;
+    color: #577e46;
+    display: inline-block;
+    font-size: 24rpx;
+    line-height: 1.6;
+    margin: 10rpx 5rpx;
+    padding: 14rpx 24rpx;
+}
+
+.control::after {
+    border: none;
+}
+
+.hint {
+    color: #899977;
+    font-size: 22rpx;
+}
+
+.highlight-hint,.hint {
+    line-height: 1.7;
+    margin-top: 12rpx;
+}
+
+.highlight-hint {
+    color: #c63f38;
+    font-size: 24rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .writer-box {
+        margin: 16px auto;
+    }
+
+    .writer-shell {
+        border-radius: 12px;
+        border-width: 1px;
+    }
+
+    .controls {
+        gap: 12px;
+        margin: 12px auto 0;
+        max-width: 440px;
+    }
+
+    .control {
+        border-radius: 12px;
+        font-size: 16px;
+        margin: 0 4px;
+        padding: 10px 20px;
+    }
+
+    .controls .control {
+        -webkit-flex: 1;
+        flex: 1;
+    }
+
+    .hint {
+        line-height: 1.7;
+    }
+
+    .highlight-hint,.hint {
+        font-size: 14px;
+        margin-top: 10px;
+    }
+}

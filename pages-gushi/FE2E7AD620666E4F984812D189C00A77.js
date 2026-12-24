@@ -1,0 +1,22 @@
+module.exports = {
+    title: "西江月·夜行黄沙道中",
+    name: "宋·辛弃疾",
+    line1: "míng yuè bié zhī jīng què",
+    line2: "明 月 别 枝 惊 鹊,",
+    line3: "qīng fēng bàn yè míng chán",
+    line4: "清 风 半 夜 鸣 蝉.",
+    line5: "dào huā xiāng lǐ shuō fēng nián",
+    line6: "稻 花 香 里 说 丰 年,",
+    line7: "tīng qǔ wā shēng yī piàn",
+    line8: "听 取 蛙 声 一 片.",
+    line9: "qī bā gè xīng tiān wài",
+    line10: "七 八 个 星 天 外",
+    line11: "liǎng sān diǎn yǔ shān qián",
+    line12: "两 三 点 雨 山 前",
+    line13: "jiù shí máo diàn shè lín biān",
+    line14: "旧 时 茅 店 社 林 边",
+    line15: "lù zhuǎn xī qiáo hū xiàn",
+    line16: "路 转 溪 桥 忽 见",
+    jiexi: "边的明月升上了树梢，惊飞了栖息在枝头的喜鹊。清凉的晚风仿佛传来了远处的蝉叫声。 在稻花的香气里，人们谈论着丰收的年景，耳边传来一阵阵青蛙的叫声，好像在说着丰收年。 天空中轻云漂浮，闪烁的星星时隐时现，山前下起了淅淅沥沥的小雨",
+    audio: "https://mp-f8b2202e-3122-48e4-9c72-9407860f72c5.cdn.bspapp.com/gushi/gushi84.mp3"
+};

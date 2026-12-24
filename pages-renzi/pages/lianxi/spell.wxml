@@ -1,0 +1,93 @@
+<block wx:if="{{loading}}">
+    <view style="padding:40rpx;text-align:center;">
+        正在加载课程…
+    </view>
+</block>
+<block wx:if="{{loadError}}">
+    <view style="padding:40rpx;text-align:center;">
+        {{loadError}}
+        <button bindtap="retryLoad">
+            重试
+        </button>
+    </view>
+</block>
+<block wx:if="{{!loading&&!loadError}}">
+    <view class="fill-page">
+        <view style="padding-top:{{headerTopInset}}px;" class="fill-shell">
+            <view style="width:{{headerWidth}}px;height:{{headerHeight}}px;" class="header">
+                <view bindtap="handleBackTap" class="icon-button">
+                    {{backIcon}}
+                </view>
+                <view class="progress-card">
+                    <view class="progress-top">
+                        <text class="level-text">
+                            {{levelText}}
+                        </text>
+                        <text class="count-text">
+                            {{countText}}
+                        </text>
+                    </view>
+                    <view class="progress-bar">
+                        <view style="width:{{progressPercent}}%;" class="progress-fill"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="hero">
+                <view class="hero-tip">
+                    {{promptText}}
+                </view>
+                <view class="char-card {{cardStateClass}}">
+                    <view class="char-grid"></view>
+                    <text class="char-text">
+                        {{currentQuestion.char}}
+                    </text>
+                    <view bindtap="playCurrentAudio" class="speaker-button {{speakerClass}}">
+                        <text class="speaker-icon">
+                            🔊
+                        </text>
+                        <view class="speaker-ring"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="answer-list">
+                <view class="pinyin-guides"></view>
+                <view bindtap="handleSlotTap" data-index="{{index}}" wx:for="{{answerSlots}}" wx:key="id" class="answer-slot {{item.value ? 'filled' : ''}} {{item.state}}">
+                    <text class="answer-letter">
+                        {{item.displayValue}}
+                    </text>
+                </view>
+            </view>
+            <view class="tone-wrap {{showTonePicker ? 'show' : ''}}">
+                <view class="tone-label">
+                    选择声调
+                </view>
+                <view class="tone-list">
+                    <button bindtap="handleToneTap" data-tone="{{item.tone}}" wx:for="{{toneOptions}}" wx:key="id" class="tone-button {{item.selected ? 'selected' : ''}}">
+                        {{item.text}}
+                    </button>
+                </view>
+            </view>
+            <view class="bank-wrap">
+                <view class="bank-label">
+                    选择字母，拼一拼
+                </view>
+                <view class="tile-grid">
+                    <view bindtap="handleTileTap" data-id="{{item.id}}" wx:for="{{letterTiles}}" wx:key="id" class="tile-button {{item.used ? 'used' : ''}}">
+                        {{item.value}}
+                    </view>
+                </view>
+            </view>
+            <view class="footer">
+                <button open-type="share" class="share-button">
+                    让同学来挑战 🎉
+                </button>
+            </view>
+            <view class="toast {{toastVisible ? 'show' : ''}}">
+                {{toastText}}
+            </view>
+            <view class="confetti-layer">
+                <view style="{{item.style}}" wx:for="{{confettiPieces}}" wx:key="id" class="confetti-piece"></view>
+            </view>
+        </view>
+    </view>
+</block>

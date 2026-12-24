@@ -1,0 +1,182 @@
+<view class="page">
+    <view class="page__hd">
+        <view style="height:76px;" class="header">
+            <image style="width:100%;" mode="widthFix" src="/images/header.png"/>
+        </view>
+        <view class="page__bd">
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-hanzi-tools/pages/renzi/renzi">
+                    <view style="background-color:#f26522" class="content">
+                        <view class="hanzi">
+                            启蒙字卡
+                        </view>
+                        <view class="pinyin">
+                            （ 125个字 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-renzi/pages/look-img/index">
+                    <view style="background-color:#40be79" class="content">
+                        <view class="hanzi">
+                            看图识字
+                        </view>
+                        <view class="pinyin">
+                            （ 常用1500个字 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-radicals/pages/learn/index">
+                    <view style="background-color:#59b986" class="content">
+                        <view class="hanzi">
+                            偏旁部首
+                        </view>
+                        <view class="pinyin">
+                            （学习 · 练习）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box box-dictionary">
+                <navigator hoverClass="hover-class" url="/pages-hanzibaodian/pages/hanzibaodian/list">
+                    <view style="background-color:#9081eb" class="content">
+                        <view class="hanzi">
+                            汉字宝典
+                        </view>
+                        <view class="pinyin">
+                            （ 1200个 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-renzi/pages/xiaoxue/index">
+                    <view style="background-color:#c0881f" class="content">
+                        <view class="hanzi">
+                            小学同步
+                        </view>
+                        <view class="pinyin">
+                            （ 4427个字 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box box-textbook">
+                <navigator hoverClass="hover-class" url="/pages_book/pages/home/index">
+                    <view style="background-color:#19a7b0" class="content">
+                        <view class="hanzi entry-title">
+                            小学课本点读
+                            <text class="new-badge">
+                                新
+                            </text>
+                        </view>
+                        <view class="pinyin">
+                            （2026年秋季版）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box box-match">
+                <navigator hoverClass="hover-class" url="/pages_book/pages/match-home/index">
+                    <view class="content match-entry">
+                        <view class="hanzi entry-title">
+                            汉字消消乐
+                            <text class="new-badge new-badge-delayed">
+                                新
+                            </text>
+                        </view>
+                        <view class="pinyin">
+                            汉字配拼音 · 越玩越熟悉
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-renzi/pages/lianxi/lianxi?mode=listen">
+                    <view style="background-color:#4068be" class="content">
+                        <view class="hanzi">
+                            听音学字
+                        </view>
+                        <view class="pinyin"></view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-renzi/pages/lianxi/lianxi?mode=see">
+                    <view style="background-color:#40be79" class="content">
+                        <view class="hanzi">
+                            看字学音
+                        </view>
+                        <view class="pinyin"></view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-renzi/pages/shiziliang/index">
+                    <view style="background-color:#2c9428" class="content">
+                        <view class="hanzi">
+                            识字量测试
+                        </view>
+                        <view class="pinyin">
+                            ( 小学常用字 识字量测试 )
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-hanzi-tools/pages/bihua/bihua">
+                    <view style="background-color:#ff69b4" class="content">
+                        <view class="hanzi">
+                            汉字笔画
+                        </view>
+                        <view class="pinyin">
+                            （点横竖撇捺）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-hanzibaodian/pages/hanzi2pinyin/shiziUnit">
+                    <view style="background-color:#40be79" class="content">
+                        <view class="hanzi">
+                            识字填拼音
+                        </view>
+                        <view class="pinyin">
+                            （汉字宝典练习）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-hanzibaodian/pages/pinyin2hanzi/pinyinUnit">
+                    <view style="background-color:#40be79" class="content">
+                        <view class="hanzi">
+                            拼音填汉字
+                        </view>
+                        <view class="pinyin">
+                            （汉字宝典练习）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+        </view>
+        <view class="weui-footer weui-footer_fixed-bottom">
+            <view style="color:#384561;margin-top:40px;padding-bottom:30rpx;text-align:center;font-size:22px;">
+                <label style="display:inline;" for="share" class="weui-footer__link weui-wa-hotarea">
+                    <text>
+                        分享给好友
+                    </text>
+                    <button hidden="true" openType="share" plain="true" size="mini" id="share"></button>
+                </label>
+                <navigator style="display:inline;margin-left:20px;" url="/pages/gzh/index" class="weui-footer__link weui-wa-hotarea">
+                    <text>
+                        关注公众号
+                    </text>
+                </navigator>
+            </view>
+        </view>
+    </view>
+</view>

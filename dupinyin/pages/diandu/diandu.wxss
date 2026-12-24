@@ -1,0 +1,134 @@
+page {
+    background: #f5f6f8;
+}
+
+.catalog {
+    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: 1120px;
+    padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+    width: 100%;
+}
+
+.catalog__header {
+    padding: 20px 0 16px;
+}
+
+.catalog__title {
+    color: #202124;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.catalog__subtitle {
+    color: #70777c;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.catalog__list {
+    display: grid;
+    gap: 16px 12px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.lesson {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(60,64,67,.05);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.lesson--hover {
+    opacity: .85;
+}
+
+.lesson__cover {
+    background: #fff;
+    height: 0;
+    padding-top: 140%;
+    position: relative;
+    width: 100%;
+}
+
+.lesson__img {
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+.lesson__info {
+    border-top: 1px solid #f2f4f4;
+    padding: 10px 5px 12px;
+    text-align: center;
+}
+
+.lesson__title {
+    color: #243833;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.lesson__label {
+    color: #727a77;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+.catalog__footer {
+    color: #838b88;
+    font-size: 12px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .catalog {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .catalog__header {
+        padding-bottom: 20px;
+        padding-top: 24px;
+    }
+
+    .catalog__title {
+        font-size: 28px;
+    }
+
+    .catalog__subtitle {
+        font-size: 15px;
+    }
+
+    .catalog__list {
+        gap: 20px;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .lesson__info {
+        padding: 12px 8px 14px;
+    }
+
+    .lesson__title {
+        font-size: 24px;
+    }
+
+    .lesson__label {
+        font-size: 14px;
+    }
+}
+
+@media (min-width:1024px) {
+    .catalog__list {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+}

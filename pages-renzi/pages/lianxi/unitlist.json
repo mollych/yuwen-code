@@ -1,0 +1,8 @@
+{
+    "navigationBarTitleText": "选择课文",
+    "pageOrientation": "portrait",
+    "navigationBarBackgroundColor": "#FFF7E6",
+    "navigationBarTextStyle": "black",
+    "enablePullDownRefresh": false,
+    "usingComponents": {}
+}

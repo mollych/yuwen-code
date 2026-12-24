@@ -1,0 +1,131 @@
+<block wx:if="{{loading}}">
+    <view style="padding:40rpx;text-align:center;">
+        正在加载课程…
+    </view>
+</block>
+<block wx:if="{{loadError}}">
+    <view style="padding:40rpx;text-align:center;">
+        {{loadError}}
+        <button bindtap="retryLoad">
+            重试
+        </button>
+    </view>
+</block>
+<block wx:if="{{!loading&&!loadError}}">
+    <block wx:if="{{unavailableCount}}">
+        <view style="padding:20rpx;text-align:center;">
+            本课有 {{unavailableCount}} 个字暂无发音，暂不出题。
+        </view>
+    </block>
+    <view class="bg-deco"></view>
+    <scroll-view scroll-y="true" class="page-scroll">
+        <view style="padding-top:{{headerTopInset}}px;" class="practice-nav-shell">
+            <view style="width:{{headerWidth}}px;height:{{headerHeight}}px;" class="practice-nav">
+                <view bindtap="handleBackTap" class="practice-back">
+                    ‹
+                </view>
+                <view class="practice-progress">
+                    <view class="practice-progress-top">
+                        <text class="practice-level">
+                            第 {{fontIndex}}1 关
+                        </text>
+                        <text class="practice-count">
+                            {{fontIndex}}1 / {{fontCount}}
+                        </text>
+                    </view>
+                    <view class="practice-bar">
+                        <view style="width:{{progressPercent}}%" class="practice-bar-fill"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="quiz-wrap">
+            <view class="quiz-card {{qEnter ? 'q-enter' : ''}}">
+                <view class="quiz-tip">
+                    🎧 听发音，选出正确的字
+                </view>
+                <view class="pinyin-stage">
+                    <view class="pinyin-glow"></view>
+                    <text class="big-pinyin">
+                        {{currentPinYin}}
+                    </text>
+                </view>
+                <block wx:if="{{spellingSteps.length>1}}">
+                    <view class="spelling">
+                        <block wx:for="{{spellingSteps}}" wx:key="index">
+                            <block wx:if="{{index>0}}">
+                                <text class="spelling-arrow">
+                                    →
+                                </text>
+                            </block>
+                            <text class="spelling-part {{activeSpellingIndex===index ? 'spelling-active' : ''}}">
+                                {{item.text}}
+                            </text>
+                        </block>
+                    </view>
+                </block>
+                <view hover-class="replay-press" bindtap="replayAudio" class="replay">
+                    <text class="replay-ico">
+                        🔊
+                    </text>
+                    <text class="replay-text">
+                        再听一遍
+                    </text>
+                </view>
+                <view class="font-grid">
+                    <view style="animation-delay:{{index * 70}}ms" hover-class="tile-press" hover-stay-time="90" bindtap="itemClick" data-index="{{index}}" wx:for="{{currentFontArray}}" wx:key="index" class="font-tile status-{{item.resultStatus}} {{item.shake ? 'is-shake' : ''}}">
+                        <text class="font-char">
+                            {{item.font}}
+                        </text>
+                        <block wx:if="{{item.resultStatus==1}}">
+                            <view class="tile-flag ok">
+                                ✓
+                            </view>
+                        </block>
+                        <block wx:if="{{item.resultStatus==2}}">
+                            <view class="tile-flag no">
+                                ✕
+                            </view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+            <view class="share">
+                <button open-type="share" class="share-btn">
+                    <text class="share-ico">
+                        💛
+                    </text>
+                    邀请好友一起学
+                </button>
+            </view>
+            <view class="bottom-space"></view>
+        </view>
+    </scroll-view>
+    <view class="confetti">
+        <view style="left:{{item.left}}%;background:{{item.color}};animation-delay:{{item.delay}}ms;animation-duration:{{item.dur}}ms;" wx:for="{{confetti}}" wx:key="index" class="confetti-piece"></view>
+    </view>
+    <view catchtap="noop" class="finish-mask">
+        <view class="finish-card">
+            <view class="finish-emoji">
+                🎉
+            </view>
+            <view class="finish-stars">
+                {{starText}}
+            </view>
+            <view class="finish-title">
+                太棒了！
+            </view>
+            <view class="finish-sub">
+                你认完了这一课的全部 {{fontCount}} 个字
+            </view>
+            <view class="finish-btns">
+                <view hover-class="fbtn-press" catchtap="restartUnit" class="finish-btn ghost">
+                    再来一次
+                </view>
+                <view hover-class="fbtn-press" catchtap="goBack" class="finish-btn primary">
+                    继续学习
+                </view>
+            </view>
+        </view>
+    </view>
+</block>

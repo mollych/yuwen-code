@@ -1,0 +1,18 @@
+<view class="container">
+    <view class="header">
+        <image src="/images/header.png" class="background-image"/>
+    </view>
+    <view class="list">
+        <view bindtap="toDetail" data-coursenum="{{index}}" wx:for="{{list}}" wx:key="index" class="item">
+            <view class="top">
+                Day{{index}}1
+            </view>
+            <view class="botton">
+                <label wx:for="{{item.title}}" wx:for-item="item3" wx:for-index="index3">
+                    {{item3}}
+                </label>
+            </view>
+        </view>
+    </view>
+</view>
+<bar cur="1"></bar>

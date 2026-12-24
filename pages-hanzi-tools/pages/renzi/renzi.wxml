@@ -1,0 +1,37 @@
+<view class="container">
+    <view class="header">
+        <image src="/images/header.png" class="header-bg"/>
+    </view>
+    <view class="grid">
+        <view wx:for="{{allList}}" wx:key="index" class="grid-item">
+            <view class="grid-item-content">
+                <image bindtap="clickImg" src="{{item.renurl}}" data-duyin="{{item.duyin}}" data-id="{{item.id}}" data-src="{{item.renurl}}" class="grid-item-image"/>
+            </view>
+        </view>
+    </view>
+    <view class="share">
+        <button open-type="share" class="share-btn">
+            邀请好友一起学
+        </button>
+    </view>
+    <view hidden="{{!showPopup}}" id="popImg" class="popup">
+        <view class="popup-content">
+            <image bindtap="closePop" src="../../images/close.png" class="close-icon"/>
+            <image src="{{popImgSrc}}" class="popup-image"/>
+            <view class="popup-actions">
+                <view bindtap="read" class="popup-action">
+                    <image src="https://mmbiz.qpic.cn/mmbiz_png/DWsjgNA1bNgHibeLOYzh0hevJQDia2PAfvNSP5eaHy4sZ6W0HajUGRqXtl5r4YMqJGoePuUmz7OMyMnn1wUS2rSA/640?wx_fmt=png" class="action-icon"/>
+                    <text class="action-text">
+                        读一读
+                    </text>
+                </view>
+                <view bindtap="write" class="popup-action">
+                    <image src="https://mmbiz.qpic.cn/mmbiz_png/DWsjgNA1bNgHibeLOYzh0hevJQDia2PAfvib9r2arS0IHjjFibjHxuF3rZWiaiamiasFVtib5zw9ibypE36S46ten4X6DJw/640?wx_fmt=png" class="action-icon"/>
+                    <text class="action-text">
+                        写一写
+                    </text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

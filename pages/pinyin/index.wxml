@@ -1,0 +1,156 @@
+<view class="page">
+    <view class="page__hd">
+        <view style="height:76px;" class="header">
+            <image style="width:100%;" mode="widthFix" src="/images/header.png"/>
+        </view>
+        <view class="page__bd">
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/shengmu/shengmu">
+                    <view style="background-color:#f26522" class="content">
+                        <view class="hanzi">
+                            声母表
+                        </view>
+                        <view class="pinyin">
+                            （ 23个 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/yunmu/yunmu">
+                    <view style="background-color:#32CD32" class="content">
+                        <view class="hanzi">
+                            韵母表
+                        </view>
+                        <view class="pinyin">
+                            （ 24个 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/zhengtirendu/zhengtirendu">
+                    <view style="background-color:#9081eb" class="content">
+                        <view class="hanzi">
+                            整体认读
+                        </view>
+                        <view class="pinyin">
+                            （ 16个 ）
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/fayin/fayin">
+                    <view style="background-color:#2bb194" class="content">
+                        <view class="hanzi">
+                            音调表
+                        </view>
+                        <view class="pinyin">
+                            fa yin
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/pinyinwriter/pinyinwriter?key=yunmu">
+                    <view style="background-color:#b87040" class="content">
+                        <view class="hanzi">
+                            拼音书写
+                        </view>
+                        <view class="pinyin">
+                            shu xie
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-pindu/pages/pindu/textbook">
+                    <view style="background-color:#fea002" class="content">
+                        <view class="hanzi">
+                            拼音拼读
+                        </view>
+                        <view class="pinyin">
+                            pin du
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box1">
+                <navigator hoverClass="hover-class" url="/pages-keben/pages/DianDuList">
+                    <view style="background-color:#f629c3" class="content">
+                        <view class="hanzi">
+                            课本点读
+                        </view>
+                        <view class="pinyin">
+                            ke ben dian du
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/tingxie/tingxie?o=shengmu">
+                    <view style="background-color:#23d381" class="content">
+                        <view class="hanzi">
+                            声母听写
+                        </view>
+                        <view class="pinyin">
+                            ke ben dian du
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/tingxie/tingxie?o=yunmu">
+                    <view style="background-color:#03cae4ea" class="content">
+                        <view class="hanzi">
+                            韵母听写
+                        </view>
+                        <view class="pinyin">
+                            ke ben dian du
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/tingxie/tingxie?o=yindiao">
+                    <view style="background-color:#FF9800" class="content">
+                        <view class="hanzi">
+                            音调听写
+                        </view>
+                        <view class="pinyin">
+                            ke ben dian du
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+            <view class="box">
+                <navigator hoverClass="hover-class" url="/pages-diandu/pages/tingxie/tingxie?o=zhengti">
+                    <view style="background-color:#cf17c0" class="content">
+                        <view class="hanzi">
+                            整体认读听写
+                        </view>
+                        <view class="pinyin">
+                            ke ben dian du
+                        </view>
+                    </view>
+                </navigator>
+            </view>
+        </view>
+    </view>
+    <view class="weui-footer weui-footer_fixed-bottom">
+        <view style="color:#384561;margin-top:30px;padding-bottom:60rpx;text-align:center;font-size:20px;">
+            <label style="display:inline;" for="share" class="weui-footer__link weui-wa-hotarea">
+                <text>
+                    分享给好友
+                </text>
+                <button hidden="true" openType="share" plain="true" size="mini" id="share"></button>
+            </label>
+            <navigator style="display:inline;margin-left:20px;" url="/pages/gzh/index" class="weui-footer__link weui-wa-hotarea">
+                <text>
+                    关注公众号
+                </text>
+            </navigator>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,53 @@
+<view class="match-page">
+    <view class="hero">
+        <view class="title">
+            选一个单元
+        </view>
+        <text class="subtitle">
+            {{difficultyName}} · 从课本里的字开始
+        </text>
+    </view>
+    <block wx:if="{{loading}}">
+        <view class="notice">
+            正在加载单元…
+        </view>
+    </block>
+    <block wx:elif="{{error}}">
+        <view class="notice">
+            {{error}}
+            <button bindtap="load" class="primary">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:elif="{{!units.length}}">
+        <view class="notice">
+            本册单元字卡正在准备中
+        </view>
+    </block>
+    <block wx:else="">
+        <view class="units">
+            <button hover-class="pressed" bindtap="openUnit" data-id="{{item.id}}" wx:for="{{units}}" wx:key="id" class="unit-row">
+                <view class="unit-number">
+                    {{index}}1
+                </view>
+                <view class="unit-copy">
+                    <view class="unit-name">
+                        {{item.title}}
+                    </view>
+                    <text class="unit-count">
+                        {{item.count}} 个汉字
+                    </text>
+                </view>
+                <block wx:if="{{item.completeLabel}}">
+                    <text class="unit-complete">
+                        {{item.completeLabel}}
+                    </text>
+                </block>
+                <text class="unit-arrow">
+                    ›
+                </text>
+            </button>
+        </view>
+    </block>
+</view>

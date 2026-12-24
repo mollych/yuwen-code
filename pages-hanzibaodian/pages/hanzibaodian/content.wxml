@@ -1,0 +1,81 @@
+<view class="page hzbdArticle hzbdDictionary">
+    <view class="art-hero">
+        <view class="art-pinyin-wrap">
+            <image src="../../images/xiangao.png" class="xiangao"/>
+            <text class="pinyin pinyinfont">
+                {{selectFontInfo.pinyin}}
+            </text>
+        </view>
+        <view class="art-char-box kaiti">
+            {{selectFontInfo.name}}
+        </view>
+        <view class="art-meta">
+            <view class="art-meta-item">
+                <text class="v">
+                    {{selectFontInfo.bushou}}
+                </text>
+                <text class="k">
+                    部首
+                </text>
+            </view>
+            <view class="art-meta-item">
+                <text class="v">
+                    {{selectFontInfo.jiegou}}
+                </text>
+                <text class="k">
+                    结构
+                </text>
+            </view>
+            <view class="art-meta-item">
+                <text class="v">
+                    {{selectFontInfo.bihua}}
+                </text>
+                <text class="k">
+                    笔画
+                </text>
+            </view>
+        </view>
+    </view>
+    <view class="dictionary-card">
+        <view class="art-zuci-label">
+            汉字信息
+        </view>
+        <view class="dictionary-info">
+            <view class="dictionary-info-item">
+                <text class="dictionary-label">
+                    五笔
+                </text>
+                <text class="dictionary-value">
+                    {{selectFontInfo.wubi}}
+                </text>
+            </view>
+            <view class="dictionary-info-item">
+                <text class="dictionary-label">
+                    繁体
+                </text>
+                <text class="dictionary-value">
+                    {{selectFontInfo.fanti}}
+                </text>
+            </view>
+            <view class="dictionary-info-item dictionary-info-wide">
+                <text class="dictionary-label">
+                    英语
+                </text>
+                <text class="dictionary-value">
+                    {{selectFontInfo.english}}
+                </text>
+            </view>
+        </view>
+    </view>
+    <view class="dictionary-card dictionary-definitions">
+        <view class="art-zuci-label">
+            字典释义
+        </view>
+        <view class="dictionary-definition-body">
+            <rich-text nodes="{{definitionHtml}}"></rich-text>
+        </view>
+        <view class="dictionary-source">
+            字典释义来自《辞典修订版》
+        </view>
+    </view>
+</view>

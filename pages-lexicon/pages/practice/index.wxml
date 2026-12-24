@@ -1,0 +1,178 @@
+<view class="lexicon-page practice-page meaning-practice-page {{checked ? 'practice-checked' : ''}}">
+    <view class="lexicon-shell practice-shell">
+        <view class="page-heading">
+            <text class="eyebrow">
+                小小练习，大大进步
+            </text>
+            <text class="page-title">
+                {{title}}
+            </text>
+            <text class="page-subtitle">
+                仔细想一想，选出你的答案
+            </text>
+        </view>
+        <block wx:if="{{loading}}">
+            <view class="panel state-panel">
+                <view class="state-symbol">
+                    …
+                </view>
+                <text class="state-title">
+                    正在准备练习
+                </text>
+                <text class="state-description">
+                    先伸个懒腰，马上开始
+                </text>
+            </view>
+        </block>
+        <block wx:elif="{{error}}">
+            <view class="panel state-panel">
+                <view class="state-symbol">
+                    !
+                </view>
+                <text class="state-title">
+                    练习还没准备好
+                </text>
+                <text class="state-description">
+                    {{error}}
+                </text>
+                <button bindtap="retry" loading="{{loading}}" disabled="{{loading}}" hover-class="button-hover" class="button button-secondary state-action {{loading ? 'button-disabled' : ''}}">
+                    再试一次
+                </button>
+                <button bindtap="backToList" hover-class="button-hover" class="button button-quiet state-action">
+                    返回小书架
+                </button>
+            </view>
+        </block>
+        <block wx:elif="{{finished}}">
+            <view class="panel finish-panel">
+                <view class="finish-mark">
+                    ✓
+                </view>
+                <text class="finish-title">
+                    完成这次练习啦！
+                </text>
+                <text class="finish-subtitle">
+                    每认真思考一次，都在慢慢进步
+                </text>
+                <view class="score-card">
+                    <text class="score-value">
+                        {{scoreText}}
+                    </text>
+                    <text class="score-caption">
+                        答对 {{correctCount}} 题 / 共 {{totalQuestions}} 题
+                    </text>
+                </view>
+                <view class="finish-actions">
+                    <button bindtap="restart" hover-class="button-hover" class="button button-primary">
+                        再练一次
+                    </button>
+                    <button bindtap="backToList" hover-class="button-hover" class="button button-secondary">
+                        返回小书架
+                    </button>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{currentQuestion}}">
+            <view class="question-progress">
+                <text class="progress-label">
+                    今日练习
+                </text>
+                <view>
+                    <text class="progress-current">
+                        {{questionIndex}}1
+                    </text>
+                    <text class="progress-total">
+                         / {{totalQuestions}} 题
+                    </text>
+                </view>
+            </view>
+            <view class="practice-workspace">
+                <view class="panel question-panel practice-prompt">
+                    <block wx:if="{{currentQuestion.word&&currentQuestion.question_type!=='context_choice'}}">
+                        <text class="question-word">
+                            {{currentQuestion.word}}
+                        </text>
+                    </block>
+                    <text class="question-prompt">
+                        {{currentQuestion.prompt}}
+                    </text>
+                    <text class="question-hint">
+                        看看答案，记住这个知识点
+                    </text>
+                </view>
+                <view class="practice-answer-area">
+                    <view class="answer-options">
+                        <view wx:for="{{currentQuestion.options}}" wx:key="key" class="answer-cell">
+                            <button bindtap="selectAnswer" disabled="{{checked}}" hover-class="answer-hover" data-key="{{item.key}}" class="answer-option {{selectedKey===item.key ? 'is-selected' : ''}} {{checked&&result.answer_key===item.key ? 'is-correct' : ''}} {{checked&&selectedKey===item.key&&!result.correct ? 'is-incorrect' : ''}} {{checked||submitting ? 'answer-disabled' : ''}}">
+                                <text class="option-key">
+                                    {{item.key}}
+                                </text>
+                                <text class="option-text">
+                                    {{item.text}}
+                                </text>
+                                <text aria-hidden="true" class="option-status practice-pending">
+                                    你的选择
+                                </text>
+                            </button>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <block wx:if="{{checkError}}">
+                <view class="answer-error">
+                    <text class="inline-error">
+                        {{checkError}}
+                    </text>
+                </view>
+            </block>
+            <view aria-hidden="{{!checked}}" class="panel feedback-panel {{checked ? '' : 'practice-pending'}} {{result.correct ? 'feedback-correct' : 'feedback-review'}}">
+                <view class="feedback-heading">
+                    <text class="feedback-mark">
+                        ✓
+                    </text>
+                    <text class="feedback-title">
+                        答对啦，继续加油！
+                    </text>
+                </view>
+                <text aria-hidden="{{result.correct}}" class="correct-answer {{result.correct ? 'practice-pending' : ''}}">
+                    正确选项：{{result.answer_key}}
+                </text>
+                <block wx:if="{{result.explanation}}">
+                    <text class="feedback-explanation">
+                        {{result.explanation}}
+                    </text>
+                </block>
+            </view>
+            <view class="practice-footer">
+                <view class="question-actions">
+                    <block wx:if="{{!checked}}">
+                        <button bindtap="submitAnswer" loading="{{submitting}}" disabled="{{submitting}}" hover-class="button-hover" class="button button-primary {{!selectedKey||submitting ? 'button-disabled' : ''}}">
+                            正在核对…
+                        </button>
+                    </block>
+                    <block wx:else="">
+                        <button bindtap="nextQuestion" hover-class="button-hover" class="button button-primary">
+                            下一题
+                        </button>
+                    </block>
+                </view>
+            </view>
+        </block>
+        <block wx:else="">
+            <view class="panel state-panel">
+                <view class="state-symbol">
+                    ?
+                </view>
+                <text class="state-title">
+                    这些词语暂时没有练习
+                </text>
+                <text class="state-description">
+                    返回小书架，换一些词语试试吧
+                </text>
+                <button bindtap="backToList" hover-class="button-hover" class="button button-secondary state-action">
+                    返回小书架
+                </button>
+            </view>
+        </block>
+    </view>
+</view>

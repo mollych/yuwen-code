@@ -1,0 +1,40 @@
+<view class="bg-deco"></view>
+<scroll-view scroll-y="true" class="page-scroll">
+    <view class="hero">
+        <view class="hero-badge">
+            📖 古诗小课堂
+        </view>
+        <view class="hero-title">
+            诗词大冒险
+        </view>
+        <view class="hero-sub">
+            小学古诗 · 一到六年级 · 共 {{totalCount}} 首
+        </view>
+    </view>
+    <view class="grade-grid">
+        <view style="animation-delay:{{index * 55}}ms" hover-class="card-press" hover-stay-time="120" bindtap="selectGrade" data-index="{{item.index}}" wx:for="{{grades}}" wx:key="index" class="grade-card fam-{{index}}">
+            <view class="grade-deco"></view>
+            <view class="grade-num">
+                {{item.numText}}
+            </view>
+            <view class="grade-name">
+                {{item.name}}
+            </view>
+            <view class="grade-count">
+                {{item.count}} 首
+            </view>
+            <view class="grade-arrow">
+                ›
+            </view>
+        </view>
+    </view>
+    <view class="share">
+        <button open-type="share" class="share-btn">
+            <text class="share-ico">
+                💛
+            </text>
+            邀请好友一起学
+        </button>
+    </view>
+    <view class="bottom-space"></view>
+</scroll-view>

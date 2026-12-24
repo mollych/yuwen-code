@@ -1,0 +1,20 @@
+module.exports = {
+    title: "江 南",
+    name: "汉·汉乐府",
+    line1: "jiāng nán kě cǎi lián",
+    line2: "江 南 可 采 莲,",
+    line3: "lián yè hé tián tián",
+    line4: "莲 叶 何 田 田.",
+    line5: "yú xì lián yè jiān",
+    line6: "鱼 戏 莲 叶 间.",
+    line7: "yú xì lián yè dōng",
+    line8: "鱼 戏 莲 叶 东.",
+    line9: "yú xì lián yè xī",
+    line10: "鱼 戏 莲 叶 西,",
+    line11: "yú xì lián yè nán",
+    line12: "鱼 戏 莲 叶 南,",
+    line13: "yú xì lián yè běi",
+    line14: "鱼 戏 莲 叶 北.",
+    jiexi: "江南水上可以采莲，莲叶多么茂盛, 鱼儿在莲叶间嬉戏。 鱼在莲叶的东边游戏，鱼在莲叶的西边游戏，鱼在莲叶的南边游戏，鱼在莲叶的北边游戏。",
+    audio: "https://mp-f8b2202e-3122-48e4-9c72-9407860f72c5.cdn.bspapp.com/gushi/gushi3.mp3"
+};

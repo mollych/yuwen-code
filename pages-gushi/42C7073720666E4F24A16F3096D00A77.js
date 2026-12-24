@@ -1,0 +1,22 @@
+module.exports = {
+    title: "七律·长征",
+    name: "毛泽东",
+    line1: "hóng jūn bù pà yuǎn zhēng nán",
+    line2: "红 军 不 怕 远 征 难,",
+    line3: "wàn shuǐ qiān shān zhǐ děng xián",
+    line4: "万 水 千 山 只 等 闲.",
+    line5: "wǔ lǐng wēi yí téng xì làng",
+    line6: "五 岭 逶 迤 腾 细 浪,",
+    line7: "wū méng páng bó zǒu ní wán",
+    line8: "乌 蒙 磅 礴 走 泥 丸.",
+    line9: "jīn shā shuǐ pāi yún yá nuǎn",
+    line10: "金 沙 水 拍 云 崖 暖",
+    line11: "dà dù qiáo héng tiě suǒ hán",
+    line12: "大 渡 桥 横 铁 索 寒",
+    line13: "gèng xǐ mín shān qiān lǐ xuě",
+    line14: "更 喜 岷 山 千 里 雪",
+    line15: "sān jūn guò hòu jìn kāi yán",
+    line16: "三 军 过 后 尽 开 颜",
+    jiexi: "红军不怕万里长征路上的一切艰难困苦，把千山万水都看得极为平常。 绵延不断的五岭，在红军看来只不过是微波细浪在起伏，气势雄伟的乌蒙山，在红军眼里也不过是一颗泥丸。 金沙江浊浪滔天，拍击着高耸入云的峭壁悬崖，给人温暖的感受。大渡河险桥横架，晃动着凌空高悬的根根铁索，使人感到深深的寒意。",
+    audio: "https://mp-f8b2202e-3122-48e4-9c72-9407860f72c5.cdn.bspapp.com/gushi/gushi85.mp3"
+};

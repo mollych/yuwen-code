@@ -1,0 +1,61 @@
+<view class="container">
+    <view class="header">
+        <image src="/images/header.png" class="background-image"/>
+    </view>
+    <view class="right">
+        <view class="box">
+            <view class="typeBox">
+                <view class="type-buttons">
+                    <view bindtap="switchToAll" data-type="2" class="type-btn {{curType==2 ? 'active' : ''}}">
+                        全部
+                    </view>
+                    <view bindtap="switchToShuangpin" data-type="0" class="type-btn {{curType==0 ? 'active' : ''}}">
+                        双拼
+                    </view>
+                    <view bindtap="switchToSanpin" data-type="1" class="type-btn {{curType==1 ? 'active' : ''}}">
+                        三拼
+                    </view>
+                </view>
+            </view>
+            <view class="fenjieBox">
+                <label>
+                    {{pyList[curPyIndex].y}}
+                </label>
+                <label class="add">
+                    +
+                </label>
+                <label>
+                    {{pyList[curPyIndex].e}}
+                </label>
+                <label class="add">
+                    =
+                </label>
+                <label>
+                    {{pyList[curPyIndex].p}}
+                </label>
+            </view>
+            <view class="pinyinBox">
+                <image bindtap="startPlay" mode="widthFix" src="../../images/pdPlay.png" class="pdPlay"/>
+            </view>
+            <view class="hanziRow">
+                <image bindtap="before" mode="widthFix" src="../../images/left.png"/>
+                <view class="hanzi">
+                    {{pyList[curPyIndex].h}}
+                </view>
+                <image bindtap="next" mode="widthFix" src="../../images/right.png"/>
+            </view>
+        </view>
+    </view>
+    <scroll-view style="height:calc(100vh - {{rightHeight}}px);" scrollWithAnimation="true" scrollY="true" scrollIntoView="pindu{{curPyIndex}}" class="scroll">
+        <view class="list">
+            <view bindtap="toPinyin" data-index="{{index}}" id="pindu{{index}}" wx:for="{{pyList}}" wx:key="index" class="item {{curPyIndex==index ? 'curItem' : ''}}">
+                <view>
+                    {{item.p}}
+                </view>
+                <view>
+                    {{item.h}}
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</view>

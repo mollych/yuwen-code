@@ -1,0 +1,751 @@
+page {
+    background: linear-gradient(180deg,#e6f2e7,#f6fbf4 34%,#fff);
+}
+
+.page,page {
+    min-height: 100vh;
+}
+
+.page {
+    box-sizing: border-box;
+    padding: 24rpx 22rpx calc(34rpx + env(safe-area-inset-bottom));
+}
+
+.content-card,.hero,.practice-btn,.stage-card {
+    background: hsla(0,0%,100%,.96);
+    border-radius: 30rpx;
+    box-shadow: 0 16rpx 36rpx rgba(90,154,104,.12);
+}
+
+.hero {
+    background: linear-gradient(135deg,#55b46f,#7bd29d);
+    color: #fff;
+    display: -webkit-flex;
+    display: flex;
+    gap: 18rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 30rpx 28rpx;
+}
+
+.hero-copy {
+    -webkit-flex: 1;
+    flex: 1;
+}
+
+.hero-course {
+    font-size: 38rpx;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.hero-meta {
+    color: hsla(0,0%,100%,.92);
+    font-size: 24rpx;
+    margin-top: 10rpx;
+}
+
+.hero-pinyin-row {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    gap: 18rpx;
+    margin-top: 22rpx;
+}
+
+.hero-pinyin {
+    font-family: pinyin;
+    font-size: 56rpx;
+    line-height: 1;
+}
+
+.voice-btn {
+    border-radius: 999rpx;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    font-size: 24rpx;
+    height: 62rpx;
+    min-width: 110rpx;
+    padding: 0 20rpx;
+}
+
+.hero-word,.voice-btn {
+    -webkit-align-items: center;
+    align-items: center;
+    background: hsla(0,0%,100%,.18);
+    font-weight: 700;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.hero-word {
+    border-radius: 30rpx;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    font-family: KaiTi,STKaiti,serif;
+    font-size: 76rpx;
+    height: 124rpx;
+    width: 124rpx;
+}
+
+.hanzi-scroll {
+    margin-top: 20rpx;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.hanzi-list {
+    gap: 14rpx;
+    padding-right: 8rpx;
+}
+
+.hanzi-list,.hanzi-pill {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+}
+
+.hanzi-pill {
+    -webkit-align-items: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 22rpx;
+    box-shadow: 0 8rpx 18rpx rgba(90,154,104,.1);
+    box-sizing: border-box;
+    color: #446f58;
+    font-family: KaiTi,STKaiti,serif;
+    font-size: 38rpx;
+    font-weight: 700;
+    height: 84rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 84rpx;
+}
+
+.hanzi-pill.active {
+    background: linear-gradient(135deg,#59b673,#7fd59a);
+    color: #fff;
+}
+
+.stage-card {
+    margin-top: 22rpx;
+    padding: 28rpx 24rpx;
+}
+
+.stage-top {
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    display: -webkit-flex;
+    display: flex;
+    gap: 16rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+}
+
+.stage-word {
+    color: #2e6843;
+    font-family: KaiTi,STKaiti,serif;
+    font-size: 58rpx;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.stage-sub {
+    color: #6c8e79;
+    font-size: 28rpx;
+    margin-top: 10rpx;
+}
+
+.stage-actions {
+    display: -webkit-flex;
+    display: flex;
+    gap: 12rpx;
+}
+
+.mini-btn {
+    -webkit-align-items: center;
+    align-items: center;
+    background: #f0f7f1;
+    border-radius: 999rpx;
+    color: #356d4b;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 64rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    min-width: 120rpx;
+    padding: 0 20rpx;
+}
+
+.stage-preview {
+    display: -webkit-flex;
+    display: flex;
+    gap: 18rpx;
+    margin-top: 24rpx;
+}
+
+.preview-panel,.preview-side-card {
+    background: linear-gradient(180deg,#f8fcf8,#eef6ef);
+    border-radius: 24rpx;
+}
+
+.preview-panel {
+    -webkit-flex: 1;
+    flex: 1;
+    padding: 22rpx;
+    text-align: center;
+}
+
+.preview-main {
+    height: 360rpx;
+    width: 100%;
+}
+
+.preview-side {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    gap: 14rpx;
+    width: 180rpx;
+}
+
+.preview-side,.preview-side-card {
+    display: -webkit-flex;
+    display: flex;
+}
+
+.preview-side-card {
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-flex: 1;
+    flex: 1;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    padding: 16rpx;
+}
+
+.preview-side-image {
+    height: 120rpx;
+    width: 100%;
+}
+
+.preview-label,.preview-side-label {
+    color: #6a8877;
+    font-size: 22rpx;
+    margin-top: 10rpx;
+    text-align: center;
+}
+
+.stage-footer {
+    display: -webkit-flex;
+    display: flex;
+    margin-top: 22rpx;
+}
+
+.auto-pill,.stage-footer {
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.auto-pill {
+    -webkit-align-items: center;
+    align-items: center;
+    background: #eff7f0;
+    border-radius: 999rpx;
+    color: #2f6a44;
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 72rpx;
+    min-width: 240rpx;
+    padding: 0 24rpx;
+}
+
+.auto-pill.active {
+    background: linear-gradient(135deg,#55b46f,#78cd95);
+    color: #fff;
+}
+
+.info-grid {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 14rpx;
+    margin-top: 20rpx;
+}
+
+.info-chip {
+    background: #f2f8f2;
+    border-radius: 999rpx;
+    color: #4d715d;
+    font-size: 24rpx;
+    font-weight: 700;
+    padding: 14rpx 22rpx;
+}
+
+.practice-grid {
+    display: grid;
+    gap: 16rpx;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    margin-top: 22rpx;
+}
+
+.practice-btn {
+    color: #2f6a44;
+    font-size: 26rpx;
+    font-weight: 800;
+    padding: 24rpx 20rpx;
+    text-align: center;
+}
+
+.content-card {
+    margin-top: 20rpx;
+    padding: 26rpx 24rpx;
+}
+
+.card-title {
+    color: #2f6a44;
+    font-size: 30rpx;
+    font-weight: 800;
+}
+
+.card-text {
+    color: #63806f;
+    font-size: 26rpx;
+    line-height: 1.9;
+    margin-top: 14rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .page {
+        margin: 0 auto;
+        max-width: 920px;
+    }
+
+    .hero-course {
+        font-size: 30px;
+    }
+
+    .auto-pill,.card-text,.card-title,.hanzi-pill,.hero-meta,.info-chip,.mini-btn,.practice-btn,.preview-label,.preview-side-label,.stage-sub,.voice-btn {
+        font-size: 16px;
+    }
+
+    .hero-pinyin {
+        font-size: 42px;
+    }
+
+    .hero-word,.stage-word {
+        font-size: 56px;
+    }
+
+    .hero {
+        gap: calc(5.809091px + .767045vw);
+        padding: calc(9.681818px + 1.278409vw) calc(9.036364px + 1.193182vw);
+    }
+
+    .hero,.stage-card {
+        border-radius: calc(9.681818px + 1.278409vw);
+    }
+
+    .stage-card {
+        margin-top: calc(7.1px + .9375vw);
+        padding: calc(9.036364px + 1.193182vw) calc(7.745455px + 1.022727vw);
+    }
+
+    .content-card {
+        margin-top: calc(6.454545px + .852273vw);
+        padding: calc(8.390909px + 1.107955vw) calc(7.745455px + 1.022727vw);
+    }
+
+    .content-card,.practice-btn {
+        border-radius: calc(9.681818px + 1.278409vw);
+    }
+
+    .practice-btn {
+        font-size: calc(9.018182px + .909091vw);
+        padding: calc(7.745455px + 1.022727vw) calc(6.454545px + .852273vw);
+    }
+
+    .hero-course {
+        font-size: calc(16.909091px + 1.704545vw);
+    }
+
+    .hero-meta {
+        font-size: calc(9.018182px + .909091vw);
+        margin-top: calc(3.227273px + .426136vw);
+    }
+
+    .hero-pinyin-row {
+        gap: calc(5.809091px + .767045vw);
+        margin-top: calc(7.1px + .9375vw);
+    }
+
+    .hero-pinyin {
+        font-size: calc(23.672727px + 2.386364vw);
+    }
+
+    .voice-btn {
+        border-radius: calc(322.404545px + 42.571023vw);
+        font-size: calc(9.018182px + .909091vw);
+        height: calc(20.009091px + 2.642045vw);
+        min-width: calc(35.5px + 4.6875vw);
+        padding: 0 calc(6.454545px + .852273vw);
+    }
+
+    .hero-word {
+        border-radius: calc(9.681818px + 1.278409vw);
+        font-size: calc(31.563636px + 3.181818vw);
+        height: calc(40.018182px + 5.284091vw);
+        width: calc(40.018182px + 5.284091vw);
+    }
+
+    .hanzi-scroll {
+        margin-top: calc(6.454545px + .852273vw);
+    }
+
+    .hanzi-list {
+        gap: calc(4.518182px + .596591vw);
+        padding-right: calc(2.581818px + .340909vw);
+    }
+
+    .hanzi-pill {
+        border-radius: calc(7.1px + .9375vw);
+        font-size: calc(9.018182px + .909091vw);
+        height: calc(27.109091px + 3.579545vw);
+        width: calc(27.109091px + 3.579545vw);
+    }
+
+    .stage-top {
+        gap: calc(5.163636px + .681818vw);
+    }
+
+    .stage-word {
+        font-size: calc(31.563636px + 3.181818vw);
+    }
+
+    .stage-sub {
+        font-size: calc(9.018182px + .909091vw);
+        margin-top: calc(3.227273px + .426136vw);
+    }
+
+    .stage-actions {
+        gap: calc(3.872727px + .511364vw);
+    }
+
+    .mini-btn {
+        border-radius: calc(322.404545px + 42.571023vw);
+        font-size: calc(9.018182px + .909091vw);
+        height: calc(20.654545px + 2.727273vw);
+        min-width: calc(38.727273px + 5.113636vw);
+        padding: 0 calc(6.454545px + .852273vw);
+    }
+
+    .stage-preview {
+        gap: calc(5.809091px + .767045vw);
+        margin-top: calc(7.745455px + 1.022727vw);
+    }
+
+    .preview-panel {
+        padding: calc(7.1px + .9375vw);
+    }
+
+    .preview-panel,.preview-side-card {
+        border-radius: calc(7.745455px + 1.022727vw);
+    }
+
+    .preview-side-card {
+        padding: calc(5.163636px + .681818vw);
+    }
+
+    .preview-main {
+        height: calc(116.181818px + 15.340909vw);
+    }
+
+    .preview-side {
+        gap: calc(4.518182px + .596591vw);
+        width: calc(58.090909px + 7.670455vw);
+    }
+
+    .preview-side-image {
+        height: calc(38.727273px + 5.113636vw);
+    }
+
+    .preview-label,.preview-side-label {
+        font-size: calc(9.018182px + .909091vw);
+        margin-top: calc(3.227273px + .426136vw);
+    }
+
+    .stage-footer {
+        margin-top: calc(7.1px + .9375vw);
+    }
+
+    .auto-pill {
+        border-radius: calc(322.404545px + 42.571023vw);
+        font-size: calc(9.018182px + .909091vw);
+        height: calc(23.236364px + 3.068182vw);
+        min-width: calc(77.454545px + 10.227273vw);
+        padding: 0 calc(7.745455px + 1.022727vw);
+    }
+
+    .info-grid {
+        gap: calc(4.518182px + .596591vw);
+        margin-top: calc(6.454545px + .852273vw);
+    }
+
+    .info-chip {
+        border-radius: calc(322.404545px + 42.571023vw);
+        font-size: calc(9.018182px + .909091vw);
+        padding: calc(4.518182px + .596591vw) calc(7.1px + .9375vw);
+    }
+
+    .practice-grid {
+        gap: calc(5.163636px + .681818vw);
+        margin-top: calc(7.1px + .9375vw);
+    }
+
+    .card-text,.card-title {
+        font-size: calc(9.018182px + .909091vw);
+    }
+
+    .card-text {
+        margin-top: calc(4.518182px + .596591vw);
+    }
+
+    .page {
+        margin: 0 auto;
+        max-width: 1040px;
+        padding-left: 0;
+        padding-right: 0;
+        width: calc(100% - 48px);
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    .practice-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .content-card {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 900px;
+    }
+}
+
+@media (min-width:700px) and (orientation:portrait) and (max-height:1040px) {
+    .practice-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .practice-btn {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .hero,.stage-card {
+        padding-bottom: 12px;
+        padding-top: 12px;
+    }
+}
+
+@media (min-width:1120px) {
+    .hero {
+        gap: 14.4px;
+        padding: 24px 22.4px;
+    }
+
+    .hero,.stage-card {
+        border-radius: 24px;
+    }
+
+    .stage-card {
+        margin-top: 17.6px;
+        padding: 22.4px 19.2px;
+    }
+
+    .content-card {
+        border-radius: 24px;
+        margin-top: 16px;
+        padding: 20.8px 19.2px;
+    }
+
+    .practice-btn {
+        border-radius: 24px;
+        font-size: 19.2px;
+        padding: 19.2px 16px;
+    }
+
+    .hero-course {
+        font-size: 36px;
+    }
+
+    .hero-meta {
+        font-size: 19.2px;
+        margin-top: 8px;
+    }
+
+    .hero-pinyin-row {
+        gap: 14.4px;
+        margin-top: 17.6px;
+    }
+
+    .hero-pinyin {
+        font-size: 50.4px;
+    }
+
+    .voice-btn {
+        border-radius: 799.2px;
+        font-size: 19.2px;
+        height: 49.6px;
+        min-width: 88px;
+        padding: 0 16px;
+    }
+
+    .hero-word {
+        border-radius: 24px;
+        font-size: 67.2px;
+        height: 99.2px;
+        width: 99.2px;
+    }
+
+    .hanzi-scroll {
+        margin-top: 16px;
+    }
+
+    .hanzi-list {
+        gap: 11.2px;
+        padding-right: 6.4px;
+    }
+
+    .hanzi-pill {
+        border-radius: 17.6px;
+        font-size: 19.2px;
+        height: 67.2px;
+        width: 67.2px;
+    }
+
+    .stage-top {
+        gap: 12.8px;
+    }
+
+    .stage-word {
+        font-size: 67.2px;
+    }
+
+    .stage-sub {
+        font-size: 19.2px;
+        margin-top: 8px;
+    }
+
+    .stage-actions {
+        gap: 9.6px;
+    }
+
+    .mini-btn {
+        border-radius: 799.2px;
+        font-size: 19.2px;
+        height: 51.2px;
+        min-width: 96px;
+        padding: 0 16px;
+    }
+
+    .stage-preview {
+        gap: 14.4px;
+        margin-top: 19.2px;
+    }
+
+    .preview-panel {
+        border-radius: 19.2px;
+        padding: 17.6px;
+    }
+
+    .preview-side-card {
+        border-radius: 19.2px;
+        padding: 12.8px;
+    }
+
+    .preview-main {
+        height: 288px;
+    }
+
+    .preview-side {
+        gap: 11.2px;
+        width: 144px;
+    }
+
+    .preview-side-image {
+        height: 96px;
+    }
+
+    .preview-label,.preview-side-label {
+        font-size: 19.2px;
+        margin-top: 8px;
+    }
+
+    .stage-footer {
+        margin-top: 17.6px;
+    }
+
+    .auto-pill {
+        border-radius: 799.2px;
+        font-size: 19.2px;
+        height: 57.6px;
+        min-width: 192px;
+        padding: 0 19.2px;
+    }
+
+    .info-grid {
+        gap: 11.2px;
+        margin-top: 16px;
+    }
+
+    .info-chip {
+        border-radius: 799.2px;
+        font-size: 19.2px;
+        padding: 11.2px 17.6px;
+    }
+
+    .practice-grid {
+        gap: 12.8px;
+        margin-top: 17.6px;
+    }
+
+    .card-text,.card-title {
+        font-size: 19.2px;
+    }
+
+    .card-text {
+        margin-top: 11.2px;
+    }
+
+    .page {
+        margin: 0 auto;
+        max-width: 1040px;
+        padding-left: 0;
+        padding-right: 0;
+        width: calc(100% - 48px);
+    }
+
+    .hero-copy {
+        min-width: 0;
+    }
+
+    .practice-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .content-card {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 900px;
+    }
+}

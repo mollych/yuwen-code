@@ -1,0 +1,64 @@
+<view class="page">
+    <view class="hero">
+        <view class="hero-deco deco-1">
+            ✏️
+        </view>
+        <view class="hero-deco deco-2">
+            ⭐
+        </view>
+        <view class="hero-info">
+            <view class="hero-title">
+                笔顺书写
+            </view>
+            <view class="hero-sub">
+                看动画 · 一笔一笔学写拼音
+            </view>
+        </view>
+        <view class="hero-mascot">
+            🐼
+        </view>
+    </view>
+    <view class="writer-card">
+        <view class="seg">
+            <view bindtap="switchbindtap" data-key="yunmu" class="seg-item {{switch_key=='yunmu' ? 'on' : ''}}">
+                韵母
+            </view>
+            <view bindtap="switchbindtap" data-key="shengmu" class="seg-item {{switch_key=='shengmu' ? 'on' : ''}}">
+                声母
+            </view>
+        </view>
+        <view class="gif-frame">
+            <image src="{{imgUrl}}" mode="aspectFit" class="gif"/>
+        </view>
+        <view class="writer-actions">
+            <view bindtap="prevWord" hover-class="act-hover" class="act-btn nav">
+                ‹ 上一个
+            </view>
+            <view bindtap="mp3play" hover-class="act-hover" data-mp3="{{mp3}}" class="act-btn play">
+                🔊 读音
+            </view>
+            <view bindtap="replayGif" hover-class="act-hover" class="act-btn replay">
+                ↻ 重播
+            </view>
+            <view bindtap="nextWord" hover-class="act-hover" class="act-btn nav">
+                下一个 ›
+            </view>
+        </view>
+    </view>
+    <view class="picker-title">
+        👇 选一个拼音练笔顺
+    </view>
+    <view class="letter-grid">
+        <view bindtap="labelbindtap" hover-class="cell-hover" data-index="{{index}}" wx:for="{{words}}" wx:key="word" class="letter-cell c{{index%6}} {{hz_writer_index==index ? 'on' : ''}}">
+            {{item.word}}
+        </view>
+    </view>
+    <view class="foot-links">
+        <navigator url="/pages-diandu/pages/yunmu/yunmu" class="foot-link">
+            📖 切换到列表点读
+        </navigator>
+        <button open-type="share" class="share-btn">
+            💌 分享给好友
+        </button>
+    </view>
+</view>

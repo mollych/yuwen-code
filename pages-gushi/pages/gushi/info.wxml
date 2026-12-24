@@ -1,0 +1,58 @@
+<view class="bg-deco"></view>
+<scroll-view scroll-y="true" class="page-scroll">
+    <view class="reader-wrap">
+        <view class="hero">
+            <view class="hero-badge">
+                📜 古诗赏析
+            </view>
+            <view class="hero-title">
+                {{title}}
+            </view>
+            <view class="hero-sub">
+                {{name}}
+            </view>
+        </view>
+        <view class="poem-card">
+            <view class="poem-stage">
+                <view class="poem-glow"></view>
+                <view style="animation-delay:{{index * 80}}ms" wx:for="{{linePairs}}" wx:key="index" class="poem-line">
+                    <view class="pinyin-row">
+                        <text wx:for="{{item.pinyin}}" wx:for-item="item3" wx:for-index="index3" wx:key="index" class="pinyin-cell">
+                            {{item3}}
+                        </text>
+                    </view>
+                    <view class="char-row">
+                        <text wx:for="{{item.chars}}" wx:for-item="item3" wx:for-index="index3" wx:key="index" class="char-cell">
+                            {{item3}}
+                        </text>
+                    </view>
+                </view>
+            </view>
+            <view hover-class="play-press" bindtap="togglePlay" class="play-btn {{playing ? 'playing' : ''}}">
+                <text class="play-ico">
+                    ⏹
+                </text>
+                <text class="play-text">
+                    停止朗读
+                </text>
+            </view>
+        </view>
+        <view class="jiexi-card">
+            <view class="jiexi-tip">
+                💡 诗词解析
+            </view>
+            <view wx:for="{{jiexiArray}}" wx:key="index" class="jiexi-line">
+                {{item}}
+            </view>
+        </view>
+        <view class="share">
+            <button open-type="share" class="share-btn">
+                <text class="share-ico">
+                    💛
+                </text>
+                邀请好友一起学
+            </button>
+        </view>
+        <view class="bottom-space"></view>
+    </view>
+</scroll-view>

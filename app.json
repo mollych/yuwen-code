@@ -1,0 +1,217 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/pinyin/index",
+        "pages/renzi/index",
+        "pages/gushi/index",
+        "pages/gzh/index",
+        "pages/ziyuan/ziyuan",
+        "pages/mobile-only/index"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "backgroundColorTop": "#9bd200",
+        "navigationBarBackgroundColor": "#9bd200",
+        "navigationBarTitleText": "学拼音",
+        "navigationBarTextStyle": "black"
+    },
+    "tabBar": {
+        "color": "#666666",
+        "selectedColor": "#69B86B",
+        "borderStyle": "black",
+        "backgroundColor": "#ffffff",
+        "list": [
+            {
+                "pagePath": "pages/index/index",
+                "text": "拼音学习",
+                "iconPath": "static/my/home.png",
+                "selectedIconPath": "static/my/home-active.png"
+            },
+            {
+                "pagePath": "pages/renzi/index",
+                "text": "汉字学习",
+                "iconPath": "static/my/ziliao.png",
+                "selectedIconPath": "static/my/ziliao-active.png"
+            },
+            {
+                "pagePath": "pages/gushi/index",
+                "text": "诗词歌赋",
+                "iconPath": "static/my/ziliao.png",
+                "selectedIconPath": "static/my/ziliao-active.png"
+            },
+            {
+                "pagePath": "pages/ziyuan/ziyuan",
+                "text": "应用推荐",
+                "iconPath": "static/my/yy.png",
+                "selectedIconPath": "static/my/yy-active.png"
+            }
+        ]
+    },
+    "subPackages": [
+        {
+            "root": "pages_book/",
+            "pages": [
+                "pages/home/index",
+                "pages/book/index",
+                "pages/reader/index",
+                "pages/match-home/index",
+                "pages/match-units/index",
+                "pages/match-game/index"
+            ]
+        },
+        {
+            "root": "dupinyin/",
+            "pages": [
+                "pages/diandu/diandu",
+                "pages/py1/py1",
+                "pages/py1-2/py1-2",
+                "pages/py2/py2",
+                "pages/py2-2/py2-2",
+                "pages/py3/py3",
+                "pages/py3-2/py3-2",
+                "pages/py4/py4",
+                "pages/py4-2/py4-2",
+                "pages/yd2/yd2",
+                "pages/yd2-2/yd2-2",
+                "pages/yd2-3/yd2-3",
+                "pages/py5/py5",
+                "pages/py5-2/py5-2",
+                "pages/py6/py6",
+                "pages/py6-2/py6-2",
+                "pages/py7/py7",
+                "pages/py7-2/py7-2",
+                "pages/py8/py8",
+                "pages/py8-2/py8-2",
+                "pages/py9/py9",
+                "pages/py9-2/py9-2",
+                "pages/yd3/yd3",
+                "pages/yd3-2/yd3-2",
+                "pages/yd3-3/yd3-3",
+                "pages/py10/py10",
+                "pages/py10-2/py10-2",
+                "pages/py11/py11",
+                "pages/py11-2/py11-2",
+                "pages/py12/py12",
+                "pages/py12-2/py12-2",
+                "pages/py13/py13",
+                "pages/py13-2/py13-2",
+                "pages/py13-3/py13-3",
+                "pages/py14/py14",
+                "pages/py14-2/py14-2",
+                "pages/yd4/yd4",
+                "pages/yd4-2/yd4-2",
+                "pages/yd4-3/yd4-3",
+                "pages/yd4-4/yd4-4"
+            ]
+        },
+        {
+            "root": "pages-diandu/",
+            "pages": [
+                "pages/yunmu/yunmu",
+                "pages/shengmu/shengmu",
+                "pages/zhengtirendu/zhengtirendu",
+                "pages/pinyinwriter/pinyinwriter",
+                "pages/fayin/fayin",
+                "pages/tingxie/tingxie",
+                "pages/tingxie/result",
+                "pages/jiexi/jiexi",
+                "pages/lianxi-4/lianxi",
+                "pages/lianxi-4/result",
+                "pages/course/course",
+                "pages/course/detail"
+            ]
+        },
+        {
+            "root": "pages-pindu/",
+            "pages": [
+                "pages/pindu/textbook",
+                "pages/pindu/pindu",
+                "pages/fill/fill",
+                "pages/card/card",
+                "pages/index/index",
+                "pages/info/info"
+            ]
+        },
+        {
+            "root": "pages-hanzi-tools/",
+            "pages": [
+                "pages/renzi/renzi",
+                "pages/bihua/bihua",
+                "pages/bihua/textbook"
+            ]
+        },
+        {
+            "root": "pages-renzi/",
+            "pages": [
+                "pages/renzi/index",
+                "pages/lianxi/lianxi",
+                "pages/lianxi/unitlist",
+                "pages/lianxi/info",
+                "pages/lianxi/spell",
+                "pages/look-img/index",
+                "pages/look-img/hanziImg",
+                "pages/xiaoxue/index",
+                "pages/xiaoxue/nianji",
+                "pages/xiaoxue/course",
+                "pages/lianxi-4/lianxi",
+                "pages/lianxi-4/result",
+                "pages/shiziliang/index",
+                "pages/shiziliang/result"
+            ]
+        },
+        {
+            "root": "pages-lexicon/",
+            "pages": [
+                "pages/list/index",
+                "pages/detail/index",
+                "pages/practice/index",
+                "pages/fill/index",
+                "pages/word-practice/index"
+            ]
+        },
+        {
+            "root": "pages-gushi/",
+            "pages": [
+                "pages/gushi/gushi",
+                "pages/gushi/list",
+                "pages/gushi/info"
+            ]
+        },
+        {
+            "root": "pages-hanzibaodian/",
+            "pages": [
+                "pages/hanzibaodian/article",
+                "pages/hanzibaodian/content",
+                "pages/hanzibaodian/list",
+                "pages/hanzi2pinyin/shizi",
+                "pages/hanzi2pinyin/shiziFalse",
+                "pages/hanzi2pinyin/shiziFalseList",
+                "pages/hanzi2pinyin/shiziList",
+                "pages/hanzi2pinyin/shiziUnit",
+                "pages/pinyin2hanzi/pinyin",
+                "pages/pinyin2hanzi/pinyinFalse",
+                "pages/pinyin2hanzi/pinyinFalseList",
+                "pages/pinyin2hanzi/pinyinList",
+                "pages/pinyin2hanzi/pinyinUnit"
+            ]
+        },
+        {
+            "root": "pages-chengyu/",
+            "name": "chengyu",
+            "pages": [
+                "pages/index/index",
+                "pages/game/game",
+                "pages/result/result"
+            ]
+        },
+        {
+            "root": "pages-radicals/",
+            "pages": [
+                "pages/learn/index",
+                "pages/detail/index",
+                "pages/practice/index",
+                "pages/session/index"
+            ]
+        }
+    ]
+}

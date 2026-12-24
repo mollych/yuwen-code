@@ -1,0 +1,24 @@
+<view class="page_container">
+    <view id="top-container" class="top-container">
+        <view style="{{navBarStyle}}" class="game-navbar">
+            <view bindtap="backHome" hover-class="btn-click" hover-start-time="0" hover-stay-time="100" class="navbar-back">
+                <image src="{{assetBase}}/component/navBar/yxz-default-home@2x.png" mode="aspectFit"/>
+            </view>
+            <view data-text="第 {{level}} 关" class="navbar-title">
+                第 {{level}} 关
+            </view>
+        </view>
+        <view id="game_container" class="game_container">
+            <view class="level-loading">
+                <view class="level-loading-spinner">
+                    <view class="level-loading-dot dot-a"></view>
+                    <view class="level-loading-dot dot-b"></view>
+                    <view class="level-loading-dot dot-c"></view>
+                </view>
+                <view class="level-loading-text">
+                    加载题库中
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,82 @@
+<view class="page native-nav-page">
+    <view class="flex-row">
+        <text class="TipsBox flex-grow-1">
+            第 {{workId}} 课
+        </text>
+        <view bindtap="PlayFontAudio" class="flex-grow-0 rightPlayBtn {{playIngIcon ? 'playIng' : ''}}">
+            <image src="{{audioUrl}}"/>
+        </view>
+    </view>
+    <view class="hr10"></view>
+    <view class="hr10"></view>
+    <view class="LinkBox">
+        <image src="../../images/xiangao.png" class="xiangao"/>
+        <view class="pinyinTXT pinyinfont">
+            <text bindtap="cancelLetter" data-inx="{{index}}" wx:for="{{currletterFont}}" class="pinyinFontTxt">
+                {{item}}
+            </text>
+        </view>
+    </view>
+    <view class="hr10"></view>
+    <view class="FontTxt">
+        {{Word}}
+    </view>
+    <view class="hr50"></view>
+    <view class="FontSelectBox">
+        <text class="TipsBox">
+            请选择拼音
+        </text>
+        <view class="list_article">
+            <view bindtap="checkletter" data-inx="{{index}}" data-zimu="{{item}}" wx:for="{{WorkSelect}}" wx:key="index" class="listItem {{currletter[index]=='curr' ? 'curr' : ''}}">
+                <text class="pinyinfont">
+                    {{item}}
+                </text>
+            </view>
+        </view>
+        <text class="TipsBox">
+            请选择声调
+        </text>
+        <view class="list_article">
+            <view bindtap="shengdiaoClick" data-shengdiaonum="{{index}}" wx:for="{{shengdiao}}" class="listItem">
+                <image src="../../images/{{index}}.png" class="shengdiao"/>
+                <view class="YesOrNoBox {{yesOrnoArr[index]=='yes' ? 'curr' : yesOrnoArr[index]=='no' ? 'curr' : ''}}"></view>
+            </view>
+        </view>
+    </view>
+    <view class="globalBottom">
+        <button openType="share" class="ShareButton">
+            让同学来挑战！
+        </button>
+    </view>
+</view>
+<view class="popBox flex-col">
+    <view class="flex-grow-1"></view>
+    <view class="flex-grow-0 popBoxContent flex-col">
+        <image src="../../images/pop.png" class="popBG"/>
+        <view class="popBoxContentInfo flex-col">
+            <view class="flex-grow-1">
+                恭喜！
+                <text>
+                    {{nandu}}
+                </text>
+                难度的第
+                <text>
+                    {{NowUnit}}
+                </text>
+                单元已经完成，分享成绩让朋友们都来挑战一下吧！
+            </view>
+            <view class="flex-grow-0 flex-row">
+                <view bindtap="tonext" class="flex-grow-1 buttons">
+                    继续闯关
+                </view>
+                <view class="flex-grow-1 buttons rightBtn">
+                    <button openType="share">
+                        分享成绩
+                    </button>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="flex-grow-1"></view>
+    <view class="flex-grow-1"></view>
+</view>

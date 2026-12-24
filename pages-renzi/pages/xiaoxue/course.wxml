@@ -1,0 +1,135 @@
+<block wx:if="{{loading}}">
+    <view style="padding:40rpx;text-align:center;">
+        正在加载课程…
+    </view>
+</block>
+<block wx:if="{{loadError}}">
+    <view style="padding:40rpx;text-align:center;">
+        {{loadError}}
+        <button bindtap="retryLoad">
+            重试
+        </button>
+    </view>
+</block>
+<block wx:if="{{!loading&&!loadError}}">
+    <view class="page">
+        <view class="hero">
+            <view class="hero-copy">
+                <view class="hero-course">
+                    {{course.c}}
+                </view>
+                <view class="hero-meta">
+                    {{gradeName}} · {{currentProgressText}}
+                </view>
+                <view class="hero-pinyin-row">
+                    <view class="hero-pinyin">
+                        {{currentHanzi.p}}
+                    </view>
+                    <view bindtap="playVoice" class="voice-btn">
+                        发音
+                    </view>
+                </view>
+            </view>
+            <view class="hero-word">
+                {{currentHanzi.h}}
+            </view>
+        </view>
+        <scroll-view scroll-x="true" enhanced="true" show-scrollbar="false" scroll-into-view="hz{{currentHanziIndex}}" class="hanzi-scroll">
+            <view class="hanzi-list">
+                <view bindtap="setCurHanzi" data-id="{{index}}" id="hz{{index}}" wx:for="{{course.hl}}" wx:key="index" class="hanzi-pill {{currentHanziIndex===index ? 'active' : ''}}">
+                    {{item.h}}
+                </view>
+            </view>
+        </scroll-view>
+        <view class="stage-card">
+            <view class="stage-top">
+                <view class="stage-info">
+                    <view class="stage-word">
+                        {{currentHanzi.h}}
+                    </view>
+                    <view class="stage-sub">
+                        {{currentHanzi.p}}
+                    </view>
+                </view>
+                <view class="stage-actions">
+                    <view bindtap="toPrevious" class="mini-btn">
+                        上一个
+                    </view>
+                    <view bindtap="toNext" class="mini-btn">
+                        下一个
+                    </view>
+                </view>
+            </view>
+            <view class="stage-preview">
+                <view class="preview-panel">
+                    <image mode="aspectFit" src="{{item.src}}" bindload="onPreviewLoad" binderror="onPreviewError" data-src="{{item.src}}" data-request="{{item.id}}" wx:for="{{previewImages}}" wx:key="id" class="preview-main"/>
+                    <view class="preview-label">
+                        书写示意
+                    </view>
+                </view>
+                <view class="preview-side">
+                    <view class="preview-side-card">
+                        <image mode="aspectFit" src="{{imageUrl}}" class="preview-side-image"/>
+                        <view class="preview-side-label">
+                            象形图
+                        </view>
+                    </view>
+                    <view class="preview-side-card">
+                        <image mode="aspectFit" src="{{svgUrl}}" class="preview-side-image"/>
+                        <view class="preview-side-label">
+                            字形图
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="stage-footer">
+                <view bindtap="toggleAutoPlay" class="auto-pill {{autoPlay ? 'active' : ''}}">
+                    停止自动播放
+                </view>
+            </view>
+        </view>
+        <view class="info-grid">
+            <view class="info-chip">
+                部首：{{currentRadicalText}}
+            </view>
+            <view class="info-chip">
+                结构：{{currentStructureText}}
+            </view>
+            <view class="info-chip">
+                笔画：{{currentStrokeText}}
+            </view>
+        </view>
+        <view class="practice-grid">
+            <view bindtap="handlePracticeTap" data-action="{{item.action}}" wx:for="{{practiceList}}" wx:key="key" class="practice-btn">
+                {{item.label}}
+            </view>
+        </view>
+        <view class="content-card">
+            <view class="card-title">
+                组词造句
+            </view>
+            <view class="card-text">
+                {{currentWordsText}}
+            </view>
+            <view class="card-text">
+                {{currentSentenceText}}
+            </view>
+        </view>
+        <view class="content-card">
+            <view class="card-title">
+                课文释义
+            </view>
+            <view class="card-text">
+                {{currentPrimaryMeaningText}}
+            </view>
+        </view>
+        <view class="content-card">
+            <view class="card-title">
+                其他释义
+            </view>
+            <view class="card-text">
+                {{currentExtraMeaningText}}
+            </view>
+        </view>
+    </view>
+</block>

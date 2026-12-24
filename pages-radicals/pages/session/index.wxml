@@ -1,0 +1,163 @@
+<view class="rad-page practice-page">
+    <block wx:if="{{loading}}">
+        <view class="white-card state">
+            正在准备小练习…
+        </view>
+    </block>
+    <block wx:elif="{{error&&!unit}}">
+        <view class="white-card state">
+            <view>
+                {{error}}
+            </view>
+            <button bindtap="load" class="primary small">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:elif="{{unit}}">
+        <block wx:if="{{phase==='setup'}}">
+            <view>
+                <view class="brand">
+                    🐯 {{unit.unit_id}} · 偏旁部首练习
+                </view>
+                <view class="page-title">
+                    一起认识“{{unit.target_glyph}}”
+                </view>
+                <view class="muted">
+                    {{unit.teaching_name_pinyin}} · {{unit.teaching_name}}
+                </view>
+                <view class="white-card">
+                    <view class="section-title">
+                        今天想练什么？
+                    </view>
+                    <view class="muted">
+                        每轮最多4道选择题；描写每次观察1个字
+                    </view>
+                    <view class="type-grid">
+                        <view bindtap="chooseType" data-type="{{item.type_id}}" wx:for="{{types}}" wx:key="type_id" class="type-chip {{kind===item.type_id ? 'selected' : ''}}">
+                            {{item.name}}
+                        </view>
+                    </view>
+                    <button bindtap="start" class="primary">
+                        开始小练习 →
+                    </button>
+                    <button bindtap="learn" class="text-button">
+                        先看一看这个单元
+                    </button>
+                </view>
+                <view class="footer-note">
+                    可以指一指、说一说，准备好了再描写。
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{phase==='question'}}">
+            <view>
+                <view class="row spread question-head">
+                    <text>
+                        {{unit.teaching_name}} · 小练习
+                    </text>
+                    <text>
+                        {{index}}1 / {{total}}
+                    </text>
+                </view>
+                <view class="track">
+                    <view style="width:NaN%" class="fill"></view>
+                </view>
+                <view class="white-card">
+                    <view class="question-prompt">
+                        {{current.prompt}}
+                    </view>
+                    <block wx:if="{{current.grading_mode==='single_choice'}}">
+                        <button bindtap="chooseAnswer" disabled="{{checked}}" data-key="{{item.key}}" wx:for="{{options}}" wx:key="key" class="answer-option {{item.state}} {{selected===item.key&&!checked ? 'chosen' : ''}}">
+                            <text class="option-key">
+                                {{item.key}}
+                            </text>
+                            <text class="answer-text">
+                                {{item.text}}
+                            </text>
+                        </button>
+                        <block wx:if="{{pending}}"></block>
+                        <block wx:if="{{error}}"></block>
+                        <view class="feedback {{result.correct ? '' : 'needs-review'}}">
+                            <view class="strong">
+                                答对啦，继续观察！
+                            </view>
+                            <view>
+                                答案：{{result.answer_text}}
+                            </view>
+                        </view>
+                        <block wx:if="{{checked}}"></block>
+                    </block>
+                    <block wx:elif="{{current&&current.grading_mode==='adult_observation'}}">
+                        <view class="observation-intro">
+                            {{current.observation_note}}
+                        </view>
+                        <block wx:if="{{example&&example.codepoint&&example.hanzi}}"></block>
+                        <view class="note">
+                            描写可以在屏幕或纸上完成。由成人观察，不自动打分；孩子不想写时，看看范字也可以。
+                        </view>
+                        <button bindtap="observe" class="primary">
+                            已一起观察 · 完成本次
+                        </button>
+                    </block>
+                </view>
+            </view>
+        </block>
+        <block wx:else="">
+            <view class="white-card">
+                <view class="result-icon">
+                    🌱
+                </view>
+                <view class="result-title">
+                    今天又发现了一点
+                </view>
+                <block wx:if="{{!observed}}">
+                    <view class="score">
+                        {{correct}}
+                        <text class="score-caption">
+                            / {{total}} 题答对
+                        </text>
+                    </view>
+                </block>
+                <block wx:else="">
+                    <view class="muted state">
+                        已记录本次观察，不计算书写分数。
+                    </view>
+                </block>
+                <view class="muted state">
+                    这些题再看看，下次更熟悉。
+                </view>
+                <view wx:for="{{wrongItems}}" wx:key="id" class="wrong-card">
+                    <view class="strong">
+                        {{item.prompt}}
+                    </view>
+                    <view>
+                        答案：{{item.answer}}
+                    </view>
+                    <view class="tiny">
+                        {{item.explanation}}
+                    </view>
+                </view>
+                <block wx:if="{{wrongItems.length}}">
+                    <button bindtap="reviewWrong" class="primary">
+                        再看看本次错题
+                    </button>
+                </block>
+                <button bindtap="again" class="secondary">
+                    再选一组小练习
+                </button>
+                <button bindtap="learn" class="text-button">
+                    返回这个单元的学习卡
+                </button>
+            </view>
+        </block>
+        <view class="note">
+            {{storageWarning}}
+            <block wx:if="{{phase==='result'}}">
+                <button bindtap="saveAgain" class="text-button">
+                    重试保存
+                </button>
+            </block>
+        </view>
+    </block>
+</view>

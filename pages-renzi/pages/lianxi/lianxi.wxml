@@ -1,0 +1,86 @@
+<block wx:if="{{loading}}">
+    <view style="padding:40rpx;text-align:center;">
+        正在加载课程…
+    </view>
+</block>
+<block wx:if="{{loadError}}">
+    <view style="padding:40rpx;text-align:center;">
+        {{loadError}}
+        <button bindtap="retryLoad">
+            重试
+        </button>
+    </view>
+</block>
+<block wx:if="{{!loading&&!loadError}}">
+    <view class="bg-deco"></view>
+    <scroll-view scroll-y="true" class="page-scroll">
+        <view class="hero">
+            <view class="hero-badge">
+                🐯 宝宝识字乐园
+            </view>
+            <view class="hero-title">
+                听拼音选汉字
+            </view>
+            <view class="hero-sub">
+                听发音 · 选汉字 · 每天多认识几个字
+            </view>
+            <view class="hero-stat">
+                <view class="hero-stat-row">
+                    <text class="hero-stat-num">
+                        {{learnedCount}}
+                    </text>
+                    <text class="hero-stat-unit">
+                        / {{totalCount}} 字
+                    </text>
+                    <text class="hero-stat-label">
+                        已认识
+                    </text>
+                </view>
+                <view class="hero-bar">
+                    <view style="width:{{overallPercent}}%" class="hero-bar-fill"></view>
+                </view>
+            </view>
+        </view>
+        <view class="stage-grid">
+            <view style="animation-delay:{{index * 55}}ms" hover-class="card-press" hover-stay-time="120" bindtap="toUnitList" data-index="{{item.index}}" wx:for="{{stages}}" wx:key="index" class="stage-card fam{{item.fam}} {{item.isDown ? 'down' : ''}}">
+                <view class="stage-deco"></view>
+                <view class="stage-top">
+                    <view class="stage-num">
+                        {{item.numText}}
+                    </view>
+                    <view class="stage-part">
+                        {{item.partText}}册
+                    </view>
+                </view>
+                <view class="stage-name">
+                    {{item.title}}
+                </view>
+                <view class="stage-chars">
+                    {{item.chars}} 个字
+                </view>
+                <view class="stage-foot">
+                    <view class="mini-bar">
+                        <view style="width:{{item.percent}}%" class="mini-bar-fill"></view>
+                    </view>
+                    <text class="stage-foot-text">
+                        开始
+                    </text>
+                </view>
+                <block wx:if="{{item.percent==100}}">
+                    <view class="stage-star">
+                        ★
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view class="share">
+            <button open-type="share" class="share-btn">
+                <text class="share-ico">
+                    💛
+                </text>
+                邀请好友一起学
+            </button>
+        </view>
+        <view class="bottom-space"></view>
+    </scroll-view>
+</block>

@@ -1,0 +1,244 @@
+page {
+    background-color: #b5da4e;
+}
+
+.page__hd {
+    font-size: 14px;
+    margin: 0;
+}
+
+.page__bd {
+    font-size: 14px;
+    margin: 0 auto;
+    max-width: 700px;
+    overflow: hidden;
+}
+
+.hot {
+    display: inline-block;
+    height: 15px;
+    line-height: 15px;
+    margin-top: -2px;
+    vertical-align: middle;
+    width: 30px;
+}
+
+.header {
+    height: 12px;
+    margin-bottom: 0;
+    padding-right: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.hover-class {
+    opacity: .8;
+}
+
+.box {
+    width: 50%;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .content {
+        height: auto;
+        min-height: 100px;
+    }
+}
+
+.box,.box1 {
+    color: #fff;
+    float: left;
+    margin: 0;
+    position: relative;
+    text-align: center;
+}
+
+.box1 {
+    height: 124px;
+    width: 100%;
+}
+
+.box1,.content {
+    border-radius: 10px;
+}
+
+.content {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 112px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 6px 12px;
+}
+
+.hanzi {
+    font-size: 24px;
+}
+
+.pinyin {
+    font-family: pinyin;
+    font-size: 15px;
+}
+
+.rotate10 {
+    line-height: 50px;
+    margin-top: -60px;
+    -webkit-transform: rotate(5deg);
+    transform: rotate(5deg);
+}
+
+.rotate10,.rotate11 {
+    font-family: pinyin;
+    font-size: 36px;
+    height: 0;
+    opacity: .2;
+    text-shadow: 2px 1px #000;
+    width: 40%;
+}
+
+.rotate11 {
+    line-height: 0px;
+    margin-top: -42px;
+    -webkit-transform: rotate(353deg);
+    transform: rotate(353deg);
+}
+
+.rotate12 {
+    margin-left: 37%;
+    margin-top: -32px;
+}
+
+.rotate12,.rotate13 {
+    height: 10px;
+    -webkit-transform: rotate(10deg);
+    transform: rotate(10deg);
+}
+
+.rotate13 {
+    margin-left: 17%;
+}
+
+.rotate12,.rotate13,.rotate14 {
+    font-family: pinyin;
+    font-size: 36px;
+    line-height: 50px;
+    opacity: .2;
+    text-shadow: 2px 1px #000;
+    width: 80%;
+}
+
+.rotate14 {
+    height: 0;
+    margin-left: 35%;
+    margin-top: 0;
+}
+
+.word {
+    background-color: #fcf8ec;
+    border-radius: 5px;
+    box-shadow: 0 0 10px 0#bbb;
+    height: 225rpx;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    width: 225rpx;
+}
+
+.zi {
+    color: #ff9d04;
+    font-size: 15vw;
+    height: 170rpx;
+}
+
+.jiexi,.zi {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-align: center;
+    width: 225rpx;
+}
+
+.jiexi {
+    background-color: #faeed6;
+    color: #ecb266;
+    height: 55rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .page__bd {
+        max-width: 1080px;
+        padding: 12px 0;
+        width: calc(100% - 40px);
+    }
+
+    .header {
+        margin: 0 auto;
+        max-width: 1080px;
+        overflow: hidden;
+    }
+
+    .box1,.content {
+        height: auto;
+    }
+
+    .content {
+        border-radius: 16px;
+        box-sizing: border-box;
+        margin: 8px 10px;
+        min-height: calc(43.636364px + 6.818182vw);
+        padding: 16px 12px;
+    }
+
+    .hanzi {
+        font-size: calc(10.909091px + 1.704545vw);
+        line-height: 1.4;
+    }
+
+    .pinyin {
+        font-size: calc(6.545455px + 1.022727vw);
+        line-height: 1.5;
+        margin-top: 6px;
+    }
+}
+
+@media (min-width:1120px) {
+    .page__bd {
+        max-width: 1080px;
+        padding: 12px 0;
+        width: calc(100% - 40px);
+    }
+
+    .header {
+        margin: 0 auto;
+        max-width: 1080px;
+        overflow: hidden;
+    }
+
+    .box1,.content {
+        height: auto;
+    }
+
+    .content {
+        border-radius: 16px;
+        box-sizing: border-box;
+        margin: 8px 10px;
+        min-height: 120px;
+        padding: 16px 12px;
+    }
+
+    .hanzi {
+        font-size: 30px;
+        line-height: 1.4;
+    }
+
+    .pinyin {
+        font-size: 18px;
+        line-height: 1.5;
+        margin-top: 6px;
+    }
+}

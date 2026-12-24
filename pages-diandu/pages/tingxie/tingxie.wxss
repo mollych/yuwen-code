@@ -1,0 +1,361 @@
+page {
+    background-color: #b5da4e;
+}
+
+.header {
+    position: relative;
+}
+
+.header,.header-bg {
+    height: 195rpx;
+    width: 750rpx;
+}
+
+.header-bg {
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 0;
+}
+
+.share {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-top: 40rpx;
+    width: 750rpx;
+}
+
+.share-btn {
+    background-color: #f8a724;
+    color: #fff;
+    width: 400rpx;
+}
+
+.area1,.list {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.area1 {
+    background-color: #4b7640;
+    border: 30rpx solid #efab4a;
+    border-radius: 10rpx;
+    color: #fff;
+    height: 1020rpx;
+    width: 88vw;
+    z-index: 1;
+}
+
+.font-content {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    height: 500rpx;
+    -webkit-justify-content: space-around;
+    justify-content: space-around;
+    margin-top: 20rpx;
+    width: 100%;
+}
+
+.item-font {
+    border: 4rpx solid #fff;
+    margin-top: 20rpx;
+    position: relative;
+}
+
+.font,.item-font {
+    height: 230rpx;
+    width: 260rpx;
+}
+
+.font {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #fff;
+    display: -webkit-flex;
+    display: flex;
+    font-family: pinyin;
+    font-size: 100rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.flagImage {
+    bottom: 80rpx;
+    height: 120rpx;
+    position: absolute;
+    right: 50rpx;
+    width: 120rpx;
+}
+
+.audio-question {
+    margin-bottom: 30rpx;
+    margin-top: 50rpx;
+}
+
+.audio-question,.play-button {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.play-button {
+    background-color: #f8a724;
+    border-radius: 50%;
+    box-shadow: 0 8rpx 16rpx rgba(0,0,0,.2);
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 180rpx;
+    transition: all .3s ease;
+    width: 180rpx;
+}
+
+.play-button:active {
+    box-shadow: 0 4rpx 8rpx rgba(0,0,0,.2);
+    -webkit-transform: scale(.95);
+    transform: scale(.95);
+}
+
+.play-icon-triangle {
+    border-bottom: 25rpx solid transparent;
+    border-left: 40rpx solid #fff;
+    border-top: 25rpx solid transparent;
+    height: 0;
+    margin-bottom: 10rpx;
+    margin-left: 8rpx;
+    width: 0;
+}
+
+.play-text {
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 700;
+}
+
+.q-tip {
+    font-size: 30rpx;
+}
+
+.q-title {
+    font-size: 60rpx;
+    margin-top: 30rpx;
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .area1 {
+        border-width: 16px;
+        height: auto;
+        max-width: 700px;
+        padding-bottom: 24px;
+    }
+
+    .header,.header-bg {
+        height: 110px;
+    }
+
+    .q-tip {
+        font-size: 16px;
+    }
+
+    .q-title {
+        font-size: 34px;
+        margin-top: 14px;
+    }
+
+    .audio-question {
+        margin-bottom: 16px;
+        margin-top: 24px;
+    }
+
+    .play-button {
+        height: 104px;
+        width: 104px;
+    }
+
+    .play-icon-triangle {
+        border-bottom: 16px solid transparent;
+        border-left: 26px solid #fff;
+        border-top: 16px solid transparent;
+    }
+
+    .play-text {
+        font-size: 13px;
+    }
+
+    .font-content {
+        height: auto;
+        margin: 12px auto 0;
+        max-width: 400px;
+    }
+
+    .font,.item-font {
+        height: 150px;
+        width: 170px;
+    }
+
+    .font {
+        font-size: 72px;
+    }
+
+    .flagImage {
+        bottom: 50px;
+        height: 70px;
+        right: 30px;
+        width: 70px;
+    }
+
+    .share-btn {
+        width: 240px;
+    }
+
+    .header {
+        margin: 0 auto;
+        max-width: 1040px;
+        width: calc(100% - 48px);
+    }
+
+    .header,.header-bg {
+        height: calc(22.727273px + 11.363636vw);
+    }
+
+    .header-bg {
+        width: 100%;
+    }
+
+    .area1 {
+        border-radius: 10px;
+        border-width: 16px;
+        height: auto;
+        max-width: 1040px;
+        padding-bottom: 24px;
+        width: calc(100% - 48px);
+    }
+
+    .area1,.q-tip {
+        box-sizing: border-box;
+    }
+
+    .q-tip {
+        font-size: calc(8.272727px + 1.136364vw);
+    }
+
+    .q-title {
+        font-size: calc(12.181818px + 2.840909vw);
+        margin-top: 16px;
+    }
+
+    .audio-question {
+        margin: 24px 0 18px;
+    }
+
+    .play-button {
+        height: calc(42.545455px + 8.522727vw);
+        width: calc(42.545455px + 8.522727vw);
+    }
+
+    .play-icon-triangle {
+        border-bottom-width: 16px;
+        border-left-width: 26px;
+        border-top-width: 16px;
+        margin-bottom: 8px;
+        margin-left: 6px;
+    }
+
+    .play-text {
+        font-size: calc(8.454545px + .852273vw);
+    }
+
+    .font-content {
+        gap: 16px;
+        height: auto;
+        margin: 12px auto 0;
+        max-width: 800px;
+        width: 90%;
+    }
+
+    .item-font {
+        border-width: 3px;
+        box-sizing: border-box;
+        height: calc(62.727273px + 11.363636vw);
+        margin-top: 0;
+        width: calc(50% - 8px);
+    }
+
+    .font {
+        font-size: calc(26.363636px + 5.681818vw);
+        height: 100%;
+        width: 100%;
+    }
+
+    .flagImage {
+        bottom: 16px;
+        height: calc(29.090909px + 4.545455vw);
+        right: 16px;
+        width: calc(29.090909px + 4.545455vw);
+    }
+
+    .share {
+        margin: 24px auto 32px;
+        width: 100%;
+    }
+
+    .share-btn {
+        font-size: calc(11.454545px + .852273vw);
+        height: calc(30.181818px + 2.840909vw);
+        line-height: calc(30.181818px + 2.840909vw);
+        width: calc(149.090909px + 17.045455vw);
+    }
+}
+
+@media (min-width:1120px) {
+    .header,.header-bg {
+        height: 150px;
+    }
+
+    .q-tip {
+        font-size: 21px;
+    }
+
+    .q-title {
+        font-size: 44px;
+    }
+
+    .play-button {
+        height: 138px;
+        width: 138px;
+    }
+
+    .play-text {
+        font-size: 18px;
+    }
+
+    .item-font {
+        height: 190px;
+    }
+
+    .font {
+        font-size: 90px;
+    }
+
+    .flagImage {
+        height: 80px;
+        width: 80px;
+    }
+
+    .share-btn {
+        font-size: 21px;
+        height: 62px;
+        line-height: 62px;
+        width: 340px;
+    }
+}

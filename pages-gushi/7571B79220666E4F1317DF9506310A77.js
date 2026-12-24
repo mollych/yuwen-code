@@ -1,0 +1,22 @@
+module.exports = {
+    title: "迢迢牵牛星",
+    name: "汉·佚名",
+    line1: "tiáo tiáo qiān niú xīng",
+    line2: "迢 迢 牵 牛 星,",
+    line3: "jiǎo jiǎo hé hàn nǚ",
+    line4: "皎 皎 河 汉 女.",
+    line5: "xiān xiān zhuó sù shǒu",
+    line6: "纤 纤 擢 素 手,",
+    line7: "zhá zhá nòng jī zhù",
+    line8: "札 札 弄 机 杼.",
+    line9: "zhōng rì bù chéng zhāng",
+    line10: "终 日 不 成 章",
+    line11: "qì tì líng rú yǔ",
+    line12: "泣 涕 零 如 雨",
+    line13: "hé hàn qīng qiě qiǎn",
+    line14: "河 汉 清 且 浅",
+    line15: "xiāng qù fù jǐ xǔ",
+    line16: "相 去 复 几 许",
+    jiexi: "看那遥远的牵牛星，明亮的织女星 伸出细长而白皙的手 ，摆弄着织机（织着布），发出札札的织布声 一整天也没织成一段布，哭泣的眼泪如同下雨般零落",
+    audio: "https://mp-f8b2202e-3122-48e4-9c72-9407860f72c5.cdn.bspapp.com/gushi/gushi91.mp3"
+};

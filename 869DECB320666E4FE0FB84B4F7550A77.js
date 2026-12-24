@@ -1,0 +1,118 @@
+module.exports = [ {
+    pageUrl: "/dupinyin/pages/py1/py1",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcaey9AROxzicmr8bYYGppaNPH6S4PibaB4KzJ4Wy3lhXIHqNAD5z18FfGp3iaWrcbPx6rlCIUHOngnnT9L4dOM8F7iaaic2T80fpuVw/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py1-2/py1-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcZiazMBGwD1a1QpHEicfmAyowVnTEEJ0Y1LRZ2h7PLnjYVUNDFV8YWrOLHjmickTD72SD6OegsiczJ2Xia0oNY0YlBKmwFP7ZqEvQibE/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py2/py2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYqsotcUorw2cLyrsk6ibZZbM90XPYsjiaZfCVhqoibEQ1Mvr6XeA91V1gPjVzMlNdmTO0Rnia8ibMPqnRFia4QB9yeNTqLzicsaGcofE/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py2-2/py2-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYatWwKjVDraMIaTGCiavpxFibicuOj1CvQh9ybvQRs3QCexmb286B3VMgNklU8eXhalLARcK8L47zFacpVs4agq7dtP4QQjzVCsA/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py3/py3",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcbU3NseicBFWCeu2f0RdMoNNCC20iczfsn761Sc1icibfEzVCtSrPSNXydt5iaNnSgokw6lNFBIRXVwJEG6M5uXJz0OgT7dicToibtDy4/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py3-2/py3-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcbdeSB9RrGahrOyrb9xH8IMJSwAU1wOI1oo0vpYGFer1NhB0WZ47prd9FdqicWF157wntODOiaaZu1fhUv3ttFFMc8mWczlmZuXU/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py4/py4",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVca1uJFFdaUBQ7dncZv55CFHYcibm1icYQAmA7Z7OiaFrp8KGUCZ3eCYBKsCrKKEhb9bIKsMah9k7EdIUGElxObKgiadjvIic4gNiahDY/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py4-2/py4-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYMe98RkJx4GTv4oDc6bDkdRRRB6nym6LhcibmDHS9Q7OzUwrLGiaWuibr3jicsZFWmLKxp6NA05d9yMvUyVVicMicRLOXYr60A99j5I/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd2/yd2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbtEwmwibsAGia32HvlP2FVD5azjGq8VQZ0l4KIRoAZCw8enYYjs3JRy1gLvFcIHbSKyZu6y7US2Nxib2puMiaRESRRUVgG0fnrGqk/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd2-2/yd2-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcZ75Rtib8Xu80dFw2ic7e77WIzsYncIPglmmTaHaumQMqD9e3awBrLyNOrgVzzia8ibiajkm0816WNQx9fG7aqia0g1AhrCdIico7NKaE/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd2-3/yd2-3",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcZ75Rtib8Xu80dFw2ic7e77WIzsYncIPglmmTaHaumQMqD9e3awBrLyNOrgVzzia8ibiajkm0816WNQx9fG7aqia0g1AhrCdIico7NKaE/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py5/py5",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcaYVcAkYaDAicaHofctd7uS5mNoz9OZzwibtLia7F2ksEAicDDZZYOEGibYb4TTC5czNUbkhEQEeKTPdxYxoibS8ZAovUib1ob4Eunlgw/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py5-2/py5-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbicSmPrK2ZXcRZ0z6JTibPePzABtvjnaIzB2Sbibicd0zDhvxrkTdaAAYk0gNJXRVD9qJDLJFuV6NoDc2YFzyLfjScQWpe93ibicliaA/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py6/py6",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcZLqvY0iaURnANtb2vhSzJ2pibd8febrjKEHRzd9ORwzaYvv556W2XghzdSwv0RehiakF41o4JZXgrcwBEJ9gCxc6sbXmOy8ZLvk0/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py6-2/py6-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcaN0ScsK4WM4Rj6UNyrRo80aGwpumExN4LXQyc1DFrUUuiaPSUk4VpQkw9ZxV0sGIFosDho05iaCXuVs0Ex4U3BXYibAOtXsAzfAw/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py7/py7",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVca2icObz8aSlLtPepKUlZ9s5OtWMzzU2xnSBnyq7p6MSghKWO1b3dr99ekuKhhevDpl8y2rQzBiaXfHOVO2UzeLT8jQKmNMRagicg/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py7-2/py7-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcb4JolaoichgBGLDiazuVMrpKbtiaITuCoXwVxwuWIQtNOq85rz14QajZ18Lyic43GW6P6amuiaNn209Dl6DL8BX9qSwOoIM8libv5bE/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py8/py8",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcavfHDyUYxXBnktVdXGH7KJrLT121hz8vXibaz1hoLoCDpEluoK1DoK8WRmRia006fViaykJ0Zt92FmOWSGFYm0UliaLJLiarF3GZtg/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py8-2/py8-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcYwaAicjdGcnywY2LCcpe9sla36iaJ4ia6Z8Sb24noLOSlJ0l7d7RCtEDS9puUmQQIIU3v2jXeQbWzXJxgK84yvcwcHB4P17QebRg/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py9/py9",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcb2RWVt3RDtZYicA8tz0VZWoE4ZqaaXyEyibmQ24WWHMjrGLW4y7U76FRNL2URBSoBfslzHTpPJlld4JrklViaQwdSq6hoSLSaQUw/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py9-2/py9-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcam2xA2lORgLR0k15pdsXZvT7B5YlPurOk3YkIfl9YqibysmFWQOd0moBmcJ3BEYKj7abvj05HXWUbH3LPZoicpgBWDdsZZU6ApY/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd3/yd3",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbIpSicsia49S9Zf2lC6ngO7xicDhnmp2ibo2fia2MNmjzWYzXRWyGKqiaS0Qedck4FY40CXBibpjpZjab4fKEMetgGTzPnlGNqbLPfyM/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd3-2/yd3-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcbGiaQIbcnIsOkNe4m2Qiccs7XwnrDZFrq2u3UJFu2JYzHb3AO9oY2Bymh5icZkyeqqNU8xib6ibtmhTpcYoRKeMHfFDhCXLKZu0fTc/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd3-3/yd3-3",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcYdIwicRx1coO2ODVz9W2WvVPcEcCDknOgB3Kus54G7J70vzBce7nsg2L8fjnLJBlBRB1SDUEGttXodQoS6M9Fvp3NI9qPOHU0Q/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py10/py10",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYiakT1LOJraOZIZLAYV5h1Qg4IXHwicBWaHrdGQg44lClgXDibwiclyqVicGic1DvvpicAm6OY7p4Q54XtynqvxRCKy5aWtrRjPeqxqY/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py10-2/py10-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbKpO5ibXL1qwQmsUtRngeRZcZzFnibcr0cosZ6DsOH2bnyPDv2WkYIU1OYjXfLiaowNN0qAPIFkORMqo5608rlroXmWOFRjZVzbM/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py11/py11",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcbHN0ibN1yBqzaPHIXWkZP4l5OXdU0TCzukjPejKVt6Iu4zTOzQ9ibaQ69icUzAlh0Kiajls6ib8HG0DqgxjN2wWlCIeZribUguXmbxA/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py11-2/py11-2",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVca73AtqRctuXD9v1EfYSTBKANr1byDOBibDLqfqxEHHIt7IthiaqT9sxTkQACn67RyrgeUJH4990ng03IJBT9aT737gtojgial4tk/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py12/py12",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYcEjONPnjwDLf2bgr38DPcSzVolsf1lL7CoAuFibULJHRaKSoXATK2GVAPy3fDicAyFt9BHSvCJ1iaDXymA505gHRB74pjrJIzZk/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py12-2/py12-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcY1EgON5juTQcib04ZvicmTOzD9LatXs1jW6MAkkTMxAI751iaSY3uEhWkzJreVkma5FxibYusfY1sHibiax3DJIXBtHocxq3ezqwp18/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py13/py13",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYBVdwhJdlRJlxBZcuzGP9iaSHbkohFq77VR4NibGuPlk1IHOtmlHy2ibicMz0CIzib90AVv7I8VYWgOhrXfAqbHfDcib8IuIKXTLr4w/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py13-2/py13-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbSlyS1T6FKXBm8RTXicbWJictAhOXiakiaEQcvqCA7XrtDFxKTHc4bzKRLlg6mUlT2R6f4mrr0vJEVWKiaiakEyXYZvR3oUGvUaLf20/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py13-3/py13-3",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcZHEIaJMgs6KBNHkZicy77VxgDAhs9wWnX8dQpGCufZhibWoU7tqQ3Rz1gqzWwpvfia5u66EBFf6iaWsceTMNL4pSsDiaIlW7YBF0Sk/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py14/py14",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcZn2oibZcEhoYiba4NPJpr0ubTAVMmXn36jkqZr0wCJrsz6eb0xFDroJ9HIUwfrHqia6BS3EP5MG2rmudB5Z97Uo8P1Nn9IHv6E1s/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/py14-2/py14-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbscJQXUBQtFHQia04UribRINE9qGmZkI4ht2IdtkwZ4d0Y56oOAoicuOfkt1r0hYdDlaXmpicbhdDc7HbnTq0TEnHG3gWQLhZibmA0/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd4/yd4",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcYd2hy8f0d3uaoISmZYYibfIuHoLMr1EfpESia3Jjs6diby8BHiahmLQ9opGVybxorUWEE40YmxE0aP65K49jvzlFYVhZuHA9ZNsu4/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd4-2/yd4-2",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcbuGDyP3Lrce0cYR5VlNOBxIy64OCiaWicKpX6bFOhql5rMZTwDDaAo9II53I2icABU4szLdtX4Pocia9h8HOSw9gDxlKSaIVr4Dak/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd4-3/yd4-3",
+    imgSrc: "https://mmbiz.qpic.cn/mmbiz_jpg/PXMZxXmcVcbZUT724pmp7W0gRu8t58FEyYCIhk3AHIbv4yeUaF7myBQm8wHU5tRGSJ01qHbckBHbRNLLk0aiaKfau3xGviaKGfVHymo7ewYT4/0?from=appmsg"
+}, {
+    pageUrl: "/dupinyin/pages/yd4-4/yd4-4",
+    imgSrc: "https://mmbiz.qpic.cn/sz_mmbiz_jpg/PXMZxXmcVcZ0PuO1TJZ4ncxrz72ktUdr0CDtIhibPtQU5v91o7SgUUKJB27y0LLZgtufYvFAR5w6UdicQrA1D9rkLTibVUZ2TftbkCHkoP2HP4/0?from=appmsg"
+} ];

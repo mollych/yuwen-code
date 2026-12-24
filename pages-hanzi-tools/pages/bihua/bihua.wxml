@@ -1,0 +1,161 @@
+<view class="page">
+    <view class="page__bd">
+        <view class="header">
+            <image style="width:100%;" mode="widthFix" src="/images/header.png"/>
+        </view>
+        <view class="cells-group">
+            <view class="inline-demo">
+                <view style="background-image:url({{svg_mi}});" class="hanzi-container">
+                    <hanzi-writer-view height="200" width="200" id="hz-writer"></hanzi-writer-view>
+                </view>
+            </view>
+            <view class="control-panel">
+                <view class="mode-selector">
+                    <radio-group bindchange="radioChange">
+                        <label class="radio-item">
+                            <radio checked="true" value="autoplay"></radio>
+                            <text>
+                                自动演示
+                            </text>
+                        </label>
+                        <label class="radio-item">
+                            <radio value="write"></radio>
+                            <text>
+                                手写练习
+                            </text>
+                        </label>
+                    </radio-group>
+                </view>
+            </view>
+        </view>
+        <view class="weui-search-bar weui-search-bar_focusing">
+            <form class="weui-search-bar__form">
+                <view class="weui-search-bar__box">
+                    <input bindconfirm="bindSubmitBtn" bindinput="bindTextareaInput" confirmType="done" maxlength="20" placeholder="请输入文字如：天地人" type="text" value="{{textareaContent}}" class="weui-search-bar__input"/>
+                    <view bindtap="clean" class="weui-icon-clear"></view>
+                </view>
+            </form>
+            <view bindtap="bindSubmitBtn" class="weui-search-bar__cancel-btn btn btn-primary">
+                确定
+            </view>
+        </view>
+        <view class="character-selector">
+            <view class="selector-title">
+                选择汉字
+            </view>
+            <view class="character-list">
+                <view bindtap="labelbindtap" data-index="{{index}}" wx:for="{{words}}" wx:key="wordindex" class="character-item {{hz_writer_index==index ? 'active' : 'normal'}}">
+                    {{item}}
+                </view>
+            </view>
+        </view>
+        <view class="info-card">
+            <view class="card-section stroke-section">
+                <view class="section-title">
+                    <view class="title-icon">
+                        ✏️
+                    </view>
+                    <text>
+                        笔画信息
+                    </text>
+                </view>
+                <view class="stroke-order">
+                    <view class="stroke-label">
+                        笔画顺序：
+                    </view>
+                    <view class="stroke-icons">
+                        <view style="background-image:url({{item}});" wx:for="{{bishunList}}" wx:key="index" class="stroke-icon"></view>
+                    </view>
+                </view>
+                <view class="stroke-info">
+                    <view class="info-item">
+                        <text class="info-label">
+                            笔画名称：
+                        </text>
+                        <text class="info-value">
+                            {{word.bihua}}
+                        </text>
+                    </view>
+                    <view class="info-item">
+                        <text class="info-label">
+                            笔画数：
+                        </text>
+                        <text class="info-value">
+                            {{word.bihuaNumber}}画
+                        </text>
+                    </view>
+                </view>
+            </view>
+            <view class="card-section basic-section">
+                <view class="section-title">
+                    <view class="title-icon">
+                        📝
+                    </view>
+                    <text>
+                        基本信息
+                    </text>
+                </view>
+                <view class="basic-info">
+                    <view class="info-item pinyin-item">
+                        <text class="info-label">
+                            拼音：
+                        </text>
+                        <view class="pinyin-list">
+                            <text bindtap="mp3play" data-pinyin="{{item.pinyin}}" wx:for="{{duyinList}}" wx:key="index" class="pinyin-text">
+                                {{item.pinyin}}
+                            </text>
+                        </view>
+                    </view>
+                    <view class="info-item">
+                        <text class="info-label">
+                            结构：
+                        </text>
+                        <text class="info-value">
+                            {{word.structure}}
+                        </text>
+                    </view>
+                    <view class="info-item">
+                        <text class="info-label">
+                            部首：
+                        </text>
+                        <text class="info-value">
+                            {{word.radical}}
+                        </text>
+                    </view>
+                </view>
+            </view>
+            <view class="card-section phrase-section">
+                <view class="section-title">
+                    <view class="title-icon">
+                        📚
+                    </view>
+                    <text>
+                        常用词组
+                    </text>
+                </view>
+                <view class="phrase-content">
+                    <view wx:for="{{pinyinList}}" wx:key="index" class="phrase-group">
+                        <view bindtap="mp3play" data-pinyin="{{item.pinyin}}" class="phrase-pinyin">
+                            [ {{item.pinyin}} ]
+                        </view>
+                        <view class="phrase-list">
+                            <text wx:for="{{item.phraseList}}" wx:for-item="item3" wx:for-index="index3" wx:key="index" class="phrase-item">
+                                {{item3}}
+                            </text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="weui-footer weui-footer_fixed-bottom">
+            <view class="weui-footer__links">
+                <navigator class="weui-footer__link weui-wa-hotarea">
+                    <label for="share">
+                        转发给好友
+                    </label>
+                </navigator>
+                <button hidden="true" openType="share" plain="true" size="mini" id="share"></button>
+            </view>
+        </view>
+    </view>
+</view>

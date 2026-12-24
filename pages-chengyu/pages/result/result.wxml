@@ -1,0 +1,91 @@
+<view class="finish-page">
+    <view class="finish-page">
+        <view class="block1">
+            <view class="finish-safe"></view>
+            <view class="finish-banner-container">
+                <image src="{{assetBase}}/finish/yxjs-icon-gxgg@2x.png" mode="aspectFit" class="banner-img"/>
+            </view>
+            <view class="finish-level">
+                第{{result.level}}关
+            </view>
+            <view class="finish-user">
+                <open-data type="userAvatarUrl" class="user-head"></open-data>
+                <open-data type="userNickName" class="user-name"></open-data>
+            </view>
+            <view class="finish-idiom-container">
+                <view style="margin-left:0" bindtap="openIdiomDetail" data-word="{{item}}" wx:for="{{idiomList}}" wx:key="item" class="finish-idiom-item">
+                    <image src="{{assetBase}}/finish/yxjs-icon-js@2x.png" mode="scaleToFill" class="idiom-bg"/>
+                    <view class="idiom-text">
+                        {{item}}
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="block2">
+            <view class="finish-rank">
+                {{summaryText}}
+            </view>
+            <view class="finish-action-btn">
+                <view bindtap="backHome" hoverClass="btn-click" hoverStartTime="0" hoverStayTime="100" class="to-big-animation">
+                    <image src="{{assetBase}}/finish/yxjs-defauit-home@2x.png" mode="aspectFit" class="back-btn"/>
+                    <image src="{{assetBase}}/common/iocn-gx@2x.png" mode="aspectFit" class="back-red-dot move-animation"/>
+                </view>
+                <button bindtap="nextLevel" hoverClass="btn-click" hoverStartTime="0" hoverStayTime="100" class="btn_default">
+                    <image src="{{assetBase}}/finish/yxjs-defauit-xyg@2x.png" mode="aspectFit" class="next-btn to-big"/>
+                </button>
+            </view>
+            <view class="minor-actions">
+                <button bindtap="replayLevel" class="text-action">
+                    重玩本关
+                </button>
+                <button bindtap="showShareToast" class="text-action">
+                    分享战绩
+                </button>
+            </view>
+        </view>
+        <view class="block3"></view>
+        <view class="modal-bg">
+            <view class="modal-content">
+                <view class="idiom-title1">
+                    {{wordExplain.word}}
+                </view>
+                <view class="idiom-title2">
+                    {{wordExplain.pinyin}}
+                </view>
+                <view class="idiom-detail">
+                    <view class="idiom-label">
+                        译义：
+                    </view>
+                    <view class="idiom-content">
+                        {{wordExplain.explanation}}
+                    </view>
+                    <view class="idiom-label">
+                        出处：
+                    </view>
+                    <view class="idiom-content">
+                        {{wordExplain.derivation}}
+                    </view>
+                    <view class="idiom-label">
+                        例句：
+                    </view>
+                    <view class="idiom-content">
+                        {{wordExplain.example}}
+                    </view>
+                </view>
+                <view class="btn-list">
+                    <view bindtap="toggleIdiomCollect" data-word="{{wordExplain}}" class="btn-container">
+                        <view class="btn-tip">
+                            学会了就删吧
+                        </view>
+                        <view hover-class="btn-click" hover-start-time="0" hover-stay-time="100">
+                            <image src="{{assetBase}}/component/wordBook/iocn-sc.png" class="share-btn"/>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="closeIdiomPopup" hover-class="btn-click" hover-start-time="0" hover-stay-time="100" class="close-btn">
+                    <image src="{{assetBase}}/word/cyjs-defauit-fh@2x.png"/>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

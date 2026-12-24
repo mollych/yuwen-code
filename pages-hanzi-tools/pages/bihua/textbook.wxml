@@ -1,0 +1,31 @@
+<view class="page badge">
+    <view class="page__bd">
+        <view style="height:76px;" class="header">
+            <image style="width:100%;" mode="widthFix" src="/images/header.png"/>
+        </view>
+        <view class="preview">
+            <view class="weui-cells__title label-area">
+                <view bindtap="onGradeSelect" data-index="{{index}}" wx:for="{{grades}}" class="label {{grade_index===index ? 'label-primary' : 'label-default'}}">
+                    {{item}}
+                </view>
+            </view>
+            <view class="weui-cells demo_badge_cells">
+                <view wx:for="{{textbookList}}" wx:key="id" class="weui-cell weui-cell_active weui-cell_access">
+                    <view class="weui-cell__bd">
+                        <text class="demo_badge_title">
+                            {{item.name}}
+                        </text>
+                    </view>
+                    <view>
+                        <text style="margin:0 10px;color:#576b95;" bindtap="submit" data-id="{{item.id}}">
+                            选择
+                        </text>
+                    </view>
+                </view>
+            </view>
+            <view style="text-align:center;margin:20px 0;">
+                到底了
+            </view>
+        </view>
+    </view>
+</view>

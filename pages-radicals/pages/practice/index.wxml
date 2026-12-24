@@ -1,0 +1,209 @@
+<view class="rad-page {{learning ? 'learn-page' : 'practice-page'}}">
+    <block wx:if="{{learning&&practiceMenuOpen}}">
+        <view bindtap="closePracticeMenu" class="practice-menu-mask"></view>
+    </block>
+    <block wx:if="{{learning&&!stage&&!dueOnly&&!week}}">
+        <view class="hero">
+            <view class="hero-copy">
+                <view class="hero-title">
+                    偏旁部首学习
+                </view>
+                <view class="hero-subtitle">
+                    从一个部件，认识一组汉字
+                </view>
+                <view class="hero-points">
+                    看形认名 · 例字观察 · 易混辨析
+                </view>
+            </view>
+            <block wx:if="{{!loading&&!error&&due>0}}">
+                <view bindtap="showDue" hover-class="pressed" role="button" aria-label="{{due}}个单元待复习，去看看" class="hero-review">
+                    <view class="strong">
+                        {{due}} 个待复习
+                    </view>
+                    <view>
+                        温故再知新
+                    </view>
+                    <view class="strong">
+                        去看看 →
+                    </view>
+                </view>
+            </block>
+        </view>
+    </block>
+    <block wx:elif="{{!learning&&!stage&&!dueOnly&&!week}}">
+        <view class="practice-heading">
+            <view class="brand">
+                🐯 宝宝识字乐园
+            </view>
+            <view class="page-title">
+                偏旁部首小练习
+            </view>
+            <view class="muted">
+                找一找 · 选一选 · 每天进步一点点
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{loading}}">
+        <view class="white-card state">
+            正在打开学习课程…
+        </view>
+    </block>
+    <block wx:elif="{{error}}">
+        <view class="white-card state">
+            <view>
+                {{error}}
+            </view>
+            <button bindtap="load" class="primary small">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:else="">
+        <block wx:if="{{!stage&&!dueOnly&&!week}}">
+            <view class="white-card overall">
+                <view class="row spread">
+                    <view>
+                        <text class="count">
+                            {{learned}}
+                        </text>
+                        <text class="muted">
+                             / {{total}} 单元
+                        </text>
+                    </view>
+                    <text class="muted">
+                        已学习
+                    </text>
+                </view>
+                <view class="track">
+                    <view style="width:{{percent}}%" class="fill"></view>
+                </view>
+                <view class="tiny">
+                    进度保存在本机 · 学过不等于已掌握，记得常复习
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{due>0&&(!learning||stage||dueOnly||week)}}">
+            <view bindtap="showDue" class="review-banner row spread">
+                <view>
+                    <text class="strong">
+                        有 {{due}} 个单元可以复习啦
+                    </text>
+                    <view class="tiny">
+                        先温习，再认识新朋友
+                    </view>
+                </view>
+                <text>
+                    去看看 →
+                </text>
+            </view>
+        </block>
+        <block wx:if="{{!stage&&!dueOnly&&!week}}">
+            <view class="section-heading row spread catalog-heading">
+                <view class="catalog-heading-copy">
+                    <view class="section-title">
+                        选择学习阶段
+                    </view>
+                    <view class="muted">
+                        启蒙20个 → 基础累计40个 → 扩展累计96个
+                    </view>
+                </view>
+                <block wx:if="{{learning}}"></block>
+            </view>
+            <view class="card-grid stages">
+                <view style="background:linear-gradient(120deg,{{item.color}},{{item.color}}dd)" bindtap="chooseStage" hover-class="pressed" data-id="{{item.stage_id}}" wx:for="{{stages}}" wx:key="stage_id" class="color-card stage-card stage-{{index}}">
+                    <view class="row spread">
+                        <view class="card-title">
+                            {{item.label}}
+                        </view>
+                        <text class="pill">
+                            学习
+                        </text>
+                    </view>
+                    <view class="glyph-line">
+                        {{item.glyphs}}
+                    </view>
+                    <view class="card-subtitle">
+                        {{item.new_unit_count}} 个新单元 · {{item.range}}
+                    </view>
+                    <view class="card-bottom row spread">
+                        <view class="track">
+                            <view style="width:{{item.percent}}%" class="fill"></view>
+                        </view>
+                        <text class="strong">
+                            进入课程 →
+                        </text>
+                    </view>
+                </view>
+            </view>
+            <view class="white-card plan">
+                <view bindtap="togglePlan" class="row spread">
+                    <view>
+                        <view class="section-title">
+                            跟着节奏，慢慢学
+                        </view>
+                        <view class="muted">
+                            16 周 · 每周 5 次 · 每次 5—8 分钟
+                        </view>
+                    </view>
+                    <text class="link">
+                        收起 −
+                    </text>
+                </view>
+                <view class="tiny">
+                    第1、3、5次各学2个单元，第2、4次复习。也可每次只学1个，按孩子的节奏延长。
+                </view>
+                <view class="week-grid">
+                    <view bindtap="chooseWeek" data-week="{{item.number}}" wx:for="{{weeks}}" wx:key="number" class="week">
+                        <view class="strong">
+                            第 {{item.number}} 周
+                            <text class="link">
+                                →
+                            </text>
+                        </view>
+                        <view class="tiny">
+                            {{item.range}}
+                        </view>
+                        <view wx:for="{{item.sessions}}" wx:for-item="item3" wx:for-index="index3" wx:key="day" class="tiny">
+                            第{{item3.day}}次：{{item3.text}}
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <block wx:else="">
+            <view class="section-heading row spread catalog-heading">
+                <view class="catalog-heading-copy">
+                    <view class="section-title">
+                        {{stageName}}
+                    </view>
+                    <view class="muted">
+                        {{units.length}} 个单元 · 先找形，再认字
+                    </view>
+                </view>
+                <view class="catalog-heading-actions">
+                    <button bindtap="backToStages" class="text-button">
+                        全部阶段
+                    </button>
+                </view>
+            </view>
+            <block wx:if="{{!units.length}}">
+                <view class="white-card state">
+                    今天的复习已完成，可以休息一下啦。
+                </view>
+            </block>
+            <view class="radical-grid">
+                <view bindtap="openUnit" hover-class="pressed" role="button" aria-label="{{item.teaching_name}}，进入学习" data-id="{{item.unit_id}}" wx:for="{{units}}" wx:key="unit_id" class="radical-tile tone-{{index%6}}">
+                    <text class="radical-symbol">
+                        {{item.target_glyph}}
+                    </text>
+                </view>
+            </view>
+        </block>
+        <view class="footer-note">
+            每次认识一点点，给发现留一点时间。
+            <view>
+                课程中的识字部件，不一定是汉字的检字部首。
+            </view>
+        </view>
+    </block>
+</view>

@@ -1,0 +1,30 @@
+<view class="container">
+    <view class="card-wrapper">
+        <view class="content">
+            <text class="title">
+                欢迎关注公众号
+            </text>
+            <text class="instruction">
+                长按关注公众号获取更多绘本
+            </text>
+            <image show-menu-by-longpress="true" src="https://pic.nbuu.net/huiben/gzh.jpg" mode="aspectFit" class="qr-code"/>
+            <text class="highlight">
+                公众号内新资源: 幼小衔接系列
+            </text>
+        </view>
+    </view>
+    <view class="card-wrapper">
+        <view class="content group-card">
+            <text class="title">
+                加入我们的群
+            </text>
+            <text class="subtitle">
+                与其他家长交流育儿经验
+            </text>
+            <image show-menu-by-longpress="true" src="https://pic.nbuu.net/huiben/qun.jpg" mode="aspectFit" class="qr-code"/>
+            <text class="instruction">
+                长按扫描二维码加入群聊
+            </text>
+        </view>
+    </view>
+</view>

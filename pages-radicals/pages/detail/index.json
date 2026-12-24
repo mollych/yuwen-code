@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText": "偏旁部首学习",
+    "navigationBarBackgroundColor": "#9bd200",
+    "usingComponents": {
+        "radical-writer": "/pages-radicals/components/radical-writer/index"
+    }
+}

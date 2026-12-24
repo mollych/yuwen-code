@@ -1,0 +1,405 @@
+page {
+    background: linear-gradient(180deg,#fff7e6,#f1f8d8 34%,#e1f3cc);
+}
+
+button,scroll-view,text,view {
+    box-sizing: border-box;
+}
+
+.page-scroll {
+    height: 100vh;
+}
+
+.bg-deco {
+    background: radial-gradient(340rpx 340rpx at 86% 6%,rgba(255,190,80,.3),rgba(255,190,80,0) 70%),radial-gradient(380rpx 380rpx at 4% 26%,rgba(110,215,140,.26),rgba(110,215,140,0) 70%),radial-gradient(320rpx 320rpx at 94% 72%,rgba(90,190,255,.2),rgba(90,190,255,0) 70%);
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 0;
+}
+
+.hero {
+    -webkit-animation: riseIn .5s ease both;
+    animation: riseIn .5s ease both;
+    padding: 60rpx 44rpx 20rpx;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    background: hsla(0,0%,100%,.7);
+    border-radius: 999rpx;
+    box-shadow: 0 8rpx 18rpx -8rpx rgba(80,120,40,.5);
+    color: #3a6b1f;
+    display: inline-block;
+    font-size: 26rpx;
+    font-weight: 600;
+    padding: 10rpx 26rpx;
+}
+
+.hero-title {
+    color: #2b3a24;
+    font-size: 64rpx;
+    font-weight: 800;
+    letter-spacing: 2rpx;
+    margin-top: 22rpx;
+    text-shadow: 0 2rpx 0 hsla(0,0%,100%,.6);
+}
+
+.hero-sub {
+    color: #6c7c5c;
+    font-size: 28rpx;
+    margin-top: 10rpx;
+}
+
+.poem-grid {
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: 34rpx 30rpx 0;
+    z-index: 1;
+}
+
+.poem-card,.poem-grid {
+    display: -webkit-flex;
+    display: flex;
+    position: relative;
+}
+
+.poem-card {
+    -webkit-animation: riseIn .5s ease both;
+    animation: riseIn .5s ease both;
+    background: #fff;
+    border-radius: 30rpx;
+    box-shadow: 0 16rpx 30rpx -16rpx rgba(70,100,40,.45);
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    margin-bottom: 26rpx;
+    min-height: 200rpx;
+    padding: 24rpx 26rpx 22rpx;
+    transition: -webkit-transform .14s ease;
+    transition: transform .14s ease;
+    transition: transform .14s ease,-webkit-transform .14s ease;
+    width: 330rpx;
+}
+
+.poem-top {
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+}
+
+.poem-chip,.poem-top {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+}
+
+.poem-chip {
+    background: #eef3e2;
+    border-radius: 16rpx;
+    color: #6c7c5c;
+    font-size: 30rpx;
+    font-weight: 800;
+    height: 56rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    min-width: 56rpx;
+    padding: 0 12rpx;
+}
+
+.poem-title {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #2b3a24;
+    display: -webkit-box;
+    -webkit-flex: 1;
+    flex: 1;
+    font-size: 34rpx;
+    font-weight: 700;
+    line-height: 1.34;
+    margin-top: 18rpx;
+    word-break: break-all;
+}
+
+.poem-author,.poem-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.poem-author {
+    color: #9aa588;
+    font-size: 24rpx;
+    margin-top: 8rpx;
+    white-space: nowrap;
+}
+
+.share {
+    margin-top: 40rpx;
+    position: relative;
+    z-index: 1;
+}
+
+.share,.share-btn {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.share-btn {
+    -webkit-align-items: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ffd770,#ffaf1c);
+    border-radius: 999rpx;
+    box-shadow: 0 16rpx 28rpx -8rpx rgba(255,160,20,.62);
+    color: #8a4b00;
+    font-size: 30rpx;
+    font-weight: 600;
+    height: 92rpx;
+    min-width: 440rpx;
+    padding: 0 46rpx;
+}
+
+.share-btn::after {
+    border: none;
+}
+
+.share-ico {
+    margin-right: 10rpx;
+}
+
+.bottom-space {
+    height: 70rpx;
+}
+
+.card-press {
+    -webkit-transform: scale(.95);
+    transform: scale(.95);
+}
+
+@-webkit-keyframes riseIn {
+    from {
+        opacity: 0;
+        -webkit-transform: translateY(30rpx) scale(.97);
+        transform: translateY(30rpx) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        -webkit-transform: translateY(30rpx) scale(.97);
+        transform: translateY(30rpx) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .hero,.poem-grid {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 720px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .poem-card {
+        width: 220px;
+    }
+
+    .hero-badge {
+        border-radius: 999px;
+        box-shadow: 0 calc(2.181818px + .340909vw) calc(4.909091px + .767045vw) calc(-2.181818px - .340909vw) rgba(80,120,40,.5);
+        font-size: calc(7.090909px + 1.107955vw);
+        padding: calc(2.727273px + .426136vw) calc(7.090909px + 1.107955vw);
+    }
+
+    .hero-title {
+        font-size: calc(17.454545px + 2.727273vw);
+        letter-spacing: calc(.545455px + .085227vw);
+        margin-top: calc(6px + .9375vw);
+        text-shadow: 0 calc(.545455px + .085227vw) 0 hsla(0,0%,100%,.6);
+    }
+
+    .hero-sub {
+        font-size: calc(7.636364px + 1.193182vw);
+        margin-top: calc(2.727273px + .426136vw);
+    }
+
+    .poem-card {
+        border-radius: calc(8.181818px + 1.278409vw);
+        box-shadow: 0 calc(4.363636px + .681818vw) calc(8.181818px + 1.278409vw) calc(-4.363636px - .681818vw) rgba(70,100,40,.45);
+        margin-bottom: calc(7.090909px + 1.107955vw);
+        min-height: calc(54.545455px + 8.522727vw);
+        padding: calc(6.545455px + 1.022727vw) calc(7.090909px + 1.107955vw) calc(6px + .9375vw);
+    }
+
+    .poem-chip {
+        border-radius: calc(4.363636px + .681818vw);
+        font-size: calc(8.181818px + 1.278409vw);
+        height: calc(15.272727px + 2.386364vw);
+        min-width: calc(15.272727px + 2.386364vw);
+        padding: 0 calc(3.272727px + .511364vw);
+    }
+
+    .poem-title {
+        font-size: calc(9.272727px + 1.448864vw);
+        margin-top: calc(4.909091px + .767045vw);
+    }
+
+    .poem-author {
+        font-size: calc(6.545455px + 1.022727vw);
+        margin-top: calc(2.181818px + .340909vw);
+    }
+
+    .share-btn {
+        border-radius: 999px;
+        box-shadow: 0 calc(4.363636px + .681818vw) calc(7.636364px + 1.193182vw) calc(-2.181818px - .340909vw) rgba(255,160,20,.62);
+        font-size: calc(8.181818px + 1.278409vw);
+        height: calc(25.090909px + 3.920455vw);
+        min-width: calc(120px + 18.75vw);
+        padding: 0 calc(12.545455px + 1.960227vw);
+    }
+
+    .share-ico {
+        margin-right: calc(2.727273px + .426136vw);
+    }
+
+    .bottom-space {
+        height: calc(19.090909px + 2.982955vw);
+    }
+
+    .hero,.poem-grid {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 1080px;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 30px 32px 12px;
+    }
+
+    .poem-grid {
+        -webkit-justify-content: flex-start;
+        justify-content: flex-start;
+        padding: 20px 24px 0;
+    }
+
+    .poem-card {
+        margin: 0 8px 20px;
+        width: calc(33.333333% - 16px);
+    }
+
+    .share {
+        margin-top: 24px;
+    }
+}
+
+@media (min-width:1120px) {
+    .hero-badge {
+        border-radius: 999px;
+        box-shadow: 0 6px 13.5px -6px rgba(80,120,40,.5);
+        font-size: 19.5px;
+        padding: 7.5px 19.5px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        letter-spacing: 1.5px;
+        margin-top: 16.5px;
+        text-shadow: 0 1.5px 0 hsla(0,0%,100%,.6);
+    }
+
+    .hero-sub {
+        font-size: 21px;
+        margin-top: 7.5px;
+    }
+
+    .poem-card {
+        border-radius: 22.5px;
+        box-shadow: 0 12px 22.5px -12px rgba(70,100,40,.45);
+        margin-bottom: 19.5px;
+        min-height: 150px;
+        padding: 18px 19.5px 16.5px;
+    }
+
+    .poem-chip {
+        border-radius: 12px;
+        font-size: 22.5px;
+        height: 42px;
+        min-width: 42px;
+        padding: 0 9px;
+    }
+
+    .poem-title {
+        font-size: 25.5px;
+        margin-top: 13.5px;
+    }
+
+    .poem-author {
+        font-size: 18px;
+        margin-top: 6px;
+    }
+
+    .share-btn {
+        border-radius: 999px;
+        box-shadow: 0 12px 21px -6px rgba(255,160,20,.62);
+        font-size: 22.5px;
+        height: 69px;
+        min-width: 330px;
+        padding: 0 34.5px;
+    }
+
+    .share-ico {
+        margin-right: 7.5px;
+    }
+
+    .bottom-space {
+        height: 52.5px;
+    }
+
+    .hero,.poem-grid {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 1080px;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 30px 32px 12px;
+    }
+
+    .poem-grid {
+        -webkit-justify-content: flex-start;
+        justify-content: flex-start;
+        padding: 20px 24px 0;
+    }
+
+    .poem-card {
+        margin: 0 8px 20px;
+        width: calc(33.333333% - 16px);
+    }
+
+    .share {
+        margin-top: 24px;
+    }
+}

@@ -1,0 +1,23 @@
+<view class="page native-nav-page BgEf">
+    <view class="GlobalTopTab flex">
+        <view bindtap="tabButton" data-index="0" class="TabButton {{tabindex==0 ? 'curr' : ''}}">
+            答题本
+        </view>
+        <view bindtap="toFalseList" data-index="1" class="TabButton {{tabindex==1 ? 'curr' : ''}}">
+            错题本
+        </view>
+        <view bindtap="ResetCache" data-cache="{{shiziUnit}}" class="TabButton">
+            重新练习
+        </view>
+    </view>
+    <view class="flex-col empty-state">
+        <view class="flex-grow-1"></view>
+        <view class="lex-grow-0">
+            <image style="width:100%" mode="aspectFit" src="https://resource-cdn.tuxiaobei.com/pinyin_mina/images/nofont.png" class="f"/>
+            <navigator openType="redirect" url="/pages-hanzibaodian/pages/hanzi2pinyin/shiziUnit" class="GoHome">
+                立即练习
+            </navigator>
+        </view>
+        <view class="flex-grow-1"></view>
+    </view>
+</view>

@@ -1,0 +1,38 @@
+<view class="container">
+    <view class="page-head">
+        <view class="head-title">
+            看图识字
+        </view>
+        <view class="head-sub">
+            常用字 · 第 {{page}}1 / {{totalPages}} 页
+        </view>
+    </view>
+    <view class="hzList">
+        <view hover-class="hzItem-hover" hover-stay-time="120" bindtap="toHanziImg" data-index="{{index}}" wx:for="{{list}}" wx:key="gi" class="hzItem {{item.learned ? 'hz-learned' : ''}}">
+            <text class="hz-word">
+                {{item.h}}
+            </text>
+            <text class="hz-pinyin">
+                {{item.p}}
+            </text>
+            <view class="hz-badge">
+                ✓
+            </view>
+        </view>
+    </view>
+    <view class="tongji">
+        <view hover-class="page-btn-hover" hover-stay-time="120" bindtap="beforePage" class="page-btn">
+            ‹
+        </view>
+        <view class="page-info">
+            <text class="cur">
+                {{page}}1
+            </text>
+            / {{totalPages}}
+        </view>
+        <view hover-class="page-btn-hover" hover-stay-time="120" bindtap="nextPage" class="page-btn">
+            ›
+        </view>
+    </view>
+    <bar cur="2"></bar>
+</view>

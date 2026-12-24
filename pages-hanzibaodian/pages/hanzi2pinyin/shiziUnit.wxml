@@ -1,0 +1,51 @@
+<view class="page native-nav-page BgEf">
+    <view class="GlobalTopTab flex">
+        <view bindtap="tabButton" data-index="0" class="TabButton {{tabindex==0 ? 'curr' : ''}}">
+            答题本
+        </view>
+        <view bindtap="toFalseList" data-index="1" class="TabButton {{tabindex==1 ? 'curr' : ''}}">
+            错题本
+        </view>
+        <view bindtap="ResetCache" data-cache="{{shiziUnit}}" class="TabButton">
+            重新练习
+        </view>
+    </view>
+    <view class="flex-row nanduTab">
+        <view bindtap="difficulty_btn" data-difficulty="1" class="flex-grow-1 tabButton {{difficulty==1 ? 'curr' : ''}}">
+            简单
+        </view>
+        <view bindtap="difficulty_btn" data-difficulty="2" class="flex-grow-1 tabButton {{difficulty==2 ? 'curr' : ''}}">
+            一般
+        </view>
+        <view bindtap="difficulty_btn" data-difficulty="3" class="flex-grow-1 tabButton {{difficulty==3 ? 'curr' : ''}}">
+            困难
+        </view>
+    </view>
+    <view class="hr10"></view>
+    <view class="shiziUnitBox">
+        <view wx:for="{{unitList}}" wx:key="id" class="shiziUnitBox_item">
+            <view bindtap="LockIcon" class="shiziUnitBox_itemFont">
+                <view class="shiziUnitBox_Table">
+                    <image src="../../images/lock.png" class="IconLock"/>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="popUnitBox flex-col">
+        <view class="flex-grow-1"></view>
+        <view class="popUnitBoxInfo">
+            <image src="../../images/popunit.png" class="popunitBG"/>
+            <view class="title">
+                提示
+            </view>
+            <view class="desc">
+                请完成上一关，才能继续学习本关内容。
+            </view>
+            <view bindtap="hideUnitPop" class="button">
+                确定
+            </view>
+        </view>
+        <view class="flex-grow-1"></view>
+        <view class="flex-grow-1"></view>
+    </view>
+</view>

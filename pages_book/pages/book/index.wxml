@@ -1,0 +1,86 @@
+<view class="book-page">
+    <block wx:if="{{loading}}">
+        <view class="state">
+            课本加载中…
+        </view>
+    </block>
+    <block wx:elif="{{error}}">
+        <view class="state">
+            {{error}}
+            <button bindtap="load">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:else="">
+        <button bindtap="startReading" disabled="{{!startId}}" class="book-continue">
+            <view>
+                <text>
+                    继续点读
+                </text>
+                <block wx:if="{{resumePage}}">
+                    <text class="book-continue-note">
+                        上次读到：{{resumeLabel}}
+                    </text>
+                </block>
+            </view>
+            <text aria-hidden="true">
+                →
+            </text>
+        </button>
+        <view class="section-heading">
+            按单元查找
+        </view>
+        <view class="chapters">
+            <button bindtap="openPage" disabled="{{!startId}}" data-id="{{item.first_page_id}}" wx:for="{{chapters}}" wx:key="id">
+                <text class="chapter-no">
+                    {{index}}1
+                </text>
+                <text class="chapter-title">
+                    {{item.title}}
+                </text>
+                <block wx:if="{{!item.canOpen}}">
+                    <text class="chapter-pending">
+                        准备中
+                    </text>
+                </block>
+                <block wx:else="">
+                    <text class="arrow">
+                        ›
+                    </text>
+                </block>
+            </button>
+        </view>
+        <block wx:if="{{!chapters.length}}">
+            <view class="empty-note">
+                单元目录正在整理，可从下方选择书页
+            </view>
+        </block>
+        <view class="section-row">
+            <text class="section-heading">
+                全部书页
+            </text>
+            <view class="filters">
+                <button bindtap="filterPages" data-filter="all">
+                    全部
+                </button>
+                <button bindtap="filterPages" data-filter="ready">
+                    可读
+                </button>
+            </view>
+        </view>
+        <view class="page-grid">
+            <button bindtap="openPage" data-id="{{item.id}}" wx:for="{{pages}}" wx:key="id" class="page-tile {{item.ready ? 'ready' : 'pending'}} {{item.id===resumePage ? 'recent' : ''}}">
+                <text>
+                    {{item.displayLabel}}
+                </text>
+                <text class="page-state">
+                    {{item.stateLabel}}
+                </text>
+            </button>
+        </view>
+        <text class="footer-note">
+            阅读进度自动保存在当前设备
+        </text>
+    </block>
+</view>

@@ -1,0 +1,553 @@
+page {
+    background: linear-gradient(180deg,#fff7e6,#f1f8d8 34%,#e1f3cc);
+}
+
+button,scroll-view,text,view {
+    box-sizing: border-box;
+}
+
+.page-scroll {
+    height: 100vh;
+}
+
+.bg-deco {
+    background: radial-gradient(340rpx 340rpx at 86% 6%,rgba(255,190,80,.3),rgba(255,190,80,0) 70%),radial-gradient(380rpx 380rpx at 4% 26%,rgba(110,215,140,.26),rgba(110,215,140,0) 70%),radial-gradient(320rpx 320rpx at 94% 72%,rgba(90,190,255,.2),rgba(90,190,255,0) 70%);
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 0;
+}
+
+.reader-wrap {
+    padding: 0 30rpx;
+    position: relative;
+    z-index: 1;
+}
+
+.hero {
+    -webkit-animation: riseIn .5s ease both;
+    animation: riseIn .5s ease both;
+    padding: 50rpx 14rpx 20rpx;
+}
+
+.hero-badge {
+    background: hsla(0,0%,100%,.7);
+    border-radius: 999rpx;
+    box-shadow: 0 8rpx 18rpx -8rpx rgba(80,120,40,.5);
+    color: #3a6b1f;
+    display: inline-block;
+    font-size: 26rpx;
+    font-weight: 600;
+    padding: 10rpx 26rpx;
+}
+
+.hero-title {
+    color: #2b3a24;
+    font-size: 60rpx;
+    font-weight: 800;
+    letter-spacing: 2rpx;
+    margin-top: 22rpx;
+    text-shadow: 0 2rpx 0 hsla(0,0%,100%,.6);
+}
+
+.hero-sub {
+    color: #6c7c5c;
+    font-size: 30rpx;
+    margin-top: 10rpx;
+}
+
+.poem-card {
+    -webkit-animation: riseIn .5s ease both;
+    animation: riseIn .5s ease both;
+    background: #fff;
+    border-radius: 40rpx;
+    box-shadow: 0 26rpx 50rpx -22rpx rgba(70,100,40,.5);
+    margin-top: 20rpx;
+    padding: 44rpx 30rpx 40rpx;
+}
+
+.poem-stage {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    position: relative;
+}
+
+.poem-glow {
+    background: radial-gradient(circle,rgba(255,180,60,.18),rgba(255,180,60,0) 68%);
+    border-radius: 50%;
+    height: 460rpx;
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 460rpx;
+}
+
+.poem-line {
+    -webkit-animation: riseIn .5s ease both;
+    animation: riseIn .5s ease both;
+    margin-bottom: 26rpx;
+    position: relative;
+    z-index: 1;
+}
+
+.poem-line:last-child {
+    margin-bottom: 0;
+}
+
+.char-row,.pinyin-row {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.pinyin-cell {
+    color: #f5820a;
+    font-size: 28rpx;
+    line-height: 1.2;
+}
+
+.char-cell,.pinyin-cell {
+    text-align: center;
+    width: 92rpx;
+}
+
+.char-cell {
+    color: #2b3a24;
+    font-size: 52rpx;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.play-btn {
+    -webkit-align-items: center;
+    align-items: center;
+    background: linear-gradient(135deg,#7cd3f5,#37a6e6);
+    border-radius: 999rpx;
+    box-shadow: 0 14rpx 24rpx -8rpx rgba(40,150,220,.6);
+    display: -webkit-flex;
+    display: flex;
+    height: 92rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin: 36rpx auto 0;
+    transition: -webkit-transform .12s ease;
+    transition: transform .12s ease;
+    transition: transform .12s ease,-webkit-transform .12s ease;
+    width: 320rpx;
+}
+
+.play-btn.playing {
+    background: linear-gradient(135deg,#ffb07a,#ff7a45);
+    box-shadow: 0 14rpx 24rpx -8rpx rgba(255,120,60,.6);
+}
+
+.play-press {
+    -webkit-transform: scale(.94);
+    transform: scale(.94);
+}
+
+.play-ico {
+    font-size: 36rpx;
+    margin-right: 12rpx;
+}
+
+.play-text {
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.jiexi-card {
+    -webkit-animation: riseIn .5s ease both;
+    animation: riseIn .5s ease both;
+    background: hsla(0,0%,100%,.86);
+    border-radius: 36rpx;
+    box-shadow: 0 20rpx 40rpx -20rpx rgba(70,100,40,.4);
+    margin-top: 30rpx;
+    padding: 36rpx 34rpx;
+}
+
+.jiexi-tip {
+    background: #eef7dd;
+    border-radius: 999rpx;
+    color: #3a6b1f;
+    display: inline-block;
+    font-size: 26rpx;
+    font-weight: 600;
+    margin-bottom: 20rpx;
+    padding: 10rpx 24rpx;
+}
+
+.jiexi-line {
+    color: #4a5a3c;
+    font-size: 30rpx;
+    line-height: 1.7;
+    margin-bottom: 10rpx;
+}
+
+.jiexi-line:last-child {
+    margin-bottom: 0;
+}
+
+.share {
+    margin-top: 40rpx;
+}
+
+.share,.share-btn {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+.share-btn {
+    -webkit-align-items: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ffd770,#ffaf1c);
+    border-radius: 999rpx;
+    box-shadow: 0 16rpx 28rpx -8rpx rgba(255,160,20,.62);
+    color: #8a4b00;
+    font-size: 30rpx;
+    font-weight: 600;
+    height: 92rpx;
+    min-width: 440rpx;
+    padding: 0 46rpx;
+}
+
+.share-btn::after {
+    border: none;
+}
+
+.share-ico {
+    margin-right: 10rpx;
+}
+
+.bottom-space {
+    height: 70rpx;
+}
+
+@-webkit-keyframes riseIn {
+    from {
+        opacity: 0;
+        -webkit-transform: translateY(30rpx) scale(.97);
+        transform: translateY(30rpx) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        -webkit-transform: translateY(30rpx) scale(.97);
+        transform: translateY(30rpx) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        -webkit-transform: translateY(0) scale(1);
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (min-width:600px) and (orientation:portrait),(min-width:768px) {
+    .reader-wrap {
+        margin: 0 auto;
+        max-width: 720px;
+    }
+
+    .hero-title {
+        font-size: 40px;
+    }
+
+    .hero-badge {
+        border-radius: 999px;
+        box-shadow: 0 calc(2.181818px + .340909vw) calc(4.909091px + .767045vw) calc(-2.181818px - .340909vw) rgba(80,120,40,.5);
+        font-size: calc(7.090909px + 1.107955vw);
+        padding: calc(2.727273px + .426136vw) calc(7.090909px + 1.107955vw);
+    }
+
+    .hero-title {
+        font-size: calc(16.363636px + 2.556818vw);
+        letter-spacing: calc(.545455px + .085227vw);
+        margin-top: calc(6px + .9375vw);
+        text-shadow: 0 calc(.545455px + .085227vw) 0 hsla(0,0%,100%,.6);
+    }
+
+    .hero-sub {
+        font-size: calc(8.181818px + 1.278409vw);
+        margin-top: calc(2.727273px + .426136vw);
+    }
+
+    .poem-card {
+        border-radius: calc(10.909091px + 1.704545vw);
+        box-shadow: 0 calc(7.090909px + 1.107955vw) calc(13.636364px + 2.130682vw) calc(-6px - .9375vw) rgba(70,100,40,.5);
+        margin-top: calc(5.454545px + .852273vw);
+    }
+
+    .poem-glow {
+        height: calc(125.454545px + 19.602273vw);
+        width: calc(125.454545px + 19.602273vw);
+    }
+
+    .poem-line {
+        margin-bottom: calc(7.090909px + 1.107955vw);
+    }
+
+    .pinyin-cell {
+        font-size: calc(7.636364px + 1.193182vw);
+    }
+
+    .char-cell,.pinyin-cell {
+        width: calc(25.090909px + 3.920455vw);
+    }
+
+    .char-cell {
+        font-size: calc(14.181818px + 2.215909vw);
+    }
+
+    .play-btn {
+        border-radius: 999px;
+        box-shadow: 0 calc(3.818182px + .596591vw) calc(6.545455px + 1.022727vw) calc(-2.181818px - .340909vw) rgba(40,150,220,.6);
+        height: calc(25.090909px + 3.920455vw);
+        margin: calc(9.818182px + 1.534091vw) auto 0;
+        width: calc(87.272727px + 13.636364vw);
+    }
+
+    .play-btn.playing {
+        box-shadow: 0 calc(3.818182px + .596591vw) calc(6.545455px + 1.022727vw) calc(-2.181818px - .340909vw) rgba(255,120,60,.6);
+    }
+
+    .play-ico {
+        font-size: calc(9.818182px + 1.534091vw);
+        margin-right: calc(3.272727px + .511364vw);
+    }
+
+    .play-text {
+        font-size: calc(8.181818px + 1.278409vw);
+    }
+
+    .jiexi-card {
+        border-radius: calc(9.818182px + 1.534091vw);
+        box-shadow: 0 calc(5.454545px + .852273vw) calc(10.909091px + 1.704545vw) calc(-5.454545px - .852273vw) rgba(70,100,40,.4);
+        margin-top: calc(8.181818px + 1.278409vw);
+        padding: calc(9.818182px + 1.534091vw) calc(9.272727px + 1.448864vw);
+    }
+
+    .jiexi-tip {
+        border-radius: 999px;
+        font-size: calc(7.090909px + 1.107955vw);
+        margin-bottom: calc(5.454545px + .852273vw);
+        padding: calc(2.727273px + .426136vw) calc(6.545455px + 1.022727vw);
+    }
+
+    .jiexi-line {
+        margin-bottom: calc(2.727273px + .426136vw);
+    }
+
+    .share {
+        margin-top: calc(10.909091px + 1.704545vw);
+    }
+
+    .share-btn {
+        border-radius: 999px;
+        box-shadow: 0 calc(4.363636px + .681818vw) calc(7.636364px + 1.193182vw) calc(-2.181818px - .340909vw) rgba(255,160,20,.62);
+        font-size: calc(8.181818px + 1.278409vw);
+        height: calc(25.090909px + 3.920455vw);
+        min-width: calc(120px + 18.75vw);
+        padding: 0 calc(12.545455px + 1.960227vw);
+    }
+
+    .share-ico {
+        margin-right: calc(2.727273px + .426136vw);
+    }
+
+    .bottom-space {
+        height: calc(19.090909px + 2.982955vw);
+    }
+
+    .reader-wrap {
+        box-sizing: border-box;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 0 28px;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 28px 8px 12px;
+    }
+
+    .poem-card {
+        overflow-x: auto;
+        padding: 28px 18px;
+    }
+
+    .poem-stage {
+        width: 100%;
+    }
+
+    .poem-glow {
+        max-width: 100%;
+    }
+
+    .jiexi-line {
+        font-size: calc(8.181818px + 1.278409vw);
+        line-height: 1.8;
+    }
+}
+
+@media (min-width:1120px) {
+    .hero-badge {
+        border-radius: 999px;
+        box-shadow: 0 6px 13.5px -6px rgba(80,120,40,.5);
+        font-size: 19.5px;
+        padding: 7.5px 19.5px;
+    }
+
+    .hero-title {
+        font-size: 45px;
+        letter-spacing: 1.5px;
+        margin-top: 16.5px;
+        text-shadow: 0 1.5px 0 hsla(0,0%,100%,.6);
+    }
+
+    .hero-sub {
+        font-size: 22.5px;
+        margin-top: 7.5px;
+    }
+
+    .poem-card {
+        border-radius: 30px;
+        box-shadow: 0 19.5px 37.5px -16.5px rgba(70,100,40,.5);
+        margin-top: 15px;
+    }
+
+    .poem-glow {
+        height: 345px;
+        width: 345px;
+    }
+
+    .poem-line {
+        margin-bottom: 19.5px;
+    }
+
+    .pinyin-cell {
+        font-size: 21px;
+        width: 69px;
+    }
+
+    .char-cell {
+        font-size: 39px;
+        width: 69px;
+    }
+
+    .play-btn {
+        border-radius: 999px;
+        box-shadow: 0 10.5px 18px -6px rgba(40,150,220,.6);
+        height: 69px;
+        margin: 27px auto 0;
+        width: 240px;
+    }
+
+    .play-btn.playing {
+        box-shadow: 0 10.5px 18px -6px rgba(255,120,60,.6);
+    }
+
+    .play-ico {
+        font-size: 27px;
+        margin-right: 9px;
+    }
+
+    .play-text {
+        font-size: 22.5px;
+    }
+
+    .jiexi-card {
+        border-radius: 27px;
+        box-shadow: 0 15px 30px -15px rgba(70,100,40,.4);
+        margin-top: 22.5px;
+        padding: 27px 25.5px;
+    }
+
+    .jiexi-tip {
+        border-radius: 999px;
+        font-size: 19.5px;
+        margin-bottom: 15px;
+        padding: 7.5px 18px;
+    }
+
+    .jiexi-line {
+        margin-bottom: 7.5px;
+    }
+
+    .share {
+        margin-top: 30px;
+    }
+
+    .share-btn {
+        border-radius: 999px;
+        box-shadow: 0 12px 21px -6px rgba(255,160,20,.62);
+        font-size: 22.5px;
+        height: 69px;
+        min-width: 330px;
+        padding: 0 34.5px;
+    }
+
+    .share-ico {
+        margin-right: 7.5px;
+    }
+
+    .bottom-space {
+        height: 52.5px;
+    }
+
+    .reader-wrap {
+        box-sizing: border-box;
+        margin: 0 auto;
+        max-width: 900px;
+        padding: 0 28px;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 28px 8px 12px;
+    }
+
+    .poem-card {
+        overflow-x: auto;
+        padding: 28px 18px;
+    }
+
+    .poem-stage {
+        width: 100%;
+    }
+
+    .poem-glow {
+        max-width: 100%;
+    }
+
+    .jiexi-line {
+        font-size: 22.5px;
+        line-height: 1.8;
+    }
+}

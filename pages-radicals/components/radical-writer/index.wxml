@@ -1,0 +1,54 @@
+<view class="writer-box">
+    <view class="writer-shell">
+        <view class="writer-view">
+            <hanzi-writer-view width="220" height="220" id="writer"></hanzi-writer-view>
+        </view>
+        <block wx:if="{{!eligible||loading||error}}">
+            <view class="fallback">
+                {{character}}
+            </view>
+        </block>
+        <canvas type="2d" disable-scroll="{{tracing}}" catchtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd" id="ink" class="ink {{tracing ? 'can-draw' : ''}}"/>
+    </view>
+    <block wx:if="{{radicalHighlighted&&!loading&&!error}}">
+        <view class="highlight-hint">
+            红色笔画是本课的“{{targetGlyph}}”部件
+        </view>
+    </block>
+    <block wx:if="{{loading}}">
+        <view class="hint">
+            笔顺正在准备中…
+        </view>
+    </block>
+    <block wx:elif="{{error}}">
+        <view class="hint">
+            {{error}}
+            <button bindtap="load" class="control">
+                重新加载
+            </button>
+        </view>
+    </block>
+    <block wx:elif="{{!eligible}}">
+        <view class="hint">
+            这个字暂不播放动画，请先观察范字。
+        </view>
+    </block>
+    <block wx:else="">
+        <view class="controls">
+            <button bindtap="play" disabled="{{busy}}" class="control">
+                慢速演示
+            </button>
+            <button bindtap="step" disabled="{{busy}}" class="control">
+                逐笔 {{stroke}}/{{totalStrokes}}
+            </button>
+        </view>
+    </block>
+    <block wx:if="{{tracing}}">
+        <view class="hint">
+            {{drawingError}}
+        </view>
+        <button bindtap="clearInk" class="control">
+            清空描写
+        </button>
+    </block>
+</view>

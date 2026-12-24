@@ -1,0 +1,112 @@
+<view class="page hzbdArticle">
+    <view class="art-hero">
+        <view class="art-pinyin-wrap">
+            <image src="../../images/xiangao.png" class="xiangao"/>
+            <text class="pinyin pinyinfont">
+                {{selectFontInfo.pinyin}}
+            </text>
+        </view>
+        <view class="art-char-box kaiti">
+            {{selectFontInfo.name}}
+        </view>
+        <view class="art-meta">
+            <view class="art-meta-item">
+                <text class="v">
+                    {{selectFontInfo.bushou}}
+                </text>
+                <text class="k">
+                    部首
+                </text>
+            </view>
+            <view class="art-meta-item">
+                <text class="v">
+                    {{selectFontInfo.jiegou}}
+                </text>
+                <text class="k">
+                    结构
+                </text>
+            </view>
+            <view class="art-meta-item">
+                <text class="v">
+                    {{selectFontInfo.bihua}}
+                </text>
+                <text class="k">
+                    笔画
+                </text>
+            </view>
+        </view>
+    </view>
+    <view class="art-evo">
+        <view class="art-evo-stage">
+            <button bindtap="prefont" disabled="{{!next_word_id}}" hover-class="art-control-pressed" aria-label="上一个字" class="art-arrow-button">
+                <view class="art-chevron previous"></view>
+            </button>
+            <view class="art-evo-frame">
+                <image bindload="imgload" mode="aspectFit" src="{{yanbianURL}}" class="yanbian"/>
+            </view>
+            <button bindtap="nextfont" disabled="{{!next_word_id}}" hover-class="art-control-pressed" aria-label="下一个字" class="art-arrow-button">
+                <view class="art-chevron"></view>
+            </button>
+        </view>
+        <view class="art-evo-hint">
+            点箭头切换上 / 下一个字
+        </view>
+    </view>
+    <view class="art-actions">
+        <button bindtap="playFont" hover-class="art-control-pressed" class="art-action art-action-read {{playFontIng ? '' : 'ing'}}">
+            <image src="../../images/action-read.svg" mode="aspectFit" class="art-icon"/>
+            <text class="art-action-label">
+                朗读
+            </text>
+        </button>
+        <button bindtap="yanbian" hover-class="art-control-pressed" class="art-action">
+            <image src="../../images/action-evolve.svg" mode="aspectFit" class="art-icon"/>
+            <text class="art-action-label">
+                演变
+            </text>
+        </button>
+        <button bindtap="gocontent" hover-class="art-control-pressed" class="art-action">
+            <image src="../../images/action-dictionary.svg" mode="aspectFit" class="art-icon"/>
+            <text class="art-action-label">
+                字典
+            </text>
+        </button>
+    </view>
+    <view class="art-zuci">
+        <view class="art-zuci-label">
+            组词点读
+        </view>
+        <view class="art-word-list">
+            <view bindtap="playWord" hover-class="art-word-pressed" data-index="{{index}}" wx:for="{{wordGrids}}" wx:key="key" class="art-word">
+                <view class="art-word-cells">
+                    <view wx:for="{{item.cells}}" wx:for-item="item3" wx:for-index="index3" wx:key="key" class="art-word-cell">
+                        <view class="art-word-pinyin pinyinfont">
+                            <text>
+                                {{item3.pinyin}}
+                            </text>
+                        </view>
+                        <view class="art-word-character kaiti">
+                            <text>
+                                {{item3.character}}
+                            </text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="art-reading-note">
+            <view>
+                点击词语，听完整读音。
+            </view>
+            <view wx:for="{{wordReadingNotes}}">
+                {{item}}
+            </view>
+            <view class="art-reading-current">
+                词语读音：{{wordReading}}
+            </view>
+            <view>
+                {{wordAudioError}}
+            </view>
+        </view>
+    </view>
+</view>

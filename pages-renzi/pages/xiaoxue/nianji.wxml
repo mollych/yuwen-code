@@ -1,0 +1,83 @@
+<block wx:if="{{loading}}">
+    <view style="padding:40rpx;text-align:center;">
+        正在加载课程…
+    </view>
+</block>
+<block wx:if="{{loadError}}">
+    <view style="padding:40rpx;text-align:center;">
+        {{loadError}}
+        <button bindtap="retryLoad">
+            重试
+        </button>
+    </view>
+</block>
+<block wx:if="{{!loading&&!loadError}}">
+    <view class="page">
+        <view style="background:linear-gradient(135deg, {{currentGradeAccent}} 0%, #ffffff 220%);" class="hero">
+            <view class="hero-copy">
+                <view class="hero-tag">
+                    册次总览
+                </view>
+                <view class="hero-title">
+                    {{currentGradeName}}
+                </view>
+                <view class="hero-subtitle">
+                    先看课程安排，再进入单字学习与练习
+                </view>
+            </view>
+            <view class="hero-stats">
+                <view class="hero-stat">
+                    <view class="hero-stat-value">
+                        {{totalCourseCount}}
+                    </view>
+                    <view class="hero-stat-label">
+                        课程
+                    </view>
+                </view>
+                <view class="hero-stat">
+                    <view class="hero-stat-value">
+                        {{totalHanziCount}}
+                    </view>
+                    <view class="hero-stat-label">
+                        识字
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="course-list">
+            <view bindtap="toCourse" data-course="{{item.courseIndex}}" wx:for="{{courseList}}" wx:key="courseIndex" class="course-card">
+                <view class="course-header">
+                    <view>
+                        <view class="course-index">
+                            第{{item.courseIndex}}1课
+                        </view>
+                        <view class="course-title">
+                            {{item.c}}
+                        </view>
+                    </view>
+                    <view class="course-action">
+                        进入学习
+                    </view>
+                </view>
+                <view class="course-preview">
+                    <view catchtap="toHanziDetail" data-course="{{item.courseIndex}}" data-hanzi="{{index3}}" wx:for="{{item.previewHanziList}}" wx:for-item="item3" wx:for-index="index3" wx:key="h" class="hanzi-chip {{N0>=6 ? 'tablet-preview-extra' : ''}}">
+                        {{item3.h}}
+                    </view>
+                    <block wx:if="{{item.remainCount>0}}">
+                        <view class="hanzi-chip more">
+                            +{{item.remainCount}}
+                        </view>
+                    </block>
+                </view>
+                <view class="course-footer">
+                    <view class="course-count">
+                        共 {{item.hanziCount}} 个字
+                    </view>
+                    <view class="course-tip">
+                        点字可直接跳到该字
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</block>

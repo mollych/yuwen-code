@@ -1,0 +1,70 @@
+<page-meta page-style="overflow: hidden"></page-meta>
+<view class="resource-page">
+    <view class="shortcut-header">
+        <view class="shortcut-intro">
+            <view class="shortcut-title">
+                拼音发音
+                <text class="title-accent">
+                    天天练
+                </text>
+            </view>
+            <view class="shortcut-subtitle">
+                下拉微信聊天列表，随时练习
+            </view>
+            <image src="./art/reader.svg" mode="aspectFit" aria-hidden="true" class="shortcut-art"/>
+        </view>
+        <view class="shortcut-actions">
+            <button bindtap="showFavoriteGuide" hover-class="pressed" class="shortcut favorite">
+                <image src="./art/star.svg" aria-hidden="true" class="shortcut-icon"/>
+                已添加到我的小程序
+            </button>
+            <button bindtap="showDesktopGuide" hover-class="pressed" class="shortcut desktop">
+                <image src="./art/phone.svg" aria-hidden="true" class="shortcut-icon"/>
+                添加到桌面
+            </button>
+        </view>
+    </view>
+    <view class="list-heading">
+        <image src="./art/apps.svg" aria-hidden="true" class="heading-icon"/>
+        <text>
+            更多学习应用
+        </text>
+        <button bindtap="showAccount" hover-class="pressed" class="follow-account">
+            <image src="./art/account.svg" aria-hidden="true" class="account-icon"/>
+            关注公众号
+        </button>
+    </view>
+    <view class="list-status">
+        推荐应用加载失败
+        <button bindtap="loadResources" hover-class="pressed" class="retry">
+            重新加载
+        </button>
+    </view>
+</view>
+<view bindtap="closeGuide" class="guide-mask"></view>
+<view aria-role="dialog" class="guide-panel {{guide==='account' ? 'account-panel' : ''}}">
+    <view class="guide-title">
+        添加到桌面
+    </view>
+    <view class="guide-step">
+        <text class="step-number">
+            1
+        </text>
+        点击右上角的
+        <text class="menu-dots">
+            •••
+        </text>
+        按钮
+    </view>
+    <view class="guide-step">
+        <text class="step-number">
+            2
+        </text>
+        <text>
+            选择「添加到桌面」，按提示确认
+        </text>
+    </view>
+    <button bindtap="closeGuide" hover-class="pressed" class="guide-close">
+        我知道了
+    </button>
+</view>

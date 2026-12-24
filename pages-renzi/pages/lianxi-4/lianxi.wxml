@@ -1,0 +1,145 @@
+<block wx:if="{{loading}}">
+    <view style="padding:40rpx;text-align:center;">
+        正在加载课程…
+    </view>
+</block>
+<block wx:if="{{loadError}}">
+    <view style="padding:40rpx;text-align:center;">
+        {{loadError}}
+        <button bindtap="retryLoad">
+            重试
+        </button>
+    </view>
+</block>
+<block wx:if="{{!loading&&!loadError}}">
+    <scroll-view style="height:100vh;" scrollY="true">
+        <view class="header">
+            <image src="/images/header.png" class="header-bg"/>
+        </view>
+        <block wx:if="{{!isSharedResult}}">
+            <view class="list">
+                <view class="area1">
+                    <block wx:if="{{practiceType}}">
+                        <view style="width:100%;padding-left:30rpx;padding-top:20rpx;" class="q-tip">
+                            {{practiceTitle}}
+                        </view>
+                        <view class="q-title">
+                            第{{currentQuestionIndex}}1题 / 共{{totalCount}}题
+                        </view>
+                        <block wx:if="{{practiceType==='pinyinListening'||practiceType==='hanziListening'}}">
+                            <view class="audio-question">
+                                <view bindtap="playQuestionAudio" data-audio="{{currentQuestion.audio}}" class="play-button">
+                                    <view class="play-icon-triangle"></view>
+                                    <text class="play-text">
+                                        点击播放
+                                    </text>
+                                </view>
+                                <view class="q-question">
+                                    {{currentQuestion.question}}
+                                </view>
+                            </view>
+                        </block>
+                        <block wx:else="">
+                            <view class="big-pinyin">
+                                {{currentPinYin}}
+                            </view>
+                        </block>
+                        <view class="font-content">
+                            <view bindtap="itemClick" data-index="{{index}}" data-text="{{item.text}}" wx:for="{{currentOptions}}" wx:key="index" class="item-font">
+                                <view class="font">
+                                    {{item.text}}
+                                </view>
+                                <block wx:if="{{item.resultStatus==1}}">
+                                    <image mode="aspectFit" src="/images/duigou.png" class="flagImage"/>
+                                </block>
+                                <block wx:if="{{item.resultStatus==2}}">
+                                    <image mode="aspectFit" src="/images/fail.png" class="flagImage"/>
+                                </block>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:else="">
+                        <view style="width:100%;padding-left:30rpx;padding-top:20rpx;" class="q-tip">
+                            根据读音选择正确的汉字
+                        </view>
+                        <view class="q-title">
+                            第{{fontIndex}}1题
+                        </view>
+                        <view class="big-pinyin">
+                            {{currentPinYin}}
+                        </view>
+                        <view class="font-content">
+                            <view bindtap="itemClick" data-index="{{index}}" wx:for="{{currentFontArray}}" wx:key="index" class="item-font">
+                                <view class="font">
+                                    {{item.font}}
+                                </view>
+                                <block wx:if="{{item.resultStatus==1}}"></block>
+                                <block wx:if="{{item.resultStatus==2}}"></block>
+                            </view>
+                        </view>
+                    </block>
+                </view>
+            </view>
+        </block>
+        <view class="result-modal">
+            <view class="result-modal-content">
+                <view class="result-title">
+                    好友的练习成绩
+                </view>
+                <view class="result-info">
+                    <view class="result-item">
+                        <text class="result-label">
+                            练习类型：
+                        </text>
+                        <text class="result-value">
+                            {{practiceResult.practiceTitle}}
+                        </text>
+                    </view>
+                    <view class="result-item">
+                        <text class="result-label">
+                            总题数：
+                        </text>
+                        <text class="result-value">
+                            {{practiceResult.totalCount}}题
+                        </text>
+                    </view>
+                    <view class="result-item">
+                        <text class="result-label">
+                            正确数：
+                        </text>
+                        <text class="result-value correct">
+                            {{practiceResult.correctCount}}题
+                        </text>
+                    </view>
+                    <view class="result-item">
+                        <text class="result-label">
+                            正确率：
+                        </text>
+                        <text class="result-value {{practiceResult.correctRate>=80 ? 'excellent' : practiceResult.correctRate>=60 ? 'good' : 'normal'}}">
+                            {{practiceResult.correctRate}}%
+                        </text>
+                    </view>
+                    <view class="result-item">
+                        <text class="result-label">
+                            完成时间：
+                        </text>
+                        <text class="result-value">
+                            {{practiceResult.completedTime}}
+                        </text>
+                    </view>
+                </view>
+                <view class="result-buttons">
+                    <button bindtap="continuePractice" class="result-btn continue-btn">
+                        我也来练习
+                    </button>
+                    <button open-type="share" class="result-btn share-btn">
+                        分享成绩
+                    </button>
+                </view>
+                <view bindtap="closeResultModal" class="result-close">
+                    ×
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</block>
