@@ -3,9 +3,8 @@
     <view class="shortcut-header">
         <view class="shortcut-intro">
             <view class="shortcut-title">
-                拼音发音
-                <text class="title-accent">
-                    天天练
+                拼音
+                <text class="title-accent">天天练
                 </text>
             </view>
             <view class="shortcut-subtitle">

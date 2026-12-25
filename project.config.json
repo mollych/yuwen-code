@@ -30,9 +30,10 @@
   },
   "compileType": "miniprogram",
   "libVersion": "3.16.1",
-  "appid": "wxeddaece26703438f",
+  "appid": "wxc6110ab55291081a",
   "projectname": "yuwen-code",
   "condition": {},
   "simulatorPluginLibVersion": {},
-  "editorSetting": {}
+  "editorSetting": {},
+  "isGameTourist": false
 }

@@ -52,8 +52,7 @@
         <view class="popBoxContentInfo flex-col">
             <view class="flex-grow-1">
                 恭喜！第
-                <text>
-                    {{NowUnit}}
+                <text>{{NowUnit}}
                 </text>
                 单元已经完成，分享成绩让朋友们都来挑战一下吧！
             </view>

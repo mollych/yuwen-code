@@ -18,14 +18,13 @@
                 </block>
                 <button bindtap="toggleDifficulty" hover-class="difficulty-press" aria-label="选择难度，当前{{difficultyName}}" class="difficulty-trigger {{menuOpen ? 'difficulty-open' : 'difficulty-animated'}}">
                     <view aria-hidden="true" class="difficulty-sheen"></view>
-                    <text class="difficulty-icon">
-                        ≋
+                    <text class="difficulty-icon">≋
                     </text>
                     <view class="difficulty-copy">
                         <view class="difficulty-label">
                             难度
                             <text class="difficulty-caret {{menuOpen ? 'difficulty-caret-open' : ''}}">
-                                ▾
+                            ▾
                             </text>
                         </view>
                         <view class="difficulty-current">
@@ -36,8 +35,7 @@
                 <block wx:if="{{menuOpen}}">
                     <view class="difficulty-menu">
                         <button bindtap="selectDifficulty" hover-class="difficulty-pressed" data-mode="{{item.id}}" wx:for="{{levels}}" wx:key="id" class="difficulty-option {{difficulty===item.id ? 'difficulty-selected' : ''}}">
-                            <text class="level-badge level-{{item.id}}">
-                                {{item.badge}}
+                            <text class="level-badge level-{{item.id}}">{{item.badge}}
                             </text>
                             <view class="level-copy">
                                 <view class="level-name">
@@ -82,10 +80,9 @@
             <button hover-class="pressed" bindtap="openBook" data-id="{{item.id}}" wx:for="{{books}}" wx:key="id" class="grade-card color-{{item.color}}">
                 <view class="grade-top">
                     <text class="grade-symbol">
-                        {{item.numeral}}
+                        <!-- {{item.numeral}} -->
                     </text>
-                    <text class="semester">
-                        {{item.semester}}
+                    <text class="semester">{{item.semester}}
                     </text>
                 </view>
                 <view class="grade-name">

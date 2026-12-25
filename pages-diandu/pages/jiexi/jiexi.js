@@ -30,7 +30,7 @@ Page({
     },
     onShareAppMessage(t) {
         const e = {
-            title: "拼音发音天天练",
+            title: "拼音天天练",
             path: "/pages/index/index",
             success(t) {
                 "shareAppMessage:ok" == t.errMsg && console.log("转发成功");

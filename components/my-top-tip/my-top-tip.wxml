@@ -1,6 +1,6 @@
 <view style="{{tipStyle}}" class="tipsWrap">
     <view style="{{arrowStyle}}" class="arrow"></view>
-    <view class="tipsContent">
+    <view class="tipsContent" wx:if="{{showTip}}">
         <image src="/components/my-top-tip/favorite.svg" mode="aspectFit" aria-hidden="true" class="tipIcon"/>
         <text class="tipsText">添加到我的小程序，使用更方便
         </text>

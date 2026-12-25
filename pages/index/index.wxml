@@ -8,13 +8,6 @@
         </view>
     </view>
     <view class="content">
-        <navigator style="background-image:linear-gradient(120deg,#f7b32b,#f27a52);" url="/pages-pindu/pages/index/index" class="item-b kepd smBg">
-            <view>
-                拼读学习
-                <text class="small-txt"> 【新版本：双拼，三拼】
-                </text>
-            </view>
-        </navigator>
         <navigator style="background-color:#f2749b;" url="/pages-pindu/pages/pindu/textbook" class="item-a ymb">
             <view class="leftText">
                 拼音拼读
@@ -79,6 +72,13 @@
                 </text>
             </view>
         </navigator>
+        <navigator style="background-image:linear-gradient(120deg,#f7b32b,#f27a52);" url="/pages-pindu/pages/index/index" class="item-b kepd smBg">
+            <view>
+                拼读学习
+                <text class="small-txt"> 【新版本：双拼，三拼】
+                </text>
+            </view>
+        </navigator>
         <navigator style="background-color:#4bb8e8;" url="/pages-diandu/pages/tingxie/tingxie?o=shengmu" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 声母听写
@@ -91,7 +91,7 @@
             <view class="leftText">
                 韵母听写
                 <text class="small-txt">
-                    ei ai ou
+                    ai ei ui
                 </text>
             </view>
         </navigator>
