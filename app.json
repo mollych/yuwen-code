@@ -38,12 +38,6 @@
                 "text": "诗词歌赋",
                 "iconPath": "static/my/ziliao.png",
                 "selectedIconPath": "static/my/ziliao-active.png"
-            },
-            {
-                "pagePath": "pages/ziyuan/ziyuan",
-                "text": "应用推荐",
-                "iconPath": "static/my/yy.png",
-                "selectedIconPath": "static/my/yy-active.png"
             }
         ]
     },
