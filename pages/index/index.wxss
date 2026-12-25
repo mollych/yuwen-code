@@ -1,5 +1,5 @@
 page {
-    background: #f1f1f1;
+    background: #fffaf2;
 }
 
 .subject-switcher {
@@ -49,28 +49,28 @@ page {
 }
 
 .subject-chinese {
-    background: #52aa60;
-    box-shadow: 0 4px 0 #378542,0 6px 10px #37854224;
+    background: #f5a623;
+    box-shadow: 0 4px 0 #d98a12,0 6px 10px #d98a1230;
 }
 
 .subject-math {
     -webkit-animation-delay: .6s;
     animation-delay: .6s;
-    background: #ee9a32;
-    box-shadow: 0 4px 0 #cb771b,0 6px 10px #cb771b24;
+    background: #f5b731;
+    box-shadow: 0 4px 0 #d89a1c,0 6px 10px #d89a1c30;
 }
 
 .subject-english {
     -webkit-animation-delay: 1.2s;
     animation-delay: 1.2s;
-    background: #459de0;
-    box-shadow: 0 4px 0 #2a7bb9,0 6px 10px #2a7bb924;
+    background: #4bb8e8;
+    box-shadow: 0 4px 0 #2f9ac9,0 6px 10px #2f9ac930;
 }
 
 .subject-tab.subject-current {
     border-color: #fff;
     font-weight: 700;
-    outline: 2px solid #398846;
+    outline: 2px solid #e08a1a;
     outline-offset: 1px;
 }
 
@@ -201,7 +201,7 @@ page {
 .item-a,.item-b {
     border: 0;
     border-radius: 26rpx;
-    box-shadow: 10rpx 10rpx 10rpx #aeb1b3;
+    box-shadow: 0 8rpx 20rpx rgba(210,140,60,.16);
     box-sizing: border-box;
     color: #fff;
     font-size: 40rpx;
@@ -225,7 +225,7 @@ page {
 
     .item-a,.item-b {
         border-radius: 16px;
-        box-shadow: 4px 5px 9px hsla(210,9%,43%,.22);
+        box-shadow: 0 4px 12px rgba(210,140,60,.14);
         font-size: 24px;
         height: 120px;
         line-height: 1.35;
@@ -1569,7 +1569,7 @@ button::after {
 
 .content .pinyin-basics {
     border-radius: 20rpx;
-    box-shadow: 2px 3px 5px #aeb1b344;
+    box-shadow: 0 4rpx 12px rgba(210,140,60,.12);
     font-size: 29rpx;
     height: 126rpx;
     width: 23%;
@@ -1635,9 +1635,9 @@ button::after {
 .new-badge {
     -webkit-animation: new-badge-bounce .8s ease-in-out infinite;
     animation: new-badge-bounce .8s ease-in-out infinite;
-    background: #e93845;
+    background: #f26d6d;
     border-radius: 13rpx;
-    box-shadow: 0 4rpx 10rpx rgba(132,34,39,.18);
+    box-shadow: 0 4rpx 10px rgba(220,80,80,.22);
     color: #fff;
     font-size: 25rpx;
     font-weight: 700;

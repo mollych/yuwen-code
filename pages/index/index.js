@@ -1,3 +1,19 @@
+// __DECOMP_FIX__: 首页童趣暖色配色（取自参考图元素色），VM 内 setNavigationBarColor 会覆盖 index.json，统一为暖橙+白字
+(function () {
+    try {
+        if (typeof wx !== "undefined" && typeof wx.setNavigationBarColor === "function" && !wx.__warmNavFixed) {
+            wx.__warmNavFixed = true;
+            var __origNav = wx.setNavigationBarColor;
+            wx.setNavigationBarColor = function (opts) {
+                if (opts && typeof opts === "object") {
+                    opts.backgroundColor = "#F5A623";
+                    opts.frontColor = "#ffffff";
+                }
+                return __origNav.apply(this, arguments);
+            };
+        }
+    } catch (__e) {}
+})();
 // __DECOMP_FIX__: VM 裸名 require 转相对路径
 (function () {
     try {

@@ -8,7 +8,46 @@
         </view>
     </view>
     <view class="content">
-        <navigator style="background-color:#1CBBB4;" url="/pages-diandu/pages/shengmu/shengmu" class="item-a smb pinyin-basics">
+        <navigator style="background-image:linear-gradient(120deg,#f7b32b,#f27a52);" url="/pages-pindu/pages/index/index" class="item-b kepd smBg">
+            <view>
+                拼读学习
+                <text class="small-txt"> 【新版本：双拼，三拼】
+                </text>
+            </view>
+        </navigator>
+        <navigator style="background-color:#f2749b;" url="/pages-pindu/pages/pindu/textbook" class="item-a ymb">
+            <view class="leftText">
+                拼音拼读
+                <text class="small-txt">pin du
+                </text>
+            </view>
+        </navigator>
+        <navigator style="background-image:linear-gradient(120deg,#4bb8e8,#3aa3d6);" url="/dupinyin/pages/diandu/diandu" class="item-a kepd smBg textbook-entry">
+            <view>
+                课本点读
+                <text class="small-txt">（2026版本）
+                </text>
+            </view>
+        </navigator>
+        <navigator style="background-color:#f5c544;" url="/pages_book/pages/home/index" class="item-b featured-entry">
+            <view class="featured-title">
+                小学课本点读
+                <text class="new-badge">新
+                </text>
+            </view>
+            <text class="small-txt">（2026年秋季版）
+            </text>
+        </navigator>
+        <navigator style="background-image:linear-gradient(110deg,#f7a94a,#f07c5e);" url="/pages_book/pages/match-home/index" class="item-b featured-entry">
+            <view class="featured-title">
+                汉字消消乐
+                <text class="new-badge new-badge-delayed">新
+                </text>
+            </view>
+            <text class="small-txt">汉字配拼音 · 越玩越熟悉
+            </text>
+        </navigator>
+        <navigator style="background-color:#f7a94a;" url="/pages-diandu/pages/shengmu/shengmu" class="item-a smb pinyin-basics">
             <view class="leftText">
                 声母表
                 <text class="small-txt">
@@ -16,7 +55,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-color:#62B6F5;" url="/pages-diandu/pages/yunmu/yunmu" class="item-a ymb pinyin-basics">
+        <navigator style="background-color:#f5c544;" url="/pages-diandu/pages/yunmu/yunmu" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 韵母表
                 <text class="small-txt">
@@ -24,7 +63,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-color:#A374FC;" url="/pages-diandu/pages/zhengtirendu/zhengtirendu" class="item-a ymb pinyin-basics">
+        <navigator style="background-color:#f2749b;" url="/pages-diandu/pages/zhengtirendu/zhengtirendu" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 整体认读
                 <text class="small-txt">
@@ -32,7 +71,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-color:#39b54a;" url="/pages-diandu/pages/fayin/fayin" class="item-a ymb pinyin-basics">
+        <navigator style="background-color:#6cc48a;" url="/pages-diandu/pages/fayin/fayin" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 音调表
                 <text class="small-txt">
@@ -40,53 +79,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-image:linear-gradient(45deg, #0081ff, #1cbbb4);" url="/pages-pindu/pages/index/index" class="item-b kepd smBg">
-            <view>
-                拼读学习
-                <text class="small-txt">
-                    【新版本：双拼，三拼】
-                </text>
-            </view>
-        </navigator>
-        <navigator style="background-color:#f78675;" url="/pages-pindu/pages/pindu/textbook" class="item-a ymb">
-            <view class="leftText">
-                拼音拼读
-                <text class="small-txt">
-                    pin du
-                </text>
-            </view>
-        </navigator>
-        <navigator style="background-image:linear-gradient(45deg, #0081ff, #1cbbb4);" url="/dupinyin/pages/diandu/diandu" class="item-a kepd smBg textbook-entry">
-            <view>
-                课本点读
-                <text class="small-txt">
-                    （2026版本）
-                </text>
-            </view>
-        </navigator>
-        <navigator style="background-color:#19a7b0;" url="/pages_book/pages/home/index" class="item-b featured-entry">
-            <view class="featured-title">
-                小学课本点读
-                <text class="new-badge">
-                    新
-                </text>
-            </view>
-            <text class="small-txt">
-                （2026年秋季版）
-            </text>
-        </navigator>
-        <navigator style="background-image:linear-gradient(110deg,#eea02d,#f1794c);" url="/pages_book/pages/match-home/index" class="item-b featured-entry">
-            <view class="featured-title">
-                汉字消消乐
-                <text class="new-badge new-badge-delayed">
-                    新
-                </text>
-            </view>
-            <text class="small-txt">
-                汉字配拼音 · 越玩越熟悉
-            </text>
-        </navigator>
-        <navigator style="background-color:#FDB93E;" url="/pages-diandu/pages/tingxie/tingxie?o=shengmu" class="item-a ymb pinyin-basics">
+        <navigator style="background-color:#4bb8e8;" url="/pages-diandu/pages/tingxie/tingxie?o=shengmu" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 声母听写
                 <text class="small-txt">
@@ -94,7 +87,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-color:#1CBBB4;" url="/pages-diandu/pages/tingxie/tingxie?o=yunmu" class="item-a ymb pinyin-basics">
+        <navigator style="background-color:#f7a94a;" url="/pages-diandu/pages/tingxie/tingxie?o=yunmu" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 韵母听写
                 <text class="small-txt">
@@ -102,7 +95,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-color:#f78675;" url="/pages-diandu/pages/tingxie/tingxie?o=zhengti" class="item-a ymb pinyin-basics">
+        <navigator style="background-color:#f2749b;" url="/pages-diandu/pages/tingxie/tingxie?o=zhengti" class="item-a ymb pinyin-basics">
             <view class="leftText">
                 整体认读
                 <text class="small-txt">
@@ -110,7 +103,7 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-color:#62B6F5;" url="/pages-diandu/pages/tingxie/tingxie?o=yindiao" class="item-a smb pinyin-basics">
+        <navigator style="background-color:#6cc48a;" url="/pages-diandu/pages/tingxie/tingxie?o=yindiao" class="item-a smb pinyin-basics">
             <view class="leftText">
                 音调听写
                 <text class="small-txt">

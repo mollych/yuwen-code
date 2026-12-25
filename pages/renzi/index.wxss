@@ -1,5 +1,5 @@
 .page__hd {
-    background: linear-gradient(180deg,#b0d54c,#f8fdf0);
+    background: linear-gradient(180deg,#b5da4c,#fffaf2);
     font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
     font-size: 14px;
     margin: 0;
@@ -57,7 +57,7 @@
 }
 
 .match-entry {
-    background: linear-gradient(110deg,#eea02d,#f1794c);
+    background: linear-gradient(110deg,#f7a94a,#f07c5e);
     min-height: 116rpx;
 }
 
@@ -90,9 +90,9 @@
 .new-badge {
     -webkit-animation: new-badge-bounce .8s ease-in-out infinite;
     animation: new-badge-bounce .8s ease-in-out infinite;
-    background: #e93845;
+    background: #f26d6d;
     border-radius: 13rpx;
-    box-shadow: 0 4rpx 10rpx rgba(132,34,39,.18);
+    box-shadow: 0 4rpx 10px rgba(220,80,80,.22);
     color: #fff;
     font-size: 25rpx;
     font-weight: 700;

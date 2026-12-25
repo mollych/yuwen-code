@@ -1,5 +1,5 @@
 .page__hd {
-    background: linear-gradient(180deg,#b0d54c,#f8fdf0);
+    background: linear-gradient(180deg,#b5da4c,#fffaf2);
     font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
     font-size: 14px;
     margin: 0;
@@ -38,6 +38,11 @@
         min-height: 100px;
     }
 }
+
+.content.c0 { background: #4bb8e8; }
+.content.c1 { background: #f5c544; }
+.content.c2 { background: #f2749b; }
+.content.c3 { background: #6cc48a; }
 
 .content {
     border-radius: 10px;

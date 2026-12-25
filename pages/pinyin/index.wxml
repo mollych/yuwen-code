@@ -146,11 +146,6 @@
                 </text>
                 <button hidden="true" openType="share" plain="true" size="mini" id="share"></button>
             </label>
-            <navigator style="display:inline;margin-left:20px;" url="/pages/gzh/index" class="weui-footer__link weui-wa-hotarea">
-                <text>
-                    关注公众号
-                </text>
-            </navigator>
         </view>
     </view>
 </view>
