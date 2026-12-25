@@ -23,21 +23,21 @@
         "list": [
             {
                 "pagePath": "pages/index/index",
-                "text": "拼音学习",
+                "text": "拼音",
                 "iconPath": "static/my/home.png",
                 "selectedIconPath": "static/my/home-active.png"
             },
             {
                 "pagePath": "pages/renzi/index",
-                "text": "汉字学习",
+                "text": "汉字",
                 "iconPath": "static/my/ziliao.png",
                 "selectedIconPath": "static/my/ziliao-active.png"
             },
             {
                 "pagePath": "pages/gushi/index",
-                "text": "诗词歌赋",
-                "iconPath": "static/my/ziliao.png",
-                "selectedIconPath": "static/my/ziliao-active.png"
+                "text": "诗词",
+                "iconPath": "static/my/shici.png",
+                "selectedIconPath": "static/my/shici-active.png"
             }
         ]
     },
