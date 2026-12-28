@@ -8,14 +8,14 @@
         </view>
     </view>
     <view class="content">
-        <navigator style="background-color:#f2749b;" url="/pages-pindu/pages/pindu/textbook" class="item-a ymb">
+        <navigator style="background-color:#f2749b;display:none;" url="/pages-pindu/pages/pindu/textbook" class="item-a ymb">
             <view class="leftText">
-                拼音拼读
+                拼音字母
                 <text class="small-txt">pin du
                 </text>
             </view>
         </navigator>
-        <navigator style="background-image:linear-gradient(120deg,#4bb8e8,#3aa3d6);" url="/dupinyin/pages/diandu/diandu" class="item-a kepd smBg textbook-entry">
+        <navigator style="background-image:linear-gradient(120deg,#4bb8e8,#3aa3d6);display:none;" url="/dupinyin/pages/diandu/diandu" class="item-a kepd smBg textbook-entry">
             <view>
                 课本点读
                 <text class="small-txt">（2026版本）
@@ -72,9 +72,16 @@
                 </text>
             </view>
         </navigator>
-        <navigator style="background-image:linear-gradient(120deg,#f7b32b,#f27a52);" url="/pages-pindu/pages/index/index" class="item-b kepd smBg">
+        <navigator style="background-color:#f2749b;" url="/pages-pindu/pages/pindu/textbook" class="item-a ymb">
+            <view class="leftText">
+                拼音字母
+                <text class="small-txt">pin du
+                </text>
+            </view>
+        </navigator>
+        <navigator style="background-image:linear-gradient(120deg,#f7b32b,#f27a52);" url="/pages-pindu/pages/index/index" class="item-a kepd smBg">
             <view>
-                拼读学习
+                拼读练习
                 <text class="small-txt"> 【新版本：双拼，三拼】
                 </text>
             </view>

@@ -18,31 +18,32 @@
                 </view>
             </view>
             <view class="fenjieBox">
-                <label>
+                <label class="{{curYinjieIndex==0 ? 'curLabel' : ''}}">
                     {{pyList[curPyIndex].y}}
                 </label>
                 <label class="add">
                     +
                 </label>
-                <label>
+                <label class="{{curYinjieIndex==1 ? 'curLabel' : ''}}">
                     {{pyList[curPyIndex].e}}
                 </label>
                 <label class="add">
                     =
                 </label>
-                <label>
+                <label class="{{curYinjieIndex>=2 ? 'curLabel' : ''}}">
                     {{pyList[curPyIndex].p}}
                 </label>
             </view>
             <view class="pinyinBox">
-                <image bindtap="startPlay" mode="widthFix" src="../../images/pdPlay.png" class="pdPlay"/>
+                <label class="{{curYinjieIndex>=2 ? 'curLabel' : ''}}">{{pyList[curPyIndex].p}}</label>
+                <image bindtap="startPlay" mode="widthFix" src="/pages-pindu/images/pdPlay.png" class="pdPlay"/>
             </view>
             <view class="hanziRow">
-                <image bindtap="before" mode="widthFix" src="../../images/left.png"/>
+                <image bindtap="before" mode="widthFix" src="/pages-pindu/images/left.png"/>
                 <view class="hanzi">
                     {{pyList[curPyIndex].h}}
                 </view>
-                <image bindtap="next" mode="widthFix" src="../../images/right.png"/>
+                <image bindtap="next" mode="widthFix" src="/pages-pindu/images/right.png"/>
             </view>
         </view>
     </view>
