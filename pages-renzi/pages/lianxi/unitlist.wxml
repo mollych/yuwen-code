@@ -67,8 +67,7 @@
         </view>
         <view class="share">
             <button open-type="share" class="share-btn">
-                <text class="share-ico">
-                    💛
+                <text class="share-ico">💛
                 </text>
                 邀请好友一起学
             </button>

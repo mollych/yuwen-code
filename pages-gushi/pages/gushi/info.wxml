@@ -28,10 +28,10 @@
                     </view>
                 </view>
             </view>
-            <view hover-class="play-press" bindtap="togglePlay" class="play-btn {{playing ? 'playing' : ''}}">
+            <!-- <view hover-class="play-press" bindtap="togglePlay" class="play-btn {{playing ? 'playing' : ''}}">
                 <text class="play-ico">⏹</text>
                 <text class="play-text">停止朗读</text>
-            </view>
+            </view> -->
         </view>
         <view class="jiexi-card">
             <view class="jiexi-tip">

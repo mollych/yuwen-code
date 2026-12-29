@@ -93,11 +93,9 @@
             🎯 随堂练习
         </button>
         <button open-type="share" class="share-button">
-            <text class="share-icon">
-                💌
+            <text class="share-icon">💌
             </text>
-            <text class="share-label">
-                邀请好友一起学
+            <text class="share-label">邀请好友一起学
             </text>
         </button>
     </view>

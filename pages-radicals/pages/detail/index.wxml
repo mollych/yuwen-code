@@ -17,11 +17,9 @@
     <block wx:elif="{{unit}}">
         <view class="white-card detail-hero">
             <view class="row spread">
-                <text class="chip">
-                    {{unit.unit_id}} · 认识一个部件
+                <text class="chip">{{unit.unit_id}} · 认识一个部件
                 </text>
-                <text class="tiny">
-                    已学习
+                <text class="tiny">已学习
                 </text>
             </view>
             <view class="target-glyph">

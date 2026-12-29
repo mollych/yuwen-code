@@ -23,19 +23,15 @@
     <block wx:else="">
         <view class="game-heading">
             <view class="game-title-group">
-                <text class="unit-title">
-                    {{title}}
+                <text class="unit-title">{{title}}
                 </text>
-                <text class="game-mode-label {{mode==='hell' ? 'game-mode-hell' : ''}}">
-                    {{difficultyName}}
+                <text class="game-mode-label {{mode==='hell' ? 'game-mode-hell' : ''}}">{{difficultyName}}
                 </text>
             </view>
             <text class="score">
                 已配对 
-                <text class="score-num">
-                    {{count}}
-                </text>
-                 / {{total}}
+                <text class="score-num">{{count}}
+                </text>/ {{total}}
             </text>
         </view>
         <block wx:if="{{mode!=='hell'}}">
