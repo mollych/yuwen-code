@@ -53,7 +53,7 @@
             </button>
         </view>
     </view>
-    <view bindtap="closeFigurePopup" class="figure-popup-mask">
+    <view bindtap="closeFigurePopup" class="figure-popup-mask" wx:if="{{figurePopupVisible}}">
         <view catchtap="noop" class="figure-popup-card">
             <image src="{{listTitleImage}}" mode="widthFix" class="figure-popup-title"/>
             <image src="{{popupCloseImage}}" mode="aspectFit" bindtap="closeFigurePopup" class="figure-popup-close"/>
@@ -72,7 +72,7 @@
             </scroll-view>
         </view>
     </view>
-    <view catchtap="closeUpgradeReward" class="upgrade-reward-mask">
+    <view catchtap="closeUpgradeReward" class="upgrade-reward-mask" wx:if="{{upgradeRewardVisible}}">
         <image src="{{upgradeRewardTitleImage}}" mode="aspectFit" class="upgrade-reward-title"/>
         <view catchtap="noop" class="upgrade-reward-content">
             <image src="{{upgradeRewardBgImage}}" mode="aspectFit" class="upgrade-reward-bg"/>
@@ -85,7 +85,7 @@
             <image src="{{assetBase}}/index/icon-jsgz-hd@2x.png" mode="aspectFit"/>
         </view>
     </view>
-    <view bindtap="closeEnergyPopup" class="home-modal-mask">
+    <view bindtap="closeEnergyPopup" class="home-modal-mask" wx:if="{{energyPopupVisible}}">
         <view catchtap="noop" class="energy-popup-card">
             <view class="popup-title">
                 <image src="{{modalTitleBgImage}}" mode="aspectFit" class="popup-title-bg"/>
@@ -114,7 +114,7 @@
             </view>
         </view>
     </view>
-    <view bindtap="closeRankPopup" class="home-modal-mask">
+    <view bindtap="closeRankPopup" class="home-modal-mask" wx:if="{{rankPopupVisible}}">
         <view catchtap="noop" class="rank-popup-card">
             <image src="{{modalCloseImage}}" mode="aspectFit" bindtap="closeRankPopup" class="home-modal-close"/>
             <view class="rank-tab-row">
@@ -168,8 +168,8 @@
             <view class="rank-button-row"></view>
         </view>
     </view>
-    <view bindtap="toggleSettingPage" class="setting-mask"></view>
-    <view catchtap="noop" class="setting-panel">
+    <view bindtap="toggleSettingPage" class="setting-mask" wx:if="{{settingVisible}}"></view>
+    <view catchtap="noop" class="setting-panel" wx:if="{{settingVisible}}">
         <button open-type="feedback" class="setting-item setting-item-btn">
             <image src="{{assetBase}}/index/iocn-gnfk@2x.png" mode="aspectFit" class="setting-item-icon"/>
             <view class="setting-item-text">
@@ -203,7 +203,7 @@
             </view>
         </view>
     </view>
-    <view bindtap="toggleWordBook" class="home-modal-mask word-book-mask">
+    <view bindtap="toggleWordBook" class="home-modal-mask word-book-mask" wx:if="{{wordBookVisible}}">
         <view catchtap="noop" class="word-book-card">
             <view class="popup-title">
                 <image src="{{modalTitleBgImage}}" mode="aspectFit" class="popup-title-bg"/>

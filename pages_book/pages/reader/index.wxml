@@ -92,29 +92,23 @@
         </block>
         <view class="learning-actions">
             <button bindtap="openStudy" disabled="{{loading}}" data-mode="characters" class="learning-action character-action">
-                <text class="action-title">
-                    字卡
+                <text class="action-title">字卡
                 </text>
-                <text class="action-caption">
-                    本页 {{studyData.characters.length}} 个生字
+                <text class="action-caption">本页 {{studyData.characters.length}} 个生字
                 </text>
             </button>
             <button bindtap="openStudy" disabled="{{loading}}" data-mode="words" class="learning-action word-action">
-                <text class="action-title">
-                    词卡
+                <text class="action-title">词卡
                 </text>
-                <text class="action-caption">
-                    本页词语
+                <text class="action-caption">本页词语
                 </text>
             </button>
-            <button bindtap="playAll" disabled="{{loading}}" class="learning-action read-action {{playing ? 'is-playing' : ''}}">
-                <text class="action-title">
-                    停止播放
+            <!--<button bindtap="playAll" disabled="{{loading}}" class="learning-action read-action {{playing ? 'is-playing' : ''}}">
+                <text class="action-title">停止播放
                 </text>
-                <text class="action-caption">
-                    正在朗读
+                <text class="action-caption">正在朗读
                 </text>
-            </button>
+            </button>-->
         </view>
         <view class="pagination">
             <button bindtap="previous" disabled="{{!audioEnabled}}">

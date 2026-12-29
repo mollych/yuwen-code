@@ -26,14 +26,11 @@
             </view>
             <view class="hero-stat">
                 <view class="hero-stat-row">
-                    <text class="hero-stat-num">
-                        {{learnedCount}}
+                    <text class="hero-stat-num">{{learnedCount}}
                     </text>
-                    <text class="hero-stat-unit">
-                        / {{totalCount}} 字
+                    <text class="hero-stat-unit">/ {{totalCount}} 字
                     </text>
-                    <text class="hero-stat-label">
-                        已认识
+                    <text class="hero-stat-label">已认识
                     </text>
                 </view>
                 <view class="hero-bar">
@@ -62,8 +59,7 @@
                     <view class="mini-bar">
                         <view style="width:{{item.percent}}%" class="mini-bar-fill"></view>
                     </view>
-                    <text class="stage-foot-text">
-                        开始
+                    <text class="stage-foot-text">开始
                     </text>
                 </view>
                 <block wx:if="{{item.percent==100}}">
@@ -75,8 +71,7 @@
         </view>
         <view class="share">
             <button open-type="share" class="share-btn">
-                <text class="share-ico">
-                    💛
+                <text class="share-ico">💛
                 </text>
                 邀请好友一起学
             </button>

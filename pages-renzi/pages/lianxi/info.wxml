@@ -46,45 +46,35 @@
                 </view>
                 <view class="pinyin-stage">
                     <view class="pinyin-glow"></view>
-                    <text class="big-pinyin">
-                        {{currentPinYin}}
+                    <text class="big-pinyin">{{currentPinYin}}
                     </text>
                 </view>
                 <block wx:if="{{spellingSteps.length>1}}">
                     <view class="spelling">
                         <block wx:for="{{spellingSteps}}" wx:key="index">
                             <block wx:if="{{index>0}}">
-                                <text class="spelling-arrow">
-                                    →
+                                <text class="spelling-arrow">→
                                 </text>
                             </block>
-                            <text class="spelling-part {{activeSpellingIndex===index ? 'spelling-active' : ''}}">
-                                {{item.text}}
+                            <text class="spelling-part {{activeSpellingIndex===index ? 'spelling-active' : ''}}">{{item.text}}
                             </text>
                         </block>
                     </view>
                 </block>
                 <view hover-class="replay-press" bindtap="replayAudio" class="replay">
-                    <text class="replay-ico">
-                        🔊
-                    </text>
-                    <text class="replay-text">
-                        再听一遍
-                    </text>
+                    <text class="replay-ico">🔊</text>
+                    <text class="replay-text">再听一遍</text>
                 </view>
                 <view class="font-grid">
                     <view style="animation-delay:{{index * 70}}ms" hover-class="tile-press" hover-stay-time="90" bindtap="itemClick" data-index="{{index}}" wx:for="{{currentFontArray}}" wx:key="index" class="font-tile status-{{item.resultStatus}} {{item.shake ? 'is-shake' : ''}}">
-                        <text class="font-char">
-                            {{item.font}}
+                        <text class="font-char">{{item.font}}
                         </text>
                         <block wx:if="{{item.resultStatus==1}}">
-                            <view class="tile-flag ok">
-                                ✓
+                            <view class="tile-flag ok">✓
                             </view>
                         </block>
                         <block wx:if="{{item.resultStatus==2}}">
-                            <view class="tile-flag no">
-                                ✕
+                            <view class="tile-flag no">✕
                             </view>
                         </block>
                     </view>
@@ -92,8 +82,7 @@
             </view>
             <view class="share">
                 <button open-type="share" class="share-btn">
-                    <text class="share-ico">
-                        💛
+                    <text class="share-ico">💛
                     </text>
                     邀请好友一起学
                 </button>
@@ -104,7 +93,7 @@
     <view class="confetti">
         <view style="left:{{item.left}}%;background:{{item.color}};animation-delay:{{item.delay}}ms;animation-duration:{{item.dur}}ms;" wx:for="{{confetti}}" wx:key="index" class="confetti-piece"></view>
     </view>
-    <view catchtap="noop" class="finish-mask">
+    <view wx:if="{{showFinish}}" catchtap="noop" class="finish-mask">
         <view class="finish-card">
             <view class="finish-emoji">
                 🎉

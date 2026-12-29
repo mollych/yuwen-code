@@ -16,8 +16,7 @@
                 </block>
             </block>
             <view class="catalog-title-row">
-                <text class="page-title">
-                    {{title}}
+                <text class="page-title">{{title}}
                 </text>
                 <block wx:if="{{view==='entries'}}">
                     <view class="practice-menu-wrap">
@@ -30,34 +29,25 @@
                                 ✎
                             </view>
                             <view class="practice-labels">
-                                <text class="practice-title">
-                                    练一练
-                                </text>
-                                <text class="practice-caption">
-                                    选个练习开始吧
-                                </text>
+                                <text class="practice-title">练一练</text>
+                                <text class="practice-caption">选个练习开始吧</text>
                             </view>
-                            <text class="practice-caret {{practiceMenuOpen ? 'practice-caret-open' : ''}}">
-                                ▾
+                            <text class="practice-caret {{practiceMenuOpen ? 'practice-caret-open' : ''}}">▾
                             </text>
                         </button>
                         <block wx:if="{{practiceMenuOpen}}">
                             <view class="practice-menu">
                                 <block wx:if="{{kind==='idiom'}}">
                                     <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="fill" class="practice-menu-item">
-                                        <text class="practice-menu-symbol practice-symbol-orange">
-                                            拼
+                                        <text class="practice-menu-symbol practice-symbol-orange">拼
                                         </text>
                                         <view class="practice-menu-copy">
-                                            <text class="practice-menu-title">
-                                                拼词练习
+                                            <text class="practice-menu-title">拼词练习
                                             </text>
-                                            <text class="practice-menu-description">
-                                                选字补全成语
+                                            <text class="practice-menu-description">选字补全成语
                                             </text>
                                         </view>
-                                        <text class="practice-menu-arrow">
-                                            ›
+                                        <text class="practice-menu-arrow">›
                                         </text>
                                     </button>
                                 </block>
@@ -79,52 +69,40 @@
                                         </text>
                                     </button>
                                     <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="pinyin-word" class="practice-menu-item">
-                                        <text class="practice-menu-symbol practice-symbol-blue">
-                                            拼
+                                        <text class="practice-menu-symbol practice-symbol-blue">拼
                                         </text>
                                         <view class="practice-menu-copy">
-                                            <text class="practice-menu-title">
-                                                看音选词
+                                            <text class="practice-menu-title">看音选词
                                             </text>
-                                            <text class="practice-menu-description">
-                                                看拼音，选汉字
+                                            <text class="practice-menu-description">看拼音，选汉字
                                             </text>
                                         </view>
-                                        <text class="practice-menu-arrow">
-                                            ›
+                                        <text class="practice-menu-arrow">›
                                         </text>
                                     </button>
                                     <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="word-pinyin" class="practice-menu-item">
-                                        <text class="practice-menu-symbol practice-symbol-purple">
-                                            音
+                                        <text class="practice-menu-symbol practice-symbol-purple">音
                                         </text>
                                         <view class="practice-menu-copy">
-                                            <text class="practice-menu-title">
-                                                看词选音
+                                            <text class="practice-menu-title">看词选音
                                             </text>
-                                            <text class="practice-menu-description">
-                                                看词语，选拼音
+                                            <text class="practice-menu-description">看词语，选拼音
                                             </text>
                                         </view>
-                                        <text class="practice-menu-arrow">
-                                            ›
+                                        <text class="practice-menu-arrow">›
                                         </text>
                                     </button>
                                 </block>
                                 <button bindtap="choosePractice" hover-class="practice-menu-hover" data-type="meaning" class="practice-menu-item">
-                                    <text class="practice-menu-symbol practice-symbol-green">
-                                        义
+                                    <text class="practice-menu-symbol practice-symbol-green">义
                                     </text>
                                     <view class="practice-menu-copy">
-                                        <text class="practice-menu-title">
-                                            词义练习
+                                        <text class="practice-menu-title">词义练习
                                         </text>
-                                        <text class="practice-menu-description">
-                                            读懂词语的意思
+                                        <text class="practice-menu-description">读懂词语的意思
                                         </text>
                                     </view>
-                                    <text class="practice-menu-arrow">
-                                        ›
+                                    <text class="practice-menu-arrow">›
                                     </text>
                                 </button>
                             </view>
@@ -216,20 +194,16 @@
                                         {{item.icon}}
                                     </view>
                                 </block>
-                                <text class="catalog-card-label">
-                                    {{item.displayLabel}}
+                                <text class="catalog-card-label">{{item.displayLabel}}
                                 </text>
                                 <block wx:if="{{item.displayLabel&&item.displayLabel!==item.label}}">
-                                    <text class="catalog-card-subtitle">
-                                        {{item.label}}
+                                    <text class="catalog-card-subtitle">{{item.label}}
                                     </text>
                                 </block>
                                 <view class="catalog-card-footer">
-                                    <text class="catalog-count">
-                                        {{item.count}} 个词语
+                                    <text class="catalog-count">{{item.count}} 个词语
                                     </text>
-                                    <text class="catalog-arrow">
-                                        ›
+                                    <text class="catalog-arrow">›
                                     </text>
                                 </view>
                             </button>
@@ -282,32 +256,23 @@
                         <view class="entry-writing-grid">
                             <button catchtap="readWord" hover-class="entry-character-hover" aria-label="朗读完整词语{{item.word}}" data-id="{{item.id}}" data-index="{{item3.index}}" wx:for="{{item.readingUnits}}" wx:for-item="item3" wx:for-index="index3" wx:key="key" class="entry-character">
                                 <view class="entry-pinyin-box">
-                                    <text class="entry-pinyin">
-                                        {{item3.pinyin}}
-                                    </text>
+                                    <text class="entry-pinyin">{{item3.pinyin}}</text>
                                 </view>
                                 <view class="entry-hanzi-box">
-                                    <text class="entry-hanzi kaiti">
-                                        {{item3.char}}
-                                    </text>
+                                    <text class="entry-hanzi kaiti">{{item3.char}}</text>
                                 </view>
                             </button>
                         </view>
                         <block wx:if="{{!item.readingAligned&&item.pinyin}}">
-                            <text class="reading-fallback">
-                                {{item.pinyin}}
+                            <text class="reading-fallback">{{item.pinyin}}
                             </text>
                         </block>
-                        <text class="entry-tap-hint">
-                            点击词语，听完整读音
+                        <text class="entry-tap-hint">点击词语，听完整读音
                         </text>
                         <view catchtap="openDetail" role="link" aria-label="查看{{item.word}}详情" data-id="{{item.id}}" class="entry-card-footer">
-                            <text class="entry-detail-label">
-                                查看详情
+                            <text class="entry-detail-label">查看详情
                             </text>
-                            <text class="entry-arrow">
-                                ›
-                            </text>
+                            <text class="entry-arrow">›</text>
                         </view>
                     </view>
                 </view>

@@ -23,14 +23,11 @@
             </view>
             <view class="hero-stat">
                 <view class="hero-stat-row">
-                    <text class="hero-stat-num">
-                        {{learnedCount}}
+                    <text class="hero-stat-num">{{learnedCount}}
                     </text>
-                    <text class="hero-stat-unit">
-                        / {{totalCount}} 字
+                    <text class="hero-stat-unit">/ {{totalCount}} 字
                     </text>
-                    <text class="hero-stat-label">
-                        本册进度 {{overallPercent}}%
+                    <text class="hero-stat-label">本册进度 {{overallPercent}}%
                     </text>
                 </view>
                 <view class="hero-bar">
